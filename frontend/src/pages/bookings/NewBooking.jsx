@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -125,6 +125,91 @@ export default function NewBooking() {
       [name]: value
     }));
   }
+
+  const [pinStatus, setPinStatus] = useState({
+    sender: "",
+    receiver: ""
+  });
+
+  useEffect(() => {
+    const controllers = [];
+    const timers = [];
+
+    for (const person of ["sender", "receiver"]) {
+      const pin = form[`${person}Pincode`];
+
+      if (!/^[1-9]\d{5}$/.test(pin)) {
+        setPinStatus(old => ({ ...old, [person]: "" }));
+        continue;
+      }
+
+      const controller = new AbortController();
+      controllers.push(controller);
+
+      const timer = setTimeout(async () => {
+        setPinStatus(old => ({
+          ...old,
+          [person]: "Looking up PIN..."
+        }));
+
+        try {
+          const response = await fetch(
+            `https://api.postalpincode.in/pincode/${pin}`,
+            { signal: controller.signal }
+          );
+
+          if (!response.ok) {
+            throw new Error("PIN lookup unavailable");
+          }
+
+          const data = await response.json();
+          const result = data?.[0];
+
+          if (
+            result?.Status !== "Success" ||
+            !result.PostOffice?.length
+          ) {
+            throw new Error("Invalid PIN code");
+          }
+
+          const office = result.PostOffice[0];
+          const city = office.District || office.Block || office.Name;
+          const state = office.State;
+
+          if (!city || !state || controller.signal.aborted) return;
+
+          setForm(old => {
+            if (old[`${person}Pincode`] !== pin) return old;
+
+            return {
+              ...old,
+              [`${person}City`]: city,
+              [`${person}State`]: state
+            };
+          });
+
+          setPinStatus(old => ({
+            ...old,
+            [person]: "Location found"
+          }));
+        } catch (error) {
+          if (controller.signal.aborted) return;
+
+          setPinStatus(old => ({
+            ...old,
+            [person]: error.message || "Lookup failed"
+          }));
+        }
+      }, 450);
+
+      timers.push(timer);
+    }
+
+    return () => {
+      timers.forEach(clearTimeout);
+      controllers.forEach(c => c.abort());
+    };
+  }, [form.senderPincode, form.receiverPincode]);
 
   const validPhone = (value) => /^\d{10}$/.test(value);
   const validPin = (value) => /^\d{6}$/.test(value);
@@ -312,7 +397,7 @@ export default function NewBooking() {
         <div>
           <strong>Create a New Shipment</strong>
           <p>
-            Fill the four steps below — sender & receiver,
+            Fill the four steps below â€” sender & receiver,
             shipment, charges, then notes.
           </p>
         </div>
@@ -528,7 +613,7 @@ export default function NewBooking() {
                 ))}
 
                 <Field
-                  label="Declared Value (₹)"
+                  label="Declared Value (â‚¹)"
                   name="declaredValue"
                   type="number"
                   min="0"
@@ -559,7 +644,7 @@ export default function NewBooking() {
                 </label>
 
                 <Field
-                  label="Shipping Charge (₹)"
+                  label="Shipping Charge (â‚¹)"
                   name="shippingCharge"
                   type="number"
                   min="0"
@@ -570,7 +655,7 @@ export default function NewBooking() {
 
                 {form.paymentMode === "COD" && (
                   <Field
-                    label="COD Collection (₹)"
+                    label="COD Collection (â‚¹)"
                     name="codAmount"
                     type="number"
                     min="0"
@@ -584,7 +669,7 @@ export default function NewBooking() {
               <div className="me-total">
                 <span>Shipping Fee Payable</span>
                 <strong>
-                  ₹
+                  â‚¹
                   {(Number(form.shippingCharge) || 0)
                     .toLocaleString("en-IN")}
                 </strong>
@@ -620,11 +705,11 @@ export default function NewBooking() {
                 <p>Sender: {form.senderName}</p>
                 <p>Receiver: {form.receiverName}</p>
                 <p>
-                  Route: {form.senderCity} →{" "}
+                  Route: {form.senderCity} â†’{" "}
                   {form.receiverCity}
                 </p>
                 <p>Weight: {form.weight} kg</p>
-                <p>Shipping: ₹{form.shippingCharge}</p>
+                <p>Shipping: â‚¹{form.shippingCharge}</p>
               </div>
             </>
           )}
@@ -713,8 +798,8 @@ export default function NewBooking() {
                   </div>
 
                   <p>
-                    {booking.senderCity || "—"} →{" "}
-                    {booking.receiverCity || "—"}
+                    {booking.senderCity || "â€”"} â†’{" "}
+                    {booking.receiverCity || "â€”"}
                   </p>
 
                   <small>
@@ -750,3 +835,4 @@ export default function NewBooking() {
     </div>
   );
 }
+
