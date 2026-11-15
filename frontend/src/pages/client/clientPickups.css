@@ -1,0 +1,277 @@
+
+.cp-page {
+  padding: 8px 0 35px;
+}
+
+.cp-header,
+.cp-list-header,
+.cp-list-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.cp-header {
+  margin-bottom: 25px;
+}
+
+.cp-header h1 {
+  font-size: 28px;
+  color: #172342;
+  margin: 0 0 8px;
+}
+
+.cp-header p {
+  margin: 0;
+  color: #8793ac;
+  font-size: 14px;
+}
+
+.cp-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #5947ef;
+  color: #fff;
+  border: 0;
+  border-radius: 11px;
+  padding: 13px 18px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.cp-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cp-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 24px;
+}
+
+.cp-stat,
+.cp-card {
+  background: #fff;
+  border: 1px solid #e6eaf4;
+  border-radius: 17px;
+  padding: 23px;
+  box-shadow: 0 6px 22px rgba(20, 35, 70, 0.035);
+}
+
+.cp-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  color: #5947ef;
+}
+
+.cp-stat span {
+  color: #8995ac;
+  font-size: 13px;
+}
+
+.cp-stat strong {
+  font-size: 28px;
+  color: #182441;
+}
+
+.cp-card {
+  margin-bottom: 23px;
+}
+
+.cp-card h2 {
+  color: #1b2846;
+  font-size: 20px;
+  margin: 0 0 20px;
+}
+
+.cp-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+  margin-bottom: 23px;
+}
+
+.cp-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #354360;
+}
+
+.cp-form-grid input,
+.cp-form-grid textarea,
+.cp-list-actions select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dfe5f2;
+  border-radius: 10px;
+  outline: none;
+  font: inherit;
+  color: #253453;
+  background: #fff;
+}
+
+.cp-form-grid input:focus,
+.cp-form-grid textarea:focus {
+  border-color: #5947ef;
+}
+
+.cp-wide {
+  grid-column: 1 / -1;
+}
+
+.cp-success,
+.cp-error {
+  padding: 14px 17px;
+  border-radius: 11px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+.cp-success {
+  background: #e8f9ef;
+  color: #167c49;
+}
+
+.cp-error {
+  background: #fff0f0;
+  color: #b73343;
+}
+
+.cp-list-header {
+  margin-bottom: 18px;
+}
+
+.cp-list-header h2 {
+  margin: 0;
+}
+
+.cp-list-actions button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 14px;
+  border: 1px solid #dfe5f2;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.cp-table-wrap {
+  overflow-x: auto;
+}
+
+.cp-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.cp-table th,
+.cp-table td {
+  padding: 16px 13px;
+  border-bottom: 1px solid #eef0f6;
+  font-size: 13px;
+  color: #344363;
+}
+
+.cp-table th {
+  background: #f8f9fd;
+  color: #8290a8;
+  font-size: 11px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cp-table td small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #8a96ad;
+  margin-top: 7px;
+}
+
+.cp-status {
+  display: inline-flex;
+  border-radius: 25px;
+  padding: 7px 11px;
+  font-size: 11px;
+  font-weight: 800;
+  background: #eef0f7;
+}
+
+.cp-pending {
+  color: #ae721a;
+  background: #fff2df;
+}
+
+.cp-approved {
+  color: #276ad0;
+  background: #e7f0ff;
+}
+
+.cp-picked-up {
+  color: #168650;
+  background: #e2f8eb;
+}
+
+.cp-rejected,
+.cp-cancelled {
+  color: #c04a50;
+  background: #ffe9ea;
+}
+
+.cp-cancel {
+  border: 0;
+  background: #fff0f0;
+  color: #c7444e;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 50px 15px;
+  color: #8794ac;
+}
+
+.cp-empty h3 {
+  color: #253453;
+  margin: 0;
+}
+
+@media (max-width: 1000px) {
+  .cp-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .cp-stats,
+  .cp-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cp-header h1 {
+    font-size: 23px;
+  }
+
+  .cp-stat,
+  .cp-card {
+    padding: 18px;
+  }
+}

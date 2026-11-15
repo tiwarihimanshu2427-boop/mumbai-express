@@ -1,0 +1,286 @@
+
+/* MUMBAI EXPRESS CLIENT SETTINGS */
+
+.cst-page {
+  width: 100%;
+  max-width: 1150px;
+  min-width: 0;
+  padding: 10px 0 40px;
+  color: #172342;
+}
+
+.cst-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 27px;
+}
+
+.cst-header h1 {
+  margin: 0 0 9px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: #172342;
+}
+
+.cst-header p {
+  margin: 0;
+  color: #8995ac;
+  font-size: 14px;
+}
+
+.cst-panel {
+  padding: 30px;
+  margin-bottom: 25px;
+  background: #fff;
+  border: 1px solid #e6eaf4;
+  border-radius: 19px;
+  box-shadow: 0 8px 28px rgba(20,35,70,.04);
+}
+
+.cst-section-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 27px;
+}
+
+.cst-icon {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #eeebff;
+  color: #5947ef;
+  border-radius: 15px;
+}
+
+.cst-section-title h2 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #1b2846;
+}
+
+.cst-section-title p {
+  margin: 0;
+  color: #8995ac;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cst-options {
+  border-top: 1px solid #edf0f6;
+}
+
+.cst-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid #edf0f6;
+  cursor: pointer;
+}
+
+.cst-option strong {
+  color: #253453;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.cst-option p {
+  margin: 8px 0 0;
+  color: #8995ac;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.cst-option input {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  accent-color: #5947ef;
+  cursor: pointer;
+}
+
+.cst-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 25px;
+}
+
+.cst-primary,
+.cst-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 19px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.cst-primary {
+  background: linear-gradient(135deg,#6855f5,#4936dd);
+  color: #fff;
+  border: 0;
+  box-shadow: 0 7px 20px rgba(89,71,239,.18);
+}
+
+.cst-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 25px rgba(89,71,239,.24);
+}
+
+.cst-outline {
+  background: #fff;
+  color: #354563;
+  border: 1px solid #dfe5f2;
+}
+
+.cst-outline:hover:not(:disabled) {
+  color: #5947ef;
+  background: #f8f7ff;
+  border-color: #c9c1ff;
+}
+
+.cst-primary:disabled,
+.cst-outline:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.cst-password-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 540px;
+}
+
+.cst-password-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.cst-password-form label span {
+  color: #354563;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.cst-password-form input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #dfe5f2;
+  border-radius: 11px;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+  color: #253453;
+  background: #fafbff;
+  transition: .2s ease;
+}
+
+.cst-password-form input:focus {
+  border-color: #5947ef;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(89,71,239,.08);
+}
+
+.cst-error,
+.cst-success {
+  padding: 15px 18px;
+  border-radius: 11px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cst-error {
+  background: #fff0f0;
+  color: #b73343;
+  border: 1px solid #ffd9dd;
+}
+
+.cst-success {
+  background: #e8f9ef;
+  color: #167c49;
+  border: 1px solid #c8efd9;
+}
+
+.cst-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #f2f4fb;
+  color: #7c89a1;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.cst-primary:focus-visible,
+.cst-outline:focus-visible {
+  outline: 3px solid rgba(89,71,239,.3);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .cst-panel {
+    padding: 23px;
+  }
+
+  .cst-header h1 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cst-page {
+    padding-top: 5px;
+  }
+
+  .cst-panel {
+    padding: 18px;
+  }
+
+  .cst-header h1 {
+    font-size: 23px;
+  }
+
+  .cst-section-title {
+    align-items: flex-start;
+  }
+
+  .cst-section-title h2 {
+    font-size: 17px;
+  }
+
+  .cst-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .cst-actions .cst-primary {
+    width: 100%;
+  }
+
+  .cst-password-form {
+    max-width: 100%;
+  }
+}

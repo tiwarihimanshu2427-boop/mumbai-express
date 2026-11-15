@@ -1,0 +1,557 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* ==========================================
+   MUMBAI EXPRESS
+   AURORA EDITION — PREMIUM LOGIN PAGE
+========================================== */
+
+.me-login-page {
+  --primary: #4f46e5;
+  --primary-light: #8b5cf6;
+  --primary-dark: #3730a3;
+  --text: #17213c;
+  --muted: #8490aa;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 50% 50%;
+  background: #f7f8fe;
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  overflow: hidden;
+}
+
+.me-login-page *,
+.me-login-page *::before,
+.me-login-page *::after {
+  box-sizing: border-box;
+}
+
+/* LEFT LOGIN PANEL */
+
+.me-login-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 590px;
+  margin: auto;
+  padding: 48px 56px;
+  animation: meLoginEnter .7s ease both;
+}
+
+.me-login-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.me-login-logo {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 19px;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    #4f46e5 0%,
+    #8b5cf6 100%
+  );
+  box-shadow:
+    0 14px 30px rgba(79,70,229,.24),
+    inset 0 1px 0 rgba(255,255,255,.2);
+}
+
+.me-login-logo svg {
+  width: 31px;
+  height: 31px;
+}
+
+.me-login-brand h1 {
+  margin: 0;
+  color: #111b36;
+  font-family: "Manrope", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -.9px;
+}
+
+.me-login-brand p {
+  margin: 5px 0 0;
+  color: #8792ad;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* INTRO */
+
+.me-login-intro {
+  margin: 64px 0 36px;
+}
+
+.me-login-intro span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 1px solid #ddd6fe;
+  border-radius: 50px;
+  background: #f0edff;
+  color: #5946d2;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.me-login-intro h2 {
+  margin: 23px 0 13px;
+  color: #111b36;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(34px,3.4vw,49px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.16;
+}
+
+.me-login-intro p {
+  max-width: 420px;
+  margin: 0;
+  color: #8490aa;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* FORM */
+
+.me-login-panel form {
+  width: 100%;
+}
+
+.me-login-panel form label {
+  display: block;
+  margin: 23px 0 10px;
+  color: #303c5a;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.me-login-input {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 18px;
+  border: 1px solid #dfe3f1;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(25,35,85,.035);
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease,
+    transform .25s ease;
+}
+
+.me-login-input:hover {
+  border-color: #c5b9ff;
+}
+
+.me-login-input:focus-within {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 4px rgba(139,92,246,.1);
+  transform: translateY(-1px);
+}
+
+.me-login-input > svg {
+  color: #7563e8;
+  flex-shrink: 0;
+}
+
+.me-login-input input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #17213c;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.me-login-input input::placeholder {
+  color: #a2abc1;
+  font-weight: 400;
+}
+
+.me-login-input input:-webkit-autofill {
+  -webkit-text-fill-color: #17213c;
+  -webkit-box-shadow: 0 0 0 1000px white inset;
+}
+
+.me-login-eye {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #6b5bdd;
+  cursor: pointer;
+  transition:
+    color .2s ease,
+    background .2s ease;
+}
+
+.me-login-eye:hover {
+  background: #f0edff;
+  color: #4f46e5;
+}
+
+/* SIGN IN BUTTON */
+
+.me-login-submit {
+  width: 100%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding: 16px 20px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 15px;
+  background: linear-gradient(
+    110deg,
+    #4f46e5 0%,
+    #7150e9 55%,
+    #8b5cf6 100%
+  );
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow:
+    0 13px 27px rgba(79,70,229,.25),
+    inset 0 1px 0 rgba(255,255,255,.15);
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    filter .25s ease;
+}
+
+.me-login-submit:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 19px 34px rgba(79,70,229,.34);
+  filter: brightness(1.06);
+}
+
+.me-login-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.me-login-submit:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+/* ERROR MESSAGE */
+
+.me-login-error {
+  margin: 15px 0 0;
+  padding: 14px 16px;
+  border: 1px solid #fecaca;
+  border-radius: 11px;
+  background: #fff1f2;
+  color: #b91c1c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* SECURITY TEXT */
+
+.me-login-secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 30px;
+  color: #8994ae;
+  font-size: 12px;
+  text-align: center;
+}
+
+.me-login-secure svg {
+  color: #6d5ce7;
+}
+
+/* ==========================================
+   RIGHT AURORA PANEL
+========================================== */
+
+.me-login-side {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 75px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(
+      circle at 85% 18%,
+      rgba(167,139,250,.32),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 14% 88%,
+      rgba(59,130,246,.28),
+      transparent 40%
+    ),
+    linear-gradient(
+      145deg,
+      #111b36 0%,
+      #253a83 47%,
+      #5b35bc 100%
+    );
+}
+
+.me-login-side::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  top: -270px;
+  right: -235px;
+  z-index: -1;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 65px rgba(255,255,255,.035),
+    0 0 0 130px rgba(255,255,255,.025),
+    0 0 0 195px rgba(255,255,255,.018);
+}
+
+.me-login-side::after {
+  content: "";
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  bottom: -220px;
+  left: -180px;
+  z-index: -1;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 55px rgba(255,255,255,.035),
+    0 0 0 110px rgba(255,255,255,.025);
+}
+
+.me-login-side-content {
+  position: relative;
+  width: 100%;
+  max-width: 490px;
+  animation: meLoginEnter .9s ease both;
+}
+
+.me-login-side-content > svg {
+  width: 88px;
+  height: 88px;
+  padding: 21px;
+  margin-bottom: 36px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 25px;
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  box-shadow: 0 20px 55px rgba(8,13,40,.18);
+  backdrop-filter: blur(16px);
+}
+
+.me-login-side-content h2 {
+  margin: 0 0 23px;
+  color: #fff;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(38px,3.7vw,57px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.17;
+  text-shadow: 0 4px 25px rgba(0,0,0,.1);
+}
+
+.me-login-side-content p {
+  max-width: 440px;
+  margin: 0;
+  color: #d7defd;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+/* FOCUS ACCESSIBILITY */
+
+.me-login-page button:focus-visible,
+.me-login-page input:focus-visible {
+  outline: 3px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+/* ANIMATION */
+
+@keyframes meLoginEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .me-login-page {
+    grid-template-columns: 55% 45%;
+  }
+
+  .me-login-panel {
+    padding: 40px 36px;
+  }
+
+  .me-login-side {
+    padding: 40px;
+  }
+
+  .me-login-side-content h2 {
+    font-size: 39px;
+  }
+}
+
+@media (max-width: 760px) {
+  .me-login-page {
+    display: block;
+    min-height: 100dvh;
+    overflow: auto;
+  }
+
+  .me-login-panel {
+    max-width: 540px;
+    padding: 35px 25px 48px;
+  }
+
+  .me-login-intro {
+    margin: 55px 0 32px;
+  }
+
+  .me-login-side {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .me-login-panel {
+    padding: 28px 20px 40px;
+  }
+
+  .me-login-logo {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+  }
+
+  .me-login-brand h1 {
+    font-size: 20px;
+  }
+
+  .me-login-intro h2 {
+    font-size: 35px;
+    letter-spacing: -1.5px;
+  }
+
+  .me-login-input,
+  .me-login-submit {
+    min-height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me-login-page *,
+  .me-login-page *::before,
+  .me-login-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* MUMBAI EXPRESS — LOGIN FINAL POLISH */
+
+@media (min-width: 761px) {
+  .me-login-page {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .me-login-panel {
+    max-height: 100dvh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
+  .me-login-intro {
+    margin-top: clamp(28px, 5vh, 64px);
+    margin-bottom: 28px;
+  }
+
+  .me-login-side {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .me-login-side-content h2 {
+    font-size: clamp(36px, 3.6vw, 56px);
+  }
+}
+
+@media (max-height: 800px) and (min-width: 761px) {
+  .me-login-panel {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .me-login-intro {
+    margin-top: 25px;
+    margin-bottom: 20px;
+  }
+
+  .me-login-intro h2 {
+    margin-top: 15px;
+  }
+
+  .me-login-panel form label {
+    margin-top: 15px;
+  }
+
+  .me-login-submit {
+    margin-top: 22px;
+  }
+
+  .me-login-secure {
+    margin-top: 18px;
+  }
+}
+

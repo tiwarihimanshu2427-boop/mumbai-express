@@ -1,0 +1,456 @@
+
+/* ==========================================
+   MUMBAI EXPRESS — AURORA EDITION
+   PREMIUM COURIER MANAGEMENT
+========================================== */
+
+.me-couriers-page {
+  width: 100%;
+  min-width: 0;
+  color: #1c2746;
+}
+
+.me-couriers-heading {
+  margin-bottom: 26px;
+}
+
+.me-couriers-heading h2 {
+  color: #18213d;
+  font-size: clamp(23px, 2.5vw, 30px);
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+
+.me-couriers-heading p,
+.me-couriers-toolbar p,
+.me-couriers-calculator-head p,
+.me-couriers-modal-head p {
+  color: #8490a8;
+  line-height: 1.6;
+}
+
+/* BUTTONS */
+
+.me-couriers-primary,
+.me-couriers-outline {
+  min-height: 44px;
+  padding: 12px 18px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-weight: 800;
+  transition: all .2s;
+}
+
+.me-couriers-primary {
+  border-color: #4f46e5;
+  background: linear-gradient(110deg, #4f46e5, #7451ec);
+  color: #fff;
+  box-shadow: 0 8px 22px #4f46e52b;
+}
+
+.me-couriers-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px #4f46e53b;
+}
+
+.me-couriers-outline {
+  border-color: #dfe4f1;
+  background: #fff;
+  color: #5146c2;
+}
+
+.me-couriers-outline:hover:not(:disabled) {
+  background: #f3f1ff;
+  border-color: #c4b5fd;
+}
+
+.me-couriers-primary:disabled,
+.me-couriers-outline:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* STATS */
+
+.me-couriers-stats {
+  gap: 17px;
+  margin-bottom: 26px;
+}
+
+.me-couriers-stat {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 24px;
+  border: 1px solid #e5e9f4;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 30px #1c27500b;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.me-couriers-stat::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #4f46e5, #8b5cf6);
+}
+
+.me-couriers-stat:nth-child(2)::before {
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+
+.me-couriers-stat:nth-child(3)::before {
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+}
+
+.me-couriers-stat:nth-child(4)::before {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.me-couriers-stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 38px #3038781b;
+}
+
+.me-couriers-stat svg {
+  color: #4f46e5;
+  width: 23px;
+  height: 23px;
+}
+
+.me-couriers-stat:nth-child(2) svg {
+  color: #2563eb;
+}
+
+.me-couriers-stat:nth-child(3) svg {
+  color: #16a34a;
+}
+
+.me-couriers-stat:nth-child(4) svg {
+  color: #e49a1c;
+}
+
+.me-couriers-stat span {
+  color: #8290aa;
+  font-weight: 650;
+}
+
+.me-couriers-stat strong {
+  color: #242d50;
+  font-size: clamp(23px, 2.4vw, 31px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* COURIER LIST CARD */
+
+.me-couriers-card {
+  min-width: 0;
+  margin-bottom: 25px;
+  border: 1px solid #e5e9f4;
+  border-radius: 19px;
+  background: #fff;
+  box-shadow: 0 10px 34px #1c27500c;
+}
+
+.me-couriers-toolbar {
+  padding: 25px;
+  border-bottom: 1px solid #edf0f8;
+}
+
+.me-couriers-toolbar h3,
+.me-couriers-calculator-head h3 {
+  color: #202a49;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.me-couriers-tools {
+  gap: 11px;
+}
+
+.me-couriers-search {
+  min-height: 44px;
+  border: 1px solid #dfe4f1;
+  border-radius: 11px;
+  background: #fafbff;
+  color: #8994ac;
+}
+
+.me-couriers-search:focus-within {
+  background: #fff;
+  border-color: #818cf8;
+  box-shadow: 0 0 0 4px #6366f119;
+}
+
+.me-couriers-search input {
+  min-width: 190px;
+  background: transparent;
+  color: #263251;
+  font-family: inherit;
+}
+
+.me-couriers-tools > select {
+  min-height: 44px;
+  border-color: #dfe4f1;
+  border-radius: 11px;
+  color: #455172;
+}
+
+/* COURIER TABLE */
+
+.me-couriers-table th {
+  padding: 17px 18px;
+  background: #f5f6ff;
+  color: #697695;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.me-couriers-table td {
+  padding: 18px;
+  border-top: 1px solid #edf0f8;
+  color: #3b4764;
+}
+
+.me-couriers-table tbody tr:hover {
+  background: #fafaff;
+}
+
+.me-couriers-table td strong {
+  color: #4f46e5;
+}
+
+.me-couriers-table td small {
+  color: #929db2;
+}
+
+.me-couriers-status {
+  min-height: 35px;
+  padding: 8px 12px;
+  border: 1px solid #dedbff;
+  border-radius: 9px;
+  background: #f0efff;
+  color: #5146c2;
+  font-weight: 750;
+}
+
+/* ACTION BUTTONS */
+
+.me-couriers-actions {
+  gap: 8px;
+}
+
+.me-couriers-actions button {
+  display: grid;
+  place-items: center;
+  padding: 9px;
+  border: 1px solid #e3e0ff;
+  border-radius: 9px;
+  background: #f0efff;
+  color: #4f46e5;
+}
+
+.me-couriers-actions button:hover {
+  background: #e5e2ff;
+}
+
+.me-couriers-actions button.danger {
+  border-color: #ffe1e1;
+  background: #fff0f1;
+  color: #ce4545;
+}
+
+.me-couriers-empty svg {
+  color: #6d5fe2;
+}
+
+.me-couriers-empty button {
+  color: #4f46e5;
+}
+
+/* RATE CALCULATOR */
+
+.me-couriers-calculator {
+  padding: 28px;
+}
+
+.me-couriers-calculator-head {
+  margin-bottom: 27px;
+}
+
+.me-couriers-calculator-head svg {
+  color: #5b4cce;
+}
+
+.me-couriers-calc-grid {
+  gap: 18px;
+}
+
+.me-couriers-calc-grid label {
+  min-width: 0;
+  color: #45516e;
+  font-weight: 700;
+}
+
+.me-couriers-calc-grid input,
+.me-couriers-calc-grid select {
+  min-width: 0;
+  min-height: 45px;
+  padding: 13px 14px;
+  border-color: #dfe4f1;
+  border-radius: 11px;
+  background: #fafbff;
+  color: #263251;
+}
+
+.me-couriers-calc-grid input:focus,
+.me-couriers-calc-grid select:focus {
+  border-color: #818cf8;
+  background: #fff;
+  box-shadow: 0 0 0 4px #6366f119;
+}
+
+/* CALCULATED RATE RESULTS */
+
+.me-couriers-result {
+  gap: 17px;
+  margin-top: 27px;
+}
+
+.me-couriers-result > div {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid #e4e3ff;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #f8f9ff, #f3f0ff);
+}
+
+.me-couriers-result > div:nth-child(2) {
+  border-color: #dce9ff;
+  background: linear-gradient(145deg, #f8fbff, #eff6ff);
+}
+
+.me-couriers-result > div:nth-child(3) {
+  border-color: #d4efdf;
+  background: linear-gradient(145deg, #f8fffb, #effcf5);
+}
+
+.me-couriers-result span {
+  color: #8490a8;
+  font-weight: 650;
+}
+
+.me-couriers-result strong {
+  color: #4f46e5;
+  font-size: 21px;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+
+.me-couriers-result > div:nth-child(2) strong {
+  color: #2563eb;
+}
+
+.me-couriers-result > div:nth-child(3) strong {
+  color: #16834f;
+}
+
+.me-couriers-calc-note {
+  color: #8490a8;
+  line-height: 1.7;
+}
+
+/* MODAL */
+
+.me-couriers-overlay {
+  background: #0b1126b8;
+  backdrop-filter: blur(5px);
+}
+
+.me-couriers-modal {
+  padding: 29px;
+  border: 1px solid #e5e9f4;
+  border-radius: 22px;
+  box-shadow: 0 28px 80px #090f2e52;
+}
+
+.me-couriers-modal-head h3 {
+  color: #1d2745;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.me-couriers-modal-head button {
+  border-radius: 10px;
+  background: #f2f3fa;
+  color: #66718b;
+}
+
+.me-couriers-form-grid label {
+  min-width: 0;
+  color: #45516e;
+}
+
+.me-couriers-form-grid input,
+.me-couriers-form-grid select,
+.me-couriers-form-grid textarea {
+  min-width: 0;
+  padding: 13px 14px;
+  border-color: #dfe4f1;
+  border-radius: 11px;
+  background: #fafbff;
+  color: #263251;
+}
+
+.me-couriers-form-grid input:focus,
+.me-couriers-form-grid select:focus,
+.me-couriers-form-grid textarea:focus {
+  border-color: #818cf8;
+  background: #fff;
+  box-shadow: 0 0 0 4px #6366f119;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+  .me-couriers-calculator {
+    padding: 20px;
+  }
+
+  .me-couriers-calc-grid,
+  .me-couriers-result {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .me-couriers-stats {
+    gap: 10px;
+  }
+
+  .me-couriers-stat {
+    padding: 16px;
+  }
+
+  .me-couriers-toolbar {
+    padding: 18px;
+  }
+
+  .me-couriers-tools,
+  .me-couriers-search {
+    width: 100%;
+  }
+
+  .me-couriers-search input {
+    min-width: 0;
+    width: 100%;
+    flex: 1;
+  }
+
+  .me-couriers-modal {
+    padding: 20px;
+  }
+}

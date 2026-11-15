@@ -1,0 +1,30 @@
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Keep environment examples
+!.env.example
+!**/.env.example
+
+# Frontend builds
+dist/
+**/dist/
+
+# Logs
+*.log
+logs/
+
+# Uploads
+backend/uploads/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/

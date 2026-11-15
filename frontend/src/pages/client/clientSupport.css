@@ -1,0 +1,581 @@
+
+/* =====================================
+   MUMBAI EXPRESS - CLIENT SUPPORT
+===================================== */
+
+.cs-page {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0 40px;
+  color: #172342;
+}
+
+/* HEADER */
+
+.cs-header,
+.cs-toolbar,
+.cs-tools,
+.cs-ticket-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cs-header {
+  margin-bottom: 28px;
+}
+
+.cs-header h1 {
+  margin: 0 0 9px;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  color: #172342;
+}
+
+.cs-header p,
+.cs-ticket-heading p {
+  margin: 0;
+  color: #8995ac;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* BUTTONS */
+
+.cs-primary,
+.cs-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cs-primary {
+  background: linear-gradient(
+    135deg,
+    #6855f5,
+    #4835dc
+  );
+  color: #fff;
+  border: 1px solid transparent;
+  box-shadow: 0 7px 20px rgba(89, 71, 239, 0.18);
+}
+
+.cs-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 25px rgba(89, 71, 239, 0.24);
+}
+
+.cs-outline {
+  background: #fff;
+  color: #354563;
+  border: 1px solid #dfe5f2;
+}
+
+.cs-outline:hover:not(:disabled) {
+  background: #f8f7ff;
+  color: #5947ef;
+  border-color: #c4baff;
+}
+
+.cs-primary:disabled,
+.cs-outline:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* STATISTICS */
+
+.cs-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.cs-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 23px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid #e6eaf4;
+  box-shadow: 0 8px 28px rgba(20, 35, 70, 0.04);
+  color: #5947ef;
+  transition: all 0.2s ease;
+}
+
+.cs-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 30px rgba(20, 35, 70, 0.08);
+}
+
+.cs-stat > svg {
+  width: 46px;
+  height: 46px;
+  padding: 11px;
+  border-radius: 14px;
+  background: #efedff;
+}
+
+.cs-stat:nth-child(2) > svg {
+  background: #e8f3ff;
+  color: #2977d3;
+}
+
+.cs-stat:nth-child(3) > svg {
+  background: #fff3df;
+  color: #d48a1a;
+}
+
+.cs-stat:nth-child(4) > svg {
+  background: #e5f9ee;
+  color: #16965c;
+}
+
+.cs-stat span {
+  color: #8995ac;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.cs-stat strong {
+  color: #182441;
+  font-size: 28px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* PANELS */
+
+.cs-panel {
+  min-width: 0;
+  margin-bottom: 24px;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #e6eaf4;
+  border-radius: 19px;
+  box-shadow: 0 8px 28px rgba(20, 35, 70, 0.04);
+}
+
+.cs-panel h2 {
+  margin: 0 0 21px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #1b2846;
+}
+
+/* CREATE TICKET FORM */
+
+.cs-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+  margin-bottom: 24px;
+}
+
+.cs-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  color: #354563;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cs-form-grid input,
+.cs-form-grid select,
+.cs-form-grid textarea,
+.cs-reply textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #dfe5f2;
+  border-radius: 11px;
+  font: inherit;
+  font-size: 13px;
+  color: #253453;
+  background: #fafbff;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.cs-form-grid input:focus,
+.cs-form-grid select:focus,
+.cs-form-grid textarea:focus,
+.cs-reply textarea:focus {
+  border-color: #5947ef;
+  box-shadow: 0 0 0 3px rgba(89, 71, 239, 0.09);
+  background: #fff;
+}
+
+.cs-form-grid input::placeholder,
+.cs-form-grid textarea::placeholder,
+.cs-reply textarea::placeholder {
+  color: #a2aec1;
+}
+
+.cs-form-grid textarea,
+.cs-reply textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.cs-wide {
+  grid-column: 1 / -1;
+}
+
+/* TOOLBAR */
+
+.cs-toolbar {
+  margin-bottom: 23px;
+}
+
+.cs-toolbar h2 {
+  margin: 0;
+}
+
+.cs-tools {
+  gap: 11px;
+}
+
+.cs-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 220px;
+  padding: 0 14px;
+  border: 1px solid #dfe5f2;
+  border-radius: 11px;
+  color: #8995ac;
+  background: #fafbff;
+}
+
+.cs-search:focus-within {
+  border-color: #5947ef;
+  box-shadow: 0 0 0 3px rgba(89, 71, 239, 0.08);
+}
+
+.cs-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 13px 0;
+  font-size: 13px;
+  color: #253453;
+  background: transparent;
+}
+
+.cs-tools select {
+  padding: 13px 15px;
+  border: 1px solid #dfe5f2;
+  border-radius: 11px;
+  background: #fff;
+  color: #354563;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+}
+
+/* TICKETS TABLE */
+
+.cs-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #edf0f6;
+  border-radius: 13px;
+}
+
+.cs-table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.cs-table th,
+.cs-table td {
+  padding: 17px 14px;
+  border-bottom: 1px solid #edf0f6;
+  font-size: 12px;
+  color: #354563;
+}
+
+.cs-table th {
+  background: #f7f8fd;
+  color: #8592aa;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cs-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.cs-table tbody tr:hover {
+  background: #fafaff;
+}
+
+.cs-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cs-table td strong {
+  color: #243451;
+  font-weight: 800;
+}
+
+/* TICKET STATUS */
+
+.cs-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 13px;
+  border-radius: 25px;
+  background: #eef0ff;
+  color: #5947ef;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* TICKET DETAILS */
+
+.cs-ticket-heading {
+  padding: 25px 0;
+  border-bottom: 1px solid #edf0f6;
+}
+
+.cs-ticket-heading h2 {
+  margin: 0 0 9px;
+  font-size: 21px;
+  color: #1b2846;
+  overflow-wrap: anywhere;
+}
+
+.cs-ticket-heading p {
+  font-size: 13px;
+}
+
+/* CHAT / MESSAGES */
+
+.cs-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 27px 0;
+  min-height: 120px;
+}
+
+.cs-message {
+  max-width: 82%;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #f3f5fb;
+  color: #354563;
+  border: 1px solid #edf0f6;
+  overflow-wrap: anywhere;
+}
+
+.cs-own {
+  align-self: flex-end;
+  background: #eeebff;
+  border-color: #e3ddff;
+  border-bottom-right-radius: 5px;
+}
+
+.cs-staff {
+  align-self: flex-start;
+  background: #f4f7fc;
+  border-bottom-left-radius: 5px;
+}
+
+.cs-message strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #253453;
+}
+
+.cs-message p {
+  white-space: pre-wrap;
+  line-height: 1.75;
+  font-size: 13px;
+  margin: 11px 0;
+}
+
+.cs-message small {
+  color: #8995ac;
+  font-size: 11px;
+}
+
+/* REPLY FORM */
+
+.cs-reply {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 1px solid #edf0f6;
+}
+
+.cs-reply textarea {
+  min-height: 100px;
+}
+
+.cs-reply button {
+  min-width: 140px;
+}
+
+/* ALERTS */
+
+.cs-error,
+.cs-success {
+  padding: 15px 18px;
+  border-radius: 11px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cs-error {
+  background: #fff0f0;
+  color: #b73343;
+  border: 1px solid #ffd9dd;
+}
+
+.cs-success {
+  background: #e8f9ef;
+  color: #167c49;
+  border: 1px solid #c8efd9;
+}
+
+/* EMPTY STATE */
+
+.cs-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 65px 15px;
+  color: #8995ac;
+}
+
+.cs-empty > svg {
+  color: #7565ed;
+}
+
+.cs-empty h3 {
+  color: #253453;
+  font-size: 17px;
+  margin: 0;
+}
+
+.cs-empty p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ACCESSIBILITY */
+
+.cs-primary:focus-visible,
+.cs-outline:focus-visible,
+.cs-tools select:focus-visible {
+  outline: 3px solid rgba(89, 71, 239, 0.3);
+  outline-offset: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .cs-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .cs-header {
+    align-items: flex-start;
+  }
+
+  .cs-tools {
+    width: 100%;
+  }
+
+  .cs-search {
+    flex: 1;
+  }
+
+  .cs-message {
+    max-width: 92%;
+  }
+}
+
+@media (max-width: 600px) {
+  .cs-page {
+    padding-top: 5px;
+  }
+
+  .cs-header h1 {
+    font-size: 24px;
+  }
+
+  .cs-stats,
+  .cs-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-wide {
+    grid-column: auto;
+  }
+
+  .cs-stat,
+  .cs-panel {
+    padding: 18px;
+  }
+
+  .cs-tools {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cs-search {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .cs-tools select {
+    width: 100%;
+  }
+
+  .cs-message {
+    max-width: 100%;
+  }
+
+  .cs-reply button {
+    width: 100%;
+  }
+}

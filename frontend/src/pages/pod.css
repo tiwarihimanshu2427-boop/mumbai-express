@@ -1,0 +1,376 @@
+
+/* MUMBAI EXPRESS — AURORA POD */
+
+.me-pod-page {
+  width: 100%;
+  min-width: 0;
+  color: #1c2746;
+}
+
+.me-pod-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.me-pod-heading h2 {
+  margin: 0 0 7px;
+  color: #18213d;
+  font-size: clamp(23px, 2.5vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.me-pod-heading p {
+  margin: 0;
+  color: #8792a9;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.me-pod-heading-icon {
+  display: grid;
+  place-items: center;
+  padding: 15px;
+  border: 1px solid #e1deff;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #eae9ff, #f4eaff);
+  color: #4f46e5;
+}
+
+.me-pod-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 25px;
+}
+
+.me-pod-stats > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 24px;
+  overflow: hidden;
+  border: 1px solid #e5e9f4;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 30px #1c27500b;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.me-pod-stats > div::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #4f46e5, #8b5cf6);
+}
+
+.me-pod-stats > div:nth-child(2)::before {
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+
+.me-pod-stats > div:nth-child(3)::before {
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+}
+
+.me-pod-stats > div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 17px 40px #30387819;
+}
+
+.me-pod-stats span {
+  color: #8290aa;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.me-pod-stats strong {
+  color: #4f46e5;
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.me-pod-stats > div:nth-child(2) strong {
+  color: #2563eb;
+}
+
+.me-pod-stats > div:nth-child(3) strong {
+  color: #16834f;
+}
+
+/* LAYOUT */
+
+.me-pod-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(300px, 0.85fr)
+    minmax(0, 1.6fr);
+  align-items: start;
+  gap: 21px;
+}
+
+.me-pod-card {
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid #e5e9f4;
+  border-radius: 19px;
+  background: #fff;
+  box-shadow: 0 10px 34px #1c27500c;
+}
+
+.me-pod-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 24px;
+  color: #202a49;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.me-pod-card h3 svg {
+  color: #5b4cce;
+}
+
+.me-pod-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 19px;
+  color: #45516e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.me-pod-card input,
+.me-pod-card select,
+.me-pod-card textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid #dfe4f1;
+  border-radius: 11px;
+  background: #fafbff;
+  color: #263251;
+  font: inherit;
+  font-weight: 400;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+.me-pod-card input:focus,
+.me-pod-card select:focus,
+.me-pod-card textarea:focus {
+  border-color: #818cf8;
+  background: #fff;
+  box-shadow: 0 0 0 4px #6366f119;
+}
+
+.me-pod-card textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+.me-pod-card input[type="file"] {
+  background: #f7f7ff;
+  border-style: dashed;
+  cursor: pointer;
+}
+
+.me-pod-card input[type="file"]::file-selector-button {
+  padding: 9px 12px;
+  margin-right: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #e8e5ff;
+  color: #4f46e5;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.me-pod-card label small {
+  color: #929cb1;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.me-pod-note {
+  padding: 15px;
+  margin-bottom: 17px;
+  border: 1px solid #f5e2b9;
+  border-radius: 11px;
+  background: #fff8e9;
+  color: #986916;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.me-pod-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 46px;
+  padding: 13px;
+  border: 1px solid #4f46e5;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #4f46e5, #7451ec);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 22px #4f46e52b;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.me-pod-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px #4f46e53b;
+}
+
+.me-pod-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.me-pod-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.me-pod-list-heading span {
+  color: #8994aa;
+  font-size: 12px;
+}
+
+.me-pod-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  margin-bottom: 19px;
+  border: 1px solid #dfe4f1;
+  border-radius: 11px;
+  background: #fafbff;
+  color: #8792ab;
+}
+
+.me-pod-search:focus-within {
+  background: #fff;
+  border-color: #818cf8;
+  box-shadow: 0 0 0 4px #6366f119;
+}
+
+.me-pod-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.me-pod-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.me-pod-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: left;
+  font-size: 12px;
+}
+
+.me-pod-table th {
+  padding: 16px;
+  background: #f5f6ff;
+  color: #697695;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.me-pod-table td {
+  padding: 17px 16px;
+  border-bottom: 1px solid #edf0f8;
+  color: #3b4764;
+}
+
+.me-pod-table tbody tr:hover {
+  background: #fafaff;
+}
+
+.me-pod-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.me-pod-actions button {
+  display: grid;
+  place-items: center;
+  padding: 9px;
+  border: 1px solid #e3e0ff;
+  border-radius: 9px;
+  background: #f0efff;
+  color: #4f46e5;
+  cursor: pointer;
+}
+
+.me-pod-actions button:hover {
+  background: #e5e2ff;
+}
+
+.me-pod-actions button.danger {
+  border-color: #ffe1e1;
+  background: #fff0f1;
+  color: #ce4545;
+}
+
+.me-pod-empty {
+  padding: 60px 20px !important;
+  color: #8792aa;
+  text-align: center;
+}
+
+.me-pod-empty svg {
+  color: #6d5fe2;
+}
+
+@media (max-width: 1050px) {
+  .me-pod-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .me-pod-heading {
+    align-items: flex-start;
+  }
+
+  .me-pod-stats {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .me-pod-heading h2 {
+    font-size: 23px;
+  }
+
+  .me-pod-card {
+    padding: 19px;
+  }
+}

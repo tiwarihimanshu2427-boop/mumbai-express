@@ -1,0 +1,455 @@
+
+/* ==========================================
+   MUMBAI EXPRESS — AURORA EDITION
+   PREMIUM WALLET
+========================================== */
+
+.me-wallet-page {
+  width: 100%;
+  min-width: 0;
+  color: #1c2746;
+}
+
+.me-wallet-heading {
+  margin-bottom: 26px;
+}
+
+.me-wallet-heading h2 {
+  color: #18213d;
+  font-size: clamp(23px, 2.5vw, 30px);
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+
+.me-wallet-heading p,
+.me-wallet-toolbar p,
+.me-wallet-modal-head p {
+  color: #8490a8;
+  line-height: 1.6;
+}
+
+.me-wallet-heading-tag {
+  border: 1px solid #dedbff;
+  border-radius: 11px;
+  background: #f0efff;
+  color: #5146c2;
+  font-weight: 800;
+}
+
+/* PREMIUM WALLET BALANCE */
+
+.me-wallet-balance-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 235px;
+  padding: 35px;
+  margin-bottom: 26px;
+  border: 1px solid #7167ec;
+  border-radius: 22px;
+  background: linear-gradient(125deg, #111b36 0%, #312e81 50%, #6d28d9 100%);
+  box-shadow: 0 18px 40px #312e8133;
+}
+
+.me-wallet-balance-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 310px;
+  height: 310px;
+  top: -175px;
+  right: -65px;
+  border: 1px solid #ffffff29;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 42px #ffffff09,
+    0 0 0 90px #ffffff07;
+}
+
+.me-wallet-balance-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 260px;
+  height: 260px;
+  bottom: -200px;
+  left: 25%;
+  border-radius: 50%;
+  background: #a78bfa4a;
+  filter: blur(55px);
+}
+
+.me-wallet-balance-icon {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 22px;
+  border: 1px solid #ffffff38;
+  border-radius: 15px;
+  background: #ffffff20;
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+
+.me-wallet-balance-content > span {
+  color: #e1ddff;
+  font-weight: 650;
+  opacity: 1;
+}
+
+.me-wallet-balance-content h2 {
+  margin: 12px 0;
+  color: #fff;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 850;
+  letter-spacing: -.8px;
+  overflow-wrap: anywhere;
+}
+
+.me-wallet-balance-content p {
+  color: #d9d5ff;
+  opacity: 1;
+}
+
+.me-wallet-balance-actions {
+  position: relative;
+  z-index: 1;
+  gap: 11px;
+}
+
+.me-wallet-recharge,
+.me-wallet-debit {
+  min-height: 45px;
+  padding: 13px 19px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-weight: 800;
+  transition: transform .2s, background .2s;
+}
+
+.me-wallet-recharge {
+  border: 1px solid #fff;
+  background: #fff;
+  color: #4338ca;
+  box-shadow: 0 7px 20px #0b11262b;
+}
+
+.me-wallet-debit {
+  border: 1px solid #ffffff70;
+  background: #ffffff16;
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+
+.me-wallet-recharge:hover:not(:disabled),
+.me-wallet-debit:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.me-wallet-debit:hover:not(:disabled) {
+  background: #ffffff28;
+}
+
+/* STATS */
+
+.me-wallet-stats {
+  gap: 17px;
+  margin-bottom: 26px;
+}
+
+.me-wallet-stats > div {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 24px;
+  border: 1px solid #e5e9f4;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 30px #1c27500b;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.me-wallet-stats > div::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #4f46e5, #8b5cf6);
+}
+
+.me-wallet-stats > div:nth-child(2)::before {
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+
+.me-wallet-stats > div:nth-child(3)::before {
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+}
+
+.me-wallet-stats > div:nth-child(4)::before {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.me-wallet-stats > div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 38px #3038781b;
+}
+
+.me-wallet-stats svg {
+  color: #4f46e5;
+  width: 23px;
+  height: 23px;
+}
+
+.me-wallet-stats > div:nth-child(2) svg {
+  color: #2563eb;
+}
+
+.me-wallet-stats > div:nth-child(3) svg {
+  color: #16a34a;
+}
+
+.me-wallet-stats > div:nth-child(4) svg {
+  color: #e49a1c;
+}
+
+.me-wallet-stats span {
+  color: #8290aa;
+  font-weight: 650;
+}
+
+.me-wallet-stats strong {
+  color: #242d50;
+  font-size: clamp(20px, 2.2vw, 29px);
+  font-weight: 800;
+}
+
+/* TRANSACTIONS CARD */
+
+.me-wallet-card {
+  min-width: 0;
+  border: 1px solid #e5e9f4;
+  border-radius: 19px;
+  box-shadow: 0 10px 34px #1c27500c;
+}
+
+.me-wallet-toolbar {
+  padding: 25px;
+  border-bottom: 1px solid #edf0f8;
+}
+
+.me-wallet-toolbar h3 {
+  color: #202a49;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.me-wallet-tools {
+  gap: 11px;
+}
+
+.me-wallet-search {
+  min-height: 44px;
+  border: 1px solid #dfe4f1;
+  border-radius: 11px;
+  background: #fafbff;
+  color: #8994ac;
+}
+
+.me-wallet-search:focus-within {
+  background: #fff;
+  border-color: #818cf8;
+  box-shadow: 0 0 0 4px #6366f119;
+}
+
+.me-wallet-search input {
+  min-width: 180px;
+  background: transparent;
+  color: #263251;
+  font-family: inherit;
+}
+
+.me-wallet-tools > select {
+  min-height: 44px;
+  border-color: #dfe4f1;
+  border-radius: 11px;
+  color: #455172;
+}
+
+.me-wallet-outline,
+.me-wallet-primary {
+  min-height: 44px;
+  padding: 12px 18px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-weight: 800;
+  transition: all .2s;
+}
+
+.me-wallet-outline {
+  border-color: #dfe4f1;
+  color: #5146c2;
+}
+
+.me-wallet-primary {
+  border-color: #4f46e5;
+  background: linear-gradient(110deg, #4f46e5, #7451ec);
+  color: #fff;
+  box-shadow: 0 8px 22px #4f46e52b;
+}
+
+.me-wallet-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.me-wallet-outline:hover:not(:disabled) {
+  background: #f3f1ff;
+}
+
+/* TABLE */
+
+.me-wallet-table th {
+  padding: 17px 18px;
+  background: #f5f6ff;
+  color: #697695;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.me-wallet-table td {
+  padding: 18px;
+  border-top: 1px solid #edf0f8;
+  color: #3b4764;
+}
+
+.me-wallet-table tbody tr:hover {
+  background: #fafaff;
+}
+
+.me-wallet-table td strong {
+  color: #4f46e5;
+}
+
+.me-wallet-type {
+  padding: 8px 12px;
+  border-radius: 25px;
+  font-weight: 800;
+}
+
+.me-wallet-type.credit {
+  background: #e5f8ee;
+  color: #16834f;
+}
+
+.me-wallet-type.debit {
+  background: #fff0f1;
+  color: #cc454d;
+}
+
+.me-wallet-table td .me-wallet-positive {
+  color: #16834f;
+}
+
+.me-wallet-table td .me-wallet-negative {
+  color: #cc454d;
+}
+
+.me-wallet-empty svg {
+  color: #6d5fe2;
+}
+
+.me-wallet-empty button {
+  color: #4f46e5;
+}
+
+/* MODAL */
+
+.me-wallet-overlay {
+  background: #0b1126b8;
+  backdrop-filter: blur(5px);
+}
+
+.me-wallet-modal {
+  padding: 29px;
+  border: 1px solid #e5e9f4;
+  border-radius: 22px;
+  box-shadow: 0 28px 80px #090f2e52;
+}
+
+.me-wallet-modal-head h3 {
+  color: #1d2745;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.me-wallet-modal-head button {
+  border-radius: 10px;
+  background: #f2f3fa;
+  color: #66718b;
+}
+
+.me-wallet-form-grid label {
+  color: #45516e;
+}
+
+.me-wallet-form-grid input,
+.me-wallet-form-grid select,
+.me-wallet-form-grid textarea {
+  min-width: 0;
+  padding: 13px 14px;
+  border-color: #dfe4f1;
+  border-radius: 11px;
+  background: #fafbff;
+  color: #263251;
+}
+
+.me-wallet-form-grid input:focus,
+.me-wallet-form-grid select:focus,
+.me-wallet-form-grid textarea:focus {
+  border-color: #818cf8;
+  background: #fff;
+  box-shadow: 0 0 0 4px #6366f119;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .me-wallet-balance-card {
+    padding: 24px;
+    min-height: 0;
+  }
+
+  .me-wallet-balance-actions {
+    width: 100%;
+  }
+
+  .me-wallet-recharge,
+  .me-wallet-debit {
+    flex: 1;
+  }
+
+  .me-wallet-stats {
+    gap: 10px;
+  }
+
+  .me-wallet-stats > div {
+    padding: 16px;
+  }
+
+  .me-wallet-toolbar {
+    padding: 18px;
+  }
+
+  .me-wallet-tools,
+  .me-wallet-search {
+    width: 100%;
+  }
+
+  .me-wallet-search input {
+    min-width: 0;
+    width: 100%;
+    flex: 1;
+  }
+
+  .me-wallet-modal {
+    padding: 20px;
+  }
+}

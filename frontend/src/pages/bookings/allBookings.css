@@ -1,0 +1,557 @@
+
+/* ==========================================
+   MUMBAI EXPRESS — AURORA EDITION
+   ALL BOOKINGS PAGE
+========================================== */
+
+.me-all-page {
+  --all-primary: #4f46e5;
+  --all-violet: #7c3aed;
+  --all-dark: #192342;
+  --all-muted: #7f8aa4;
+  --all-border: #e5e9f4;
+
+  width: 100%;
+  min-width: 0;
+  color: var(--all-dark);
+  animation: allBookingsFade 0.4s ease;
+}
+
+@keyframes allBookingsFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* PAGE HEADER */
+
+.me-all-page .me-all-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 27px;
+}
+
+.me-all-page .me-all-header h2 {
+  margin: 0 0 8px;
+  color: #17213e;
+  font-size: clamp(23px, 2.4vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.me-all-page .me-all-header p {
+  margin: 0;
+  color: #8590a9;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* NEW BOOKING BUTTON */
+
+.me-all-page .me-all-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 12px 19px;
+
+  background: linear-gradient(110deg, #4f46e5, #7451ec);
+  border: 1px solid #4f46e5;
+  border-radius: 11px;
+  color: #fff;
+
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(79, 70, 229, 0.22);
+
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.me-all-page .me-all-primary:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 13px 29px rgba(79, 70, 229, 0.29);
+}
+
+/* STATS GRID */
+
+.me-all-page .me-all-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 25px;
+}
+
+.me-all-page .me-all-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+  padding: 24px;
+  overflow: hidden;
+
+  background: #fff;
+  border: 1px solid #e5e9f4;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(28, 39, 85, 0.045);
+
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+
+.me-all-page .me-all-stat::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #4f46e5, #8b5cf6);
+}
+
+.me-all-page .me-all-stat:nth-child(2)::before {
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+
+.me-all-page .me-all-stat:nth-child(3)::before {
+  background: linear-gradient(90deg, #8b5cf6, #c084fc);
+}
+
+.me-all-page .me-all-stat:nth-child(4)::before {
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+}
+
+.me-all-page .me-all-stat:hover {
+  transform: translateY(-4px);
+  border-color: #cbc7ff;
+  box-shadow: 0 17px 40px rgba(49, 55, 123, 0.12);
+}
+
+.me-all-page .me-all-stat span {
+  color: #8290aa;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.me-all-page .me-all-stat strong {
+  color: #242d50;
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+
+.me-all-page .me-all-stat:nth-child(2) strong {
+  color: #2563eb;
+}
+
+.me-all-page .me-all-stat:nth-child(3) strong {
+  color: #7c3aed;
+}
+
+.me-all-page .me-all-stat:nth-child(4) strong {
+  color: #16834f;
+}
+
+/* MAIN BOOKINGS CARD */
+
+.me-all-page .me-all-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e5e9f4;
+  border-radius: 19px;
+  box-shadow: 0 10px 34px rgba(28, 39, 85, 0.05);
+}
+
+/* TOOLBAR */
+
+.me-all-page .me-all-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 25px;
+  border-bottom: 1px solid #edf0f8;
+}
+
+.me-all-page .me-all-toolbar h3 {
+  margin: 0 0 7px;
+  color: #202a49;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.me-all-page .me-all-toolbar p {
+  margin: 0;
+  color: #8792aa;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.me-all-page .me-all-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+/* SEARCH */
+
+.me-all-page .me-all-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 13px;
+
+  background: #fafbff;
+  border: 1px solid #dfe4f1;
+  border-radius: 11px;
+  color: #8b96ae;
+
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.me-all-page .me-all-search:focus-within {
+  background: #fff;
+  border-color: #818cf8;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.me-all-page .me-all-search input {
+  width: 220px;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #2d3859;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.me-all-page .me-all-search input::placeholder {
+  color: #a1aac0;
+}
+
+/* FILTER & OUTLINE BUTTONS */
+
+.me-all-page .me-all-actions select,
+.me-all-page .me-all-outline {
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 1px solid #dfe4f1;
+  border-radius: 11px;
+  background: #fff;
+  color: #455172;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+
+.me-all-page .me-all-actions select:hover,
+.me-all-page .me-all-outline:hover {
+  background: #f6f4ff;
+  border-color: #c5baff;
+  color: #4f46e5;
+}
+
+.me-all-page .me-all-actions select:focus {
+  outline: none;
+  border-color: #818cf8;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.me-all-page .me-all-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* TABLE */
+
+.me-all-page .me-all-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.me-all-page .me-all-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.me-all-page .me-all-table thead {
+  background: #f5f6ff;
+}
+
+.me-all-page .me-all-table th {
+  padding: 17px 19px;
+  color: #687594;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  border-bottom: 1px solid #e8ebf8;
+}
+
+.me-all-page .me-all-table td {
+  padding: 19px;
+  color: #3a4665;
+  border-top: 1px solid #edf0f8;
+  vertical-align: middle;
+}
+
+.me-all-page .me-all-table tbody tr {
+  transition: background 0.2s;
+}
+
+.me-all-page .me-all-table tbody tr:hover {
+  background: #f9f9ff;
+}
+
+.me-all-page .me-all-table td strong,
+.me-all-page .me-all-table td small {
+  display: block;
+}
+
+.me-all-page .me-all-table td strong {
+  color: #283452;
+  font-weight: 750;
+}
+
+.me-all-page .me-all-table td small {
+  margin-top: 6px;
+  color: #909bb1;
+  font-size: 11px;
+}
+
+/* ROUTE ARROW */
+
+.me-all-page .me-route-arrow {
+  color: #6555d5;
+  font-weight: 800;
+}
+
+/* STATUS BADGES */
+
+.me-all-page .me-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 7px 12px;
+
+  border: 1px solid transparent;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    transform 0.2s,
+    filter 0.2s;
+}
+
+.me-all-page .me-status:hover {
+  filter: brightness(0.96);
+}
+
+.me-all-page .me-status-pending {
+  background: #fff3df;
+  border-color: #fce5ba;
+  color: #a56b13;
+}
+
+.me-all-page .me-status-in-transit {
+  background: #e9edff;
+  border-color: #d9defe;
+  color: #4f46e5;
+}
+
+.me-all-page .me-status-delivered {
+  background: #e5f8ee;
+  border-color: #ccefdc;
+  color: #16834f;
+}
+
+/* DELETE BUTTON */
+
+.me-all-page .me-delete-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  padding: 8px;
+
+  border: 1px solid #ffe1e1;
+  border-radius: 10px;
+  background: #fff1f2;
+  color: #db4b5c;
+  cursor: pointer;
+
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.me-all-page .me-delete-btn:hover {
+  background: #ffe4e6;
+  transform: translateY(-1px);
+}
+
+.me-all-page .me-delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* EMPTY STATE */
+
+.me-all-page .me-all-empty {
+  padding: 75px 22px;
+  color: #8994ab;
+  text-align: center;
+}
+
+.me-all-page .me-all-empty svg {
+  color: #7064dc;
+}
+
+.me-all-page .me-all-empty h3 {
+  margin: 15px 0 10px;
+  color: #263252;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.me-all-page .me-all-empty p {
+  color: #8994ab;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.me-all-page .me-all-empty a {
+  color: #4f46e5;
+  font-weight: 800;
+}
+
+/* SCROLLBAR */
+
+.me-all-page .me-all-table-wrap::-webkit-scrollbar {
+  height: 7px;
+}
+
+.me-all-page .me-all-table-wrap::-webkit-scrollbar-thumb {
+  background: #cbd0eb;
+  border-radius: 10px;
+}
+
+.me-all-page .me-all-table-wrap::-webkit-scrollbar-track {
+  background: #f5f6ff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .me-all-page .me-all-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .me-all-page .me-all-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .me-all-page .me-all-actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .me-all-page .me-all-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .me-all-page .me-all-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .me-all-page .me-all-stat {
+    padding: 17px;
+    gap: 10px;
+  }
+
+  .me-all-page .me-all-stat strong {
+    font-size: 24px;
+  }
+
+  .me-all-page .me-all-toolbar {
+    padding: 18px;
+  }
+
+  .me-all-page .me-all-actions {
+    gap: 9px;
+  }
+
+  .me-all-page .me-all-search {
+    width: 100%;
+  }
+
+  .me-all-page .me-all-search input {
+    width: 100%;
+    flex: 1;
+  }
+
+  .me-all-page .me-all-actions select,
+  .me-all-page .me-all-outline {
+    flex: 1;
+  }
+
+  .me-all-page .me-all-primary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me-all-page,
+  .me-all-page * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,442 @@
+
+/* ==========================================
+   MUMBAI EXPRESS — AURORA EDITION
+   PREMIUM TRACKING
+========================================== */
+
+.me-tracking-page {
+  --tracking-primary: #4f46e5;
+  --tracking-violet: #8b5cf6;
+  --tracking-navy: #18213d;
+  --tracking-muted: #8490a8;
+  --tracking-border: #e5e9f4;
+  width: 100%;
+  min-width: 0;
+  color: var(--tracking-navy);
+}
+
+.me-tracking-heading {
+  margin-bottom: 26px;
+}
+
+.me-tracking-heading h2 {
+  font-size: clamp(23px, 2.5vw, 30px);
+  font-weight: 800;
+  letter-spacing: -.7px;
+  color: #18213d;
+}
+
+.me-tracking-heading p,
+.me-tracking-search-card p,
+.me-tracking-section-head p {
+  color: #8490a8;
+  line-height: 1.6;
+}
+
+.me-tracking-heading-label {
+  background: #f0efff;
+  color: #5146c2;
+  border: 1px solid #dedbff;
+  border-radius: 11px;
+  font-weight: 800;
+}
+
+/* STAT CARDS */
+
+.me-tracking-stats {
+  gap: 17px;
+  margin-bottom: 26px;
+}
+
+.me-tracking-stat {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 24px;
+  border: 1px solid #e5e9f4;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px #1c27500b;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.me-tracking-stat::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #4f46e5, #8b5cf6);
+}
+
+.me-tracking-stat:nth-child(2)::before {
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+
+.me-tracking-stat:nth-child(3)::before {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.me-tracking-stat:nth-child(4)::before {
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+}
+
+.me-tracking-stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 38px #3038781b;
+}
+
+.me-tracking-stat svg {
+  color: #4f46e5;
+  width: 23px;
+  height: 23px;
+}
+
+.me-tracking-stat:nth-child(2) svg {
+  color: #2563eb;
+}
+
+.me-tracking-stat:nth-child(3) svg {
+  color: #e49a1c;
+}
+
+.me-tracking-stat:nth-child(4) svg {
+  color: #16a34a;
+}
+
+.me-tracking-stat span {
+  color: #8290aa;
+  font-weight: 650;
+}
+
+.me-tracking-stat strong {
+  color: #242d50;
+  font-size: clamp(23px, 2.4vw, 31px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* MAIN CARDS */
+
+.me-tracking-search-card,
+.me-tracking-detail-card,
+.me-tracking-timeline-card,
+.me-tracking-recent-card {
+  min-width: 0;
+  border: 1px solid #e5e9f4;
+  border-radius: 19px;
+  box-shadow: 0 10px 34px #1c27500c;
+  margin-bottom: 25px;
+}
+
+.me-tracking-search-card,
+.me-tracking-timeline-card {
+  padding: 27px;
+}
+
+.me-tracking-detail-card {
+  padding: 27px;
+}
+
+.me-tracking-search-card h3,
+.me-tracking-section-head h3 {
+  color: #202a49;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* SEARCH BAR */
+
+.me-tracking-search-card form {
+  margin-top: 23px;
+}
+
+.me-tracking-search-input {
+  min-height: 48px;
+  border: 1px solid #dfe4f1;
+  border-radius: 12px;
+  background: #fafbff;
+  color: #4f46e5;
+  transition: all .2s;
+}
+
+.me-tracking-search-input:focus-within {
+  background: #fff;
+  border-color: #818cf8;
+  box-shadow: 0 0 0 4px #6366f119;
+}
+
+.me-tracking-search-input input {
+  min-width: 0;
+  background: transparent;
+  color: #263251;
+  font-family: inherit;
+}
+
+.me-tracking-search-input input::placeholder {
+  color: #a0aac0;
+}
+
+/* BUTTONS */
+
+.me-tracking-primary,
+.me-tracking-outline {
+  min-height: 44px;
+  border-radius: 11px;
+  padding: 12px 19px;
+  font-family: inherit;
+  font-weight: 800;
+  transition: all .2s;
+}
+
+.me-tracking-primary {
+  border-color: #4f46e5;
+  background: linear-gradient(110deg, #4f46e5, #7451ec);
+  color: white;
+  box-shadow: 0 8px 22px #4f46e52b;
+}
+
+.me-tracking-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px #4f46e53b;
+}
+
+.me-tracking-outline {
+  border-color: #dfe4f1;
+  background: white;
+  color: #5146c2;
+}
+
+.me-tracking-outline:hover:not(:disabled) {
+  background: #f3f1ff;
+  border-color: #c4b5fd;
+}
+
+.me-tracking-primary:disabled,
+.me-tracking-outline:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.me-tracking-message {
+  border: 1px solid #f9e5bb;
+  border-radius: 11px;
+  background: #fff8e9;
+}
+
+/* SHIPMENT DETAILS */
+
+.me-tracking-detail-head h3 {
+  color: #4f46e5;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.me-tracking-detail-head > div:first-child > span,
+.me-tracking-route span,
+.me-tracking-info-grid span {
+  color: #8490a8;
+}
+
+.me-tracking-badge {
+  border: 1px solid #f8e7bd;
+  background: #fff5df;
+  color: #a87815;
+  font-weight: 800;
+}
+
+.me-tracking-badge.in-transit {
+  border-color: #dce9ff;
+  background: #eaf2ff;
+  color: #2563eb;
+}
+
+.me-tracking-badge.delivered {
+  border-color: #ccefdc;
+  background: #e5f8ee;
+  color: #16834f;
+}
+
+/* ROUTE */
+
+.me-tracking-route {
+  border: 1px solid #e4e3ff;
+  border-radius: 15px;
+  background: linear-gradient(110deg, #f7f8ff, #f3f0ff);
+}
+
+.me-tracking-route strong,
+.me-tracking-info-grid strong {
+  color: #263151;
+  font-weight: 800;
+}
+
+.me-tracking-route-line {
+  color: #6254dd;
+}
+
+.me-tracking-info-grid {
+  gap: 25px;
+}
+
+/* TIMELINE */
+
+.me-tracking-timeline {
+  margin-top: 30px;
+}
+
+.me-tracking-event:not(:last-child)::before {
+  background: linear-gradient(#c4b5fd, #e4e3ff);
+}
+
+.me-tracking-event-icon {
+  border: 1px solid #dedbff;
+  background: #f0efff;
+  color: #5146c2;
+}
+
+.me-tracking-event.latest .me-tracking-event-icon {
+  border-color: #4f46e5;
+  background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+  color: #fff;
+  box-shadow: 0 5px 15px #4f46e533;
+}
+
+.me-tracking-event-top h4 {
+  color: #263151;
+  font-weight: 800;
+}
+
+.me-tracking-event-top > span,
+.me-tracking-event-content p {
+  color: #8490a8;
+}
+
+.me-tracking-event-meta {
+  color: #5146c2;
+  font-weight: 650;
+}
+
+/* RECENT TRACKING TABLE */
+
+.me-tracking-recent-card .me-tracking-section-head {
+  padding: 25px;
+  border-bottom: 1px solid #edf0f8;
+}
+
+.me-tracking-table th {
+  padding: 17px 18px;
+  background: #f5f6ff;
+  color: #697695;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.me-tracking-table td {
+  padding: 18px;
+  border-top: 1px solid #edf0f8;
+  color: #3b4764;
+}
+
+.me-tracking-table tbody tr:hover {
+  background: #fafaff;
+}
+
+.me-tracking-table td strong {
+  color: #4f46e5;
+}
+
+.me-tracking-table-status {
+  border: 1px solid #dedbff;
+  background: #f0efff;
+  color: #5146c2;
+}
+
+.me-tracking-view {
+  padding: 10px 14px;
+  border: 1px solid #e3e0ff;
+  border-radius: 9px;
+  background: #f0efff;
+  color: #4f46e5;
+}
+
+.me-tracking-view:hover {
+  background: #e5e2ff;
+}
+
+.me-tracking-empty svg {
+  color: #6d5fe2;
+}
+
+/* MODAL */
+
+.me-tracking-overlay {
+  background: #0b1126b8;
+  backdrop-filter: blur(5px);
+}
+
+.me-tracking-modal {
+  padding: 29px;
+  border: 1px solid #e5e9f4;
+  border-radius: 22px;
+  box-shadow: 0 28px 80px #090f2e52;
+}
+
+.me-tracking-modal-head h3 {
+  color: #1d2745;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.me-tracking-modal-head button {
+  border-radius: 10px;
+  background: #f2f3fa;
+  color: #66718b;
+}
+
+.me-tracking-form-grid label {
+  color: #45516e;
+}
+
+.me-tracking-form-grid input,
+.me-tracking-form-grid select,
+.me-tracking-form-grid textarea {
+  min-width: 0;
+  padding: 13px 14px;
+  border-color: #dfe4f1;
+  border-radius: 11px;
+  background: #fafbff;
+  color: #263251;
+}
+
+.me-tracking-form-grid input:focus,
+.me-tracking-form-grid select:focus,
+.me-tracking-form-grid textarea:focus {
+  border-color: #818cf8;
+  background: #fff;
+  box-shadow: 0 0 0 4px #6366f119;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .me-tracking-search-card,
+  .me-tracking-detail-card,
+  .me-tracking-timeline-card {
+    padding: 18px;
+  }
+
+  .me-tracking-route {
+    padding: 18px;
+  }
+
+  .me-tracking-modal {
+    padding: 20px;
+  }
+
+  .me-tracking-info-grid {
+    gap: 17px;
+  }
+
+  .me-tracking-stat {
+    padding: 16px;
+  }
+}

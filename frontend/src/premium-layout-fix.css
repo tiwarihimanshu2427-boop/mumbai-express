@@ -1,0 +1,773 @@
+
+/* ==============================================
+   MUMBAI EXPRESS
+   AURORA EDITION — FINAL PREMIUM LAYOUT FIX
+   Tracking + Wallet + Courier Partners
+============================================== */
+
+:is(
+  .me-tracking-page,
+  .me-wallet-page,
+  .me-couriers-page
+) {
+  --me-primary: #4f46e5;
+  --me-violet: #8b5cf6;
+  --me-dark: #17213c;
+  --me-muted: #8490a8;
+  --me-border: #e5e9f4;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  color: var(--me-dark);
+}
+
+:is(
+  .me-tracking-page,
+  .me-wallet-page,
+  .me-couriers-page
+) *,
+:is(
+  .me-tracking-page,
+  .me-wallet-page,
+  .me-couriers-page
+) *::before,
+:is(
+  .me-tracking-page,
+  .me-wallet-page,
+  .me-couriers-page
+) *::after {
+  box-sizing: border-box;
+}
+
+/* ==============================
+   PAGE HEADINGS
+============================== */
+
+.me-tracking-heading,
+.me-wallet-heading,
+.me-couriers-heading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 25px !important;
+}
+
+.me-tracking-heading h2,
+.me-wallet-heading h2,
+.me-couriers-heading h2 {
+  margin: 0 0 7px !important;
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  letter-spacing: -.7px;
+  color: #17213c !important;
+}
+
+.me-tracking-heading p,
+.me-wallet-heading p,
+.me-couriers-heading p {
+  margin: 0;
+  color: #8490a8 !important;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ==============================
+   FIX ALL STATISTICS GRIDS
+============================== */
+
+.me-tracking-stats,
+.me-wallet-stats,
+.me-couriers-stats {
+  display: grid !important;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  width: 100%;
+  margin-bottom: 26px !important;
+  align-items: stretch;
+}
+
+/* Each stat must be a real card */
+
+.me-tracking-stats > *,
+.me-wallet-stats > *,
+.me-couriers-stats > * {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 13px !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 145px !important;
+
+  margin: 0 !important;
+  padding: 23px !important;
+
+  border: 1px solid #e5e9f4 !important;
+  border-radius: 18px !important;
+  background: #fff !important;
+
+  box-shadow: 0 8px 28px rgba(25, 35, 80, .055);
+  overflow: hidden;
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+.me-tracking-stats > *:hover,
+.me-wallet-stats > *:hover,
+.me-couriers-stats > *:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(35, 42, 95, .12);
+}
+
+/* Premium colored top borders */
+
+.me-tracking-stats > *::before,
+.me-wallet-stats > *::before,
+.me-couriers-stats > *::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    #4f46e5,
+    #8b5cf6
+  );
+}
+
+.me-tracking-stats > :nth-child(2)::before,
+.me-wallet-stats > :nth-child(2)::before,
+.me-couriers-stats > :nth-child(2)::before {
+  background: linear-gradient(
+    90deg,
+    #2563eb,
+    #38bdf8
+  );
+}
+
+.me-tracking-stats > :nth-child(3)::before,
+.me-wallet-stats > :nth-child(3)::before,
+.me-couriers-stats > :nth-child(3)::before {
+  background: linear-gradient(
+    90deg,
+    #16a34a,
+    #4ade80
+  );
+}
+
+.me-tracking-stats > :nth-child(4)::before,
+.me-wallet-stats > :nth-child(4)::before,
+.me-couriers-stats > :nth-child(4)::before {
+  background: linear-gradient(
+    90deg,
+    #f59e0b,
+    #fbbf24
+  );
+}
+
+/* Fix icons */
+
+.me-tracking-stats > * > svg,
+.me-wallet-stats > * > svg,
+.me-couriers-stats > * > svg {
+  display: block !important;
+  flex-shrink: 0;
+  width: 25px !important;
+  height: 25px !important;
+  color: #4f46e5;
+}
+
+.me-tracking-stats > :nth-child(2) > svg,
+.me-wallet-stats > :nth-child(2) > svg,
+.me-couriers-stats > :nth-child(2) > svg {
+  color: #2563eb;
+}
+
+.me-tracking-stats > :nth-child(3) > svg,
+.me-wallet-stats > :nth-child(3) > svg,
+.me-couriers-stats > :nth-child(3) > svg {
+  color: #16a34a;
+}
+
+.me-tracking-stats > :nth-child(4) > svg,
+.me-wallet-stats > :nth-child(4) > svg,
+.me-couriers-stats > :nth-child(4) > svg {
+  color: #f59e0b;
+}
+
+/* Fix stat labels */
+
+.me-tracking-stats > * > span,
+.me-wallet-stats > * > span,
+.me-couriers-stats > * > span {
+  display: block !important;
+  margin: 0 !important;
+  color: #8190aa !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.5;
+}
+
+/* Fix stat values */
+
+.me-tracking-stats > * > strong,
+.me-wallet-stats > * > strong,
+.me-couriers-stats > * > strong {
+  display: block !important;
+  margin: 0 !important;
+  color: #1c2746 !important;
+  font-size: clamp(22px, 2vw, 30px) !important;
+  font-weight: 850 !important;
+  line-height: 1.2;
+  letter-spacing: -.5px;
+  overflow-wrap: anywhere;
+}
+
+/* ==============================
+   SHARED PREMIUM CARDS
+============================== */
+
+.me-tracking-search-card,
+.me-tracking-detail-card,
+.me-tracking-timeline-card,
+.me-tracking-recent-card,
+.me-wallet-card,
+.me-couriers-card {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #e5e9f4 !important;
+  border-radius: 19px !important;
+  background: #fff !important;
+  box-shadow: 0 10px 32px rgba(25, 35, 80, .055);
+  overflow: hidden;
+}
+
+.me-tracking-search-card,
+.me-tracking-detail-card,
+.me-tracking-timeline-card {
+  padding: 26px !important;
+}
+
+/* ==============================
+   FIX TRACKING SEARCH
+============================== */
+
+.me-tracking-search-card form {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  gap: 13px !important;
+  margin-top: 22px !important;
+}
+
+.me-tracking-search-input {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-items: center !important;
+  gap: 12px !important;
+
+  min-width: 0;
+  min-height: 48px;
+
+  padding: 0 15px !important;
+
+  border: 1px solid #dfe4f1 !important;
+  border-radius: 11px !important;
+  background: #fafbff !important;
+}
+
+.me-tracking-search-input input {
+  display: block !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0;
+  min-height: 46px;
+
+  margin: 0 !important;
+  padding: 12px 0 !important;
+
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  color: #263251;
+  font-size: 13px;
+}
+
+.me-tracking-search-card form
+.me-tracking-primary {
+  flex-shrink: 0;
+  min-height: 48px;
+  padding: 12px 23px !important;
+}
+
+/* ==============================
+   PREMIUM BUTTONS
+============================== */
+
+.me-tracking-primary,
+.me-wallet-primary,
+.me-couriers-primary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+
+  border: 1px solid #4f46e5 !important;
+  border-radius: 11px !important;
+
+  background: linear-gradient(
+    110deg,
+    #4f46e5,
+    #7451ec
+  ) !important;
+
+  color: #fff !important;
+  font-weight: 750 !important;
+  text-decoration: none !important;
+
+  box-shadow: 0 7px 18px rgba(79, 70, 229, .19);
+  cursor: pointer;
+}
+
+.me-tracking-outline,
+.me-wallet-outline,
+.me-couriers-outline {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+
+  border: 1px solid #dfe4f1 !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: #4f46e5 !important;
+  font-weight: 750 !important;
+  cursor: pointer;
+}
+
+.me-tracking-primary:hover:not(:disabled),
+.me-wallet-primary:hover:not(:disabled),
+.me-couriers-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+/* ==============================
+   WALLET BALANCE CARD
+============================== */
+
+.me-wallet-balance-card {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: flex-end !important;
+  flex-wrap: wrap;
+
+  width: 100%;
+  min-height: 245px;
+  gap: 25px;
+
+  margin-bottom: 26px !important;
+  padding: 35px !important;
+
+  border-radius: 22px !important;
+
+  background: linear-gradient(
+    125deg,
+    #111b36 0%,
+    #312e81 50%,
+    #6d28d9 100%
+  ) !important;
+
+  box-shadow: 0 18px 40px rgba(49, 46, 129, .23);
+}
+
+.me-wallet-balance-content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px;
+}
+
+.me-wallet-balance-content h2 {
+  display: block;
+  margin: 6px 0 !important;
+  color: white !important;
+  font-size: 42px !important;
+  font-weight: 850 !important;
+}
+
+.me-wallet-balance-content > span {
+  color: #e1ddff !important;
+}
+
+.me-wallet-balance-content p {
+  color: #d9d5ff !important;
+}
+
+.me-wallet-balance-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  gap: 12px !important;
+}
+
+.me-wallet-recharge,
+.me-wallet-debit {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 45px;
+  padding: 12px 19px !important;
+  border-radius: 11px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+}
+
+.me-wallet-recharge {
+  background: #fff !important;
+  color: #4338ca !important;
+  border: 1px solid #fff !important;
+}
+
+.me-wallet-debit {
+  background: #ffffff18 !important;
+  color: #fff !important;
+  border: 1px solid #ffffff65 !important;
+}
+
+/* ==============================
+   FIX SEARCH TOOLBARS
+============================== */
+
+.me-wallet-toolbar,
+.me-couriers-toolbar {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 20px !important;
+
+  padding: 24px !important;
+  border-bottom: 1px solid #edf0f8;
+}
+
+.me-wallet-tools,
+.me-couriers-tools {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 11px !important;
+}
+
+.me-wallet-search,
+.me-couriers-search {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+
+  min-width: 240px;
+  min-height: 45px;
+
+  padding: 0 13px !important;
+  border: 1px solid #dfe4f1 !important;
+  border-radius: 11px !important;
+  background: #fafbff !important;
+}
+
+.me-wallet-search input,
+.me-couriers-search input {
+  display: block !important;
+  flex: 1 !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+
+  margin: 0 !important;
+  padding: 12px 0 !important;
+
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  color: #263251;
+  font-size: 13px;
+}
+
+.me-wallet-tools > select,
+.me-couriers-tools > select {
+  min-height: 45px;
+  padding: 10px 13px !important;
+  border: 1px solid #dfe4f1 !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: #455172 !important;
+}
+
+/* ==============================
+   PREMIUM TABLE LAYOUT
+============================== */
+
+.me-tracking-table-wrap,
+.me-wallet-table-wrap,
+.me-couriers-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.me-tracking-table,
+.me-wallet-table,
+.me-couriers-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.me-tracking-table th,
+.me-wallet-table th,
+.me-couriers-table th {
+  padding: 17px 19px !important;
+  background: #f5f6ff !important;
+  color: #697695 !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .2px;
+}
+
+.me-tracking-table td,
+.me-wallet-table td,
+.me-couriers-table td {
+  padding: 19px !important;
+  border-top: 1px solid #edf0f8 !important;
+  color: #3b4764;
+  font-size: 12px;
+}
+
+.me-tracking-table tbody tr:hover,
+.me-wallet-table tbody tr:hover,
+.me-couriers-table tbody tr:hover {
+  background: #fafaff;
+}
+
+.me-tracking-table td strong,
+.me-wallet-table td strong,
+.me-couriers-table td strong {
+  color: #4f46e5 !important;
+}
+
+/* ==============================
+   EMPTY STATES
+============================== */
+
+.me-tracking-empty,
+.me-wallet-empty,
+.me-couriers-empty {
+  padding: 55px 20px !important;
+  text-align: center !important;
+  color: #8490a8 !important;
+}
+
+.me-tracking-empty svg,
+.me-wallet-empty svg,
+.me-couriers-empty svg {
+  color: #6656e8 !important;
+}
+
+.me-wallet-empty button,
+.me-couriers-empty button {
+  color: #4f46e5 !important;
+}
+
+/* ==============================
+   COURIER RATE CALCULATOR
+============================== */
+
+.me-couriers-calculator {
+  padding: 27px !important;
+}
+
+.me-couriers-calc-grid {
+  display: grid !important;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+.me-couriers-calc-grid label {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 9px !important;
+  min-width: 0;
+  color: #45516e;
+}
+
+.me-couriers-calc-grid input,
+.me-couriers-calc-grid select {
+  display: block !important;
+  width: 100% !important;
+  min-height: 46px;
+  padding: 12px 14px !important;
+
+  border: 1px solid #dfe4f1 !important;
+  border-radius: 11px !important;
+  background: #fafbff !important;
+  color: #263251;
+}
+
+.me-couriers-result {
+  display: grid !important;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr)) !important;
+  gap: 17px !important;
+}
+
+.me-couriers-result > div {
+  min-width: 0;
+  padding: 23px !important;
+  border: 1px solid #e4e3ff !important;
+  border-radius: 15px !important;
+  background: #f5f4ff !important;
+}
+
+/* ==============================
+   INPUT FOCUS
+============================== */
+
+.me-tracking-page input:focus,
+.me-wallet-page input:focus,
+.me-couriers-page input:focus,
+.me-couriers-page select:focus {
+  outline: none;
+  border-color: #818cf8 !important;
+}
+
+.me-tracking-search-input:focus-within,
+.me-wallet-search:focus-within,
+.me-couriers-search:focus-within {
+  border-color: #818cf8 !important;
+  box-shadow: 0 0 0 4px #6366f119;
+}
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 1200px) {
+  .me-tracking-stats,
+  .me-wallet-stats,
+  .me-couriers-stats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 750px) {
+  .me-tracking-heading,
+  .me-wallet-heading,
+  .me-couriers-heading {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .me-tracking-search-card form {
+    flex-direction: column !important;
+  }
+
+  .me-tracking-search-card form
+  .me-tracking-primary {
+    width: 100%;
+  }
+
+  .me-wallet-balance-card {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 25px !important;
+  }
+
+  .me-wallet-balance-content h2 {
+    font-size: 32px !important;
+  }
+
+  .me-wallet-balance-actions {
+    width: 100%;
+  }
+
+  .me-wallet-recharge,
+  .me-wallet-debit {
+    flex: 1;
+  }
+
+  .me-couriers-calc-grid,
+  .me-couriers-result {
+    grid-template-columns: 1fr !important;
+  }
+
+  .me-wallet-toolbar,
+  .me-couriers-toolbar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .me-wallet-tools,
+  .me-couriers-tools {
+    width: 100%;
+  }
+
+  .me-wallet-search,
+  .me-couriers-search {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .me-tracking-stats,
+  .me-wallet-stats,
+  .me-couriers-stats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .me-tracking-stats > *,
+  .me-wallet-stats > *,
+  .me-couriers-stats > * {
+    min-height: 125px !important;
+    padding: 15px !important;
+  }
+
+  .me-tracking-stats > * > strong,
+  .me-wallet-stats > * > strong,
+  .me-couriers-stats > * > strong {
+    font-size: 20px !important;
+  }
+
+  .me-tracking-search-card,
+  .me-tracking-detail-card,
+  .me-tracking-timeline-card,
+  .me-couriers-calculator {
+    padding: 18px !important;
+  }
+}

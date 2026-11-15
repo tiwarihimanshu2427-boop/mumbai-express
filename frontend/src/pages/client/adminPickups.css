@@ -1,0 +1,277 @@
+
+.ap-page {
+  padding: 8px 0 35px;
+}
+
+.ap-header,
+.ap-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ap-header {
+  margin-bottom: 25px;
+}
+
+.ap-header h1 {
+  margin: 0 0 8px;
+  color: #172342;
+  font-size: 28px;
+}
+
+.ap-header p {
+  margin: 0;
+  color: #8995ac;
+  font-size: 14px;
+}
+
+.ap-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 17px;
+  border: 1px solid #dfe5f2;
+  border-radius: 10px;
+  background: white;
+  color: #354563;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ap-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 24px;
+}
+
+.ap-stat,
+.ap-panel {
+  background: white;
+  border: 1px solid #e6eaf4;
+  border-radius: 17px;
+  padding: 23px;
+  box-shadow: 0 7px 25px rgba(20, 35, 70, 0.035);
+}
+
+.ap-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #5947ef;
+}
+
+.ap-stat span {
+  color: #8995ac;
+  font-size: 13px;
+}
+
+.ap-stat strong {
+  color: #182441;
+  font-size: 28px;
+}
+
+.ap-toolbar {
+  margin-bottom: 22px;
+}
+
+.ap-search {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid #dfe5f2;
+  border-radius: 11px;
+  color: #8995ac;
+}
+
+.ap-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+}
+
+.ap-toolbar select {
+  padding: 13px;
+  border: 1px solid #dfe5f2;
+  border-radius: 11px;
+  background: white;
+  color: #354563;
+}
+
+.ap-table-wrap {
+  overflow-x: auto;
+}
+
+.ap-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ap-table th,
+.ap-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #edf0f6;
+  vertical-align: middle;
+  font-size: 12px;
+  color: #354563;
+}
+
+.ap-table th {
+  background: #f8f9fd;
+  color: #8592aa;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ap-table td strong,
+.ap-table td small {
+  display: block;
+}
+
+.ap-table td strong {
+  font-size: 12px;
+  color: #223150;
+}
+
+.ap-table td small {
+  color: #8a96ac;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.ap-status {
+  display: inline-flex;
+  padding: 7px 11px;
+  border-radius: 30px;
+  background: #eef0f7;
+  font-weight: 800;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.ap-pending {
+  background: #fff2df;
+  color: #ad7219;
+}
+
+.ap-approved {
+  background: #e7f0ff;
+  color: #2869cb;
+}
+
+.ap-picked-up {
+  background: #e4f8ed;
+  color: #168650;
+}
+
+.ap-rejected,
+.ap-cancelled {
+  background: #ffe9ea;
+  color: #bf4851;
+}
+
+.ap-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ap-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ap-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ap-approve,
+.ap-picked {
+  background: #e5f8ed;
+  color: #168650;
+}
+
+.ap-reject {
+  background: #fff0f0;
+  color: #c7444e;
+}
+
+.ap-alert {
+  padding: 14px 17px;
+  margin-bottom: 18px;
+  border-radius: 11px;
+  font-size: 13px;
+}
+
+.ap-error {
+  background: #fff0f0;
+  color: #b73343;
+}
+
+.ap-success {
+  background: #e8f9ef;
+  color: #167c49;
+}
+
+.ap-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 55px 15px;
+  text-align: center;
+  color: #8995ac;
+}
+
+.ap-empty h3 {
+  margin: 0;
+  color: #253453;
+}
+
+.ap-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+  .ap-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .ap-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .ap-stat,
+  .ap-panel {
+    padding: 18px;
+  }
+
+  .ap-header h1 {
+    font-size: 23px;
+  }
+}
