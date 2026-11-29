@@ -1,21 +1,10 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  Landmark,
-  Plus,
-  Search,
-  Pencil,
-  Trash2,
-  Wallet,
-  IndianRupee,
-  Users,
-  Download,
-  X,
-  Save,
-  ArrowDownLeft,
-  ArrowUpRight,
-  History,
-  RefreshCw
+  Landmark, Plus, Search, Pencil, Trash2, Wallet,
+  IndianRupee, Users, Download, X, Save,
+  ArrowDownLeft, ArrowUpRight, History,
+  RefreshCw, Printer, FileText
 } from "lucide-react";
 
 import {
@@ -31,13 +20,9 @@ import {
 import "./accounts.css";
 
 const today = () => {
-  const date = new Date();
-
-  return new Date(
-    date.getTime() - date.getTimezoneOffset() * 60000
-  )
-    .toISOString()
-    .slice(0, 10);
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000)
+    .toISOString().slice(0, 10);
 };
 
 const emptyAccount = () => ({
@@ -64,19 +49,31 @@ const money = (value) =>
     maximumFractionDigits: 2
   })}`;
 
+const balanceOf = (account) =>
+  Number(getAccountBalance(account) || 0);
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    (char) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]
+  );
+}
+
 function downloadCSV(filename, headers, rows) {
-  const escape = (value) => {
+  const cell = (value) => {
     let text = String(value ?? "");
-
-    if (/^\s*[=+\-@]/.test(text)) {
-      text = "'" + text;
-    }
-
+    if (/^\s*[=+\-@]/.test(text)) text = "'" + text;
     return `"${text.replace(/"/g, '""')}"`;
   };
 
   const csv = [headers, ...rows]
-    .map((row) => row.map(escape).join(","))
+    .map((row) => row.map(cell).join(","))
     .join("\r\n");
 
   const blob = new Blob(["\uFEFF", csv], {
@@ -85,15 +82,171 @@ function downloadCSV(filename, headers, rows) {
 
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-
   link.href = url;
   link.download = filename;
-
   document.body.appendChild(link);
   link.click();
   link.remove();
-
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function printDocument({
+  title,
+  account,
+  transactions = [],
+  balance = 0,
+  receipt = null
+}) {
+  const win = window.open("", "_blank");
+
+  if (!win) {
+    alert("Please allow pop-ups to print.");
+    return;
+  }
+
+  const rows = transactions.map((t) => `
+    <tr>
+      <td>${escapeHTML(t.date)}</td>
+      <td>${escapeHTML(t.type)}</td>
+      <td>${escapeHTML(t.paymentMode)}</td>
+      <td>${escapeHTML(t.reference || "—")}</td>
+      <td>${escapeHTML(money(t.amount))}</td>
+    </tr>
+  `).join("");
+
+  const content = receipt ? `
+    <h2>Payment Receipt</h2>
+    <p><b>Transaction ID:</b> ${escapeHTML(receipt.id)}</p>
+    <p><b>Date:</b> ${escapeHTML(receipt.date)}</p>
+    <p><b>Payment Mode:</b> ${escapeHTML(receipt.paymentMode)}</p>
+    <p><b>Reference:</b> ${escapeHTML(receipt.reference || "—")}</p>
+    <div class="total">
+      <span>Amount Received</span>
+      <strong>${escapeHTML(money(receipt.amount))}</strong>
+    </div>
+    <p><b>Remarks:</b> ${escapeHTML(receipt.remarks || "—")}</p>
+  ` : `
+    <h2>${escapeHTML(title)}</h2>
+    <p><b>Opening Balance:</b>
+      ${escapeHTML(money(account.openingBalance))}
+    </p>
+    <p><b>Total Transactions:</b> ${transactions.length}</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Type</th>
+          <th>Payment Mode</th>
+          <th>Reference</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows || '<tr><td colspan="5">No transactions</td></tr>'}
+      </tbody>
+    </table>
+    <div class="total">
+      <span>Current Balance</span>
+      <strong>${escapeHTML(money(balance))}</strong>
+    </div>
+    <p class="note">
+      Positive balance indicates dues;
+      negative balance indicates advance.
+    </p>
+  `;
+
+  win.document.write(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <title>${escapeHTML(title)}</title>
+      <style>
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          padding: 30px;
+          color: #252039;
+          font-family: Arial, sans-serif;
+        }
+        header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 20px;
+          border-bottom: 3px solid #7544bc;
+          padding-bottom: 18px;
+        }
+        h1 { color: #7544bc; margin: 0; font-size: 26px; }
+        h2 { margin-top: 28px; font-size: 20px; }
+        p { font-size: 13px; line-height: 1.7; }
+        .customer {
+          margin-top: 20px;
+          padding: 18px;
+          background: #f5f0fb;
+          border-radius: 8px;
+        }
+        .customer strong { font-size: 17px; }
+        table {
+          width: 100%;
+          margin-top: 20px;
+          border-collapse: collapse;
+        }
+        th, td {
+          padding: 11px;
+          border: 1px solid #ddd4e9;
+          text-align: left;
+          font-size: 12px;
+        }
+        th { background: #eee5f8; }
+        .total {
+          display: flex;
+          justify-content: space-between;
+          gap: 20px;
+          margin-top: 24px;
+          padding: 18px;
+          background: #f5f0fb;
+          font-weight: bold;
+        }
+        .note, footer { color: #777; font-size: 11px; }
+        footer {
+          margin-top: 50px;
+          border-top: 1px solid #ddd;
+          padding-top: 14px;
+        }
+        @page { size: A4; margin: 15mm; }
+        @media print { body { padding: 0; } }
+      </style>
+    </head>
+    <body>
+      <header>
+        <div>
+          <h1>MUMBAI EXPRESS</h1>
+          <p>Courier & Logistics</p>
+        </div>
+        <strong>${escapeHTML(title)}</strong>
+      </header>
+
+      <div class="customer">
+        <strong>${escapeHTML(account.customerName)}</strong>
+        <p>
+          Account: ${escapeHTML(account.accountNo)}<br>
+          Mobile: ${escapeHTML(account.phone)}<br>
+          Email: ${escapeHTML(account.email || "—")}<br>
+          Address: ${escapeHTML(account.address || "—")}
+        </p>
+      </div>
+
+      ${content}
+
+      <footer>Generated by Mumbai Express Accounts Management</footer>
+    </body>
+    </html>
+  `);
+
+  win.document.close();
+  win.focus();
+  win.print();
 }
 
 export default function Accounts() {
@@ -101,7 +254,6 @@ export default function Accounts() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-
   const [search, setSearch] = useState("");
 
   const [showAccountForm, setShowAccountForm] = useState(false);
@@ -109,28 +261,17 @@ export default function Accounts() {
   const [form, setForm] = useState(emptyAccount);
 
   const [selectedId, setSelectedId] = useState(null);
-
-  const [showTransactionForm, setShowTransactionForm] =
-    useState(false);
-
-  const [transactionForm, setTransactionForm] =
-    useState(emptyTransaction);
-
-  // LOAD ACCOUNTS FROM POSTGRESQL API
+  const [showTransactionForm, setShowTransactionForm] = useState(false);
+  const [transactionForm, setTransactionForm] = useState(emptyTransaction);
 
   const loadAccounts = useCallback(async () => {
+    setLoading(true);
     try {
+      const result = await getAccounts();
+      setAccounts(Array.isArray(result) ? result : []);
       setError("");
-
-      const data = await getAccounts();
-
-      setAccounts(Array.isArray(data) ? data : []);
     } catch (err) {
-      console.error("LOAD ACCOUNTS ERROR:", err);
-
-      setError(
-        err.message || "Unable to load customer accounts."
-      );
+      setError(err.message || "Unable to load accounts.");
     } finally {
       setLoading(false);
     }
@@ -138,90 +279,39 @@ export default function Accounts() {
 
   useEffect(() => {
     loadAccounts();
-
     window.addEventListener("accountsUpdated", loadAccounts);
-
-    return () => {
-      window.removeEventListener(
-        "accountsUpdated",
-        loadAccounts
-      );
-    };
+    return () =>
+      window.removeEventListener("accountsUpdated", loadAccounts);
   }, [loadAccounts]);
 
-  // SEARCH
-
   const filtered = useMemo(() => {
-    const q = search.toLowerCase().trim();
-
-    return accounts.filter((account) =>
-      [
-        account.accountNo,
-        account.customerName,
-        account.phone,
-        account.email
-      ].some((value) =>
-        String(value || "")
-          .toLowerCase()
-          .includes(q)
-      )
+    const q = search.trim().toLowerCase();
+    return accounts.filter((a) =>
+      [a.accountNo, a.customerName, a.phone, a.email]
+        .some((value) =>
+          String(value || "").toLowerCase().includes(q)
+        )
     );
   }, [accounts, search]);
 
-  // SELECTED ACCOUNT
-
   const selectedAccount = accounts.find(
-    (account) => account.id === selectedId
+    (a) => String(a.id) === String(selectedId)
   );
 
-  // DASHBOARD TOTALS
-
   const outstanding = accounts.reduce(
-    (sum, account) =>
-      sum + Math.max(0, getAccountBalance(account)),
-    0
+    (sum, a) => sum + Math.max(0, balanceOf(a)), 0
   );
 
   const advances = accounts.reduce(
-    (sum, account) =>
-      sum + Math.max(0, -getAccountBalance(account)),
-    0
+    (sum, a) => sum + Math.max(0, -balanceOf(a)), 0
   );
 
   const paymentsReceived = accounts.reduce(
-    (sum, account) =>
-      sum +
-      (account.transactions || [])
-        .filter((transaction) => transaction.type === "Credit")
-        .reduce(
-          (total, transaction) =>
-            total + Number(transaction.amount || 0),
-          0
-        ),
+    (sum, a) => sum + (a.transactions || [])
+      .filter((t) => t.type === "Credit")
+      .reduce((total, t) => total + Number(t.amount || 0), 0),
     0
   );
-
-  // FORM HANDLERS
-
-  function updateForm(e) {
-    const { name, value } = e.target;
-
-    setForm((old) => ({
-      ...old,
-      [name]: value
-    }));
-  }
-
-  function updateTransactionForm(e) {
-    const { name, value } = e.target;
-
-    setTransactionForm((old) => ({
-      ...old,
-      [name]: value
-    }));
-  }
-
-  // OPEN NEW ACCOUNT
 
   function openNewAccount() {
     setEditingId(null);
@@ -229,11 +319,8 @@ export default function Accounts() {
     setShowAccountForm(true);
   }
 
-  // EDIT ACCOUNT
-
   function openEditAccount(account) {
     setEditingId(account.id);
-
     setForm({
       customerName: account.customerName || "",
       phone: account.phone || "",
@@ -242,15 +329,25 @@ export default function Accounts() {
       openingBalance: String(account.openingBalance ?? 0),
       remarks: account.remarks || ""
     });
-
     setShowAccountForm(true);
   }
 
-  // CREATE / UPDATE ACCOUNT
+  function changeForm(e) {
+    setForm((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value
+    }));
+  }
+
+  function changeTransaction(e) {
+    setTransactionForm((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value
+    }));
+  }
 
   async function saveAccount(e) {
     e.preventDefault();
-
     if (saving) return;
 
     if (!form.customerName.trim()) {
@@ -271,7 +368,7 @@ export default function Accounts() {
       return;
     }
 
-    const data = {
+    const payload = {
       ...form,
       customerName: form.customerName.trim(),
       phone: form.phone.trim(),
@@ -281,270 +378,215 @@ export default function Accounts() {
 
     try {
       setSaving(true);
-
       if (editingId !== null) {
-        await updateAccount(editingId, data);
+        await updateAccount(editingId, payload);
       } else {
-        await createAccount(data);
+        await createAccount(payload);
       }
-
       await loadAccounts();
-
       setShowAccountForm(false);
       setEditingId(null);
       setForm(emptyAccount());
     } catch (err) {
-      console.error("SAVE ACCOUNT ERROR:", err);
-
       alert(err.message || "Unable to save account.");
     } finally {
       setSaving(false);
     }
   }
 
-  // DELETE ACCOUNT
-
   async function removeAccount(account) {
     if (saving) return;
 
     if ((account.transactions || []).length > 0) {
-      alert(
-        "This account has transactions. Delete its transactions first."
-      );
+      alert("Delete the account's transactions first.");
       return;
     }
 
-    const confirmed = window.confirm(
+    if (!window.confirm(
       `Delete account for ${account.customerName}?`
-    );
-
-    if (!confirmed) return;
+    )) return;
 
     try {
       setSaving(true);
-
       await deleteAccount(account.id);
-
-      if (selectedId === account.id) {
+      if (String(selectedId) === String(account.id)) {
         setSelectedId(null);
       }
-
       await loadAccounts();
     } catch (err) {
-      console.error("DELETE ACCOUNT ERROR:", err);
-
       alert(err.message || "Unable to delete account.");
     } finally {
       setSaving(false);
     }
   }
 
-  // ADD TRANSACTION
-
   async function saveTransaction(e) {
     e.preventDefault();
-
     if (!selectedAccount || saving) return;
 
     const amount = Number(transactionForm.amount);
-
     if (!Number.isFinite(amount) || amount <= 0) {
-      alert("Enter a valid amount.");
+      alert("Enter a valid transaction amount.");
       return;
     }
 
     if (!transactionForm.date) {
-      alert("Select transaction date.");
+      alert("Select a date.");
       return;
     }
 
     try {
       setSaving(true);
-
       await addTransaction(selectedAccount.id, {
         ...transactionForm,
         amount
       });
-
       await loadAccounts();
-
       setTransactionForm(emptyTransaction());
       setShowTransactionForm(false);
     } catch (err) {
-      console.error("SAVE TRANSACTION ERROR:", err);
-
       alert(err.message || "Unable to save transaction.");
     } finally {
       setSaving(false);
     }
   }
 
-  // DELETE TRANSACTION
-
   async function removeTransaction(transaction) {
     if (!selectedAccount || saving) return;
-
-    const confirmed = window.confirm(
-      "Delete this transaction?"
-    );
-
-    if (!confirmed) return;
+    if (!window.confirm("Delete this transaction?")) return;
 
     try {
       setSaving(true);
-
-      await deleteTransaction(
-        selectedAccount.id,
-        transaction.id
-      );
-
+      await deleteTransaction(selectedAccount.id, transaction.id);
       await loadAccounts();
     } catch (err) {
-      console.error("DELETE TRANSACTION ERROR:", err);
-
       alert(err.message || "Unable to delete transaction.");
     } finally {
       setSaving(false);
     }
   }
 
-  // EXPORT ACCOUNTS CSV
-
   function exportAccounts() {
     downloadCSV(
       "mumbai-express-accounts.csv",
       [
-        "Account No",
-        "Customer",
-        "Phone",
-        "Email",
-        "Opening Balance",
-        "Current Balance"
+        "Account No", "Customer", "Phone", "Email",
+        "Opening Balance", "Current Balance"
       ],
-      filtered.map((account) => [
-        account.accountNo,
-        account.customerName,
-        account.phone,
-        account.email,
-        account.openingBalance,
-        getAccountBalance(account)
+      filtered.map((a) => [
+        a.accountNo, a.customerName, a.phone, a.email,
+        a.openingBalance, balanceOf(a)
       ])
     );
   }
 
-  // EXPORT LEDGER CSV
-
   function exportLedger() {
     if (!selectedAccount) return;
-
     downloadCSV(
       `ledger-${selectedAccount.accountNo}.csv`,
       [
-        "Date",
-        "Type",
-        "Amount",
-        "Payment Mode",
-        "Reference",
-        "Remarks"
+        "Date", "Type", "Amount",
+        "Payment Mode", "Reference", "Remarks"
       ],
-      (selectedAccount.transactions || []).map(
-        (transaction) => [
-          transaction.date,
-          transaction.type,
-          transaction.amount,
-          transaction.paymentMode,
-          transaction.reference,
-          transaction.remarks
-        ]
-      )
+      (selectedAccount.transactions || []).map((t) => [
+        t.date, t.type, t.amount, t.paymentMode,
+        t.reference, t.remarks
+      ])
     );
+  }
+
+  function printLedger() {
+    if (!selectedAccount) return;
+    printDocument({
+      title: "Customer Ledger",
+      account: selectedAccount,
+      transactions: selectedAccount.transactions || [],
+      balance: balanceOf(selectedAccount)
+    });
+  }
+
+  function printStatement() {
+    if (!selectedAccount) return;
+    printDocument({
+      title: "Customer Account Statement",
+      account: selectedAccount,
+      transactions: selectedAccount.transactions || [],
+      balance: balanceOf(selectedAccount)
+    });
+  }
+
+  function printReceipt(transaction) {
+    if (!selectedAccount || transaction.type !== "Credit") return;
+    printDocument({
+      title: "Payment Receipt",
+      account: selectedAccount,
+      receipt: transaction
+    });
   }
 
   return (
     <div className="me-accounts-page">
 
-      {/* PAGE HEADING */}
-
       <div className="me-accounts-heading">
-        <div>
+        <div className="me-accounts-heading-text">
           <h2>Accounts Management</h2>
-          <p>
-            Customer ledgers, payments and outstanding balances
-          </p>
+          <p>Customer ledgers, payments and outstanding balances</p>
         </div>
 
         <button
-          className="me-accounts-primary"
+          type="button"
+          className="me-accounts-primary me-add-account-btn"
           onClick={openNewAccount}
           disabled={saving}
         >
           <Plus size={18} />
-          Add Customer Account
+          <span>Add Customer Account</span>
         </button>
       </div>
 
-      {/* ERROR MESSAGE */}
-
       {error && (
-        <div
-          role="alert"
-          style={{
-            padding: "14px 18px",
-            marginBottom: 16,
-            borderRadius: 10,
-            border: "1px solid #fecaca",
-            background: "#fff1f2",
-            color: "#991b1b"
-          }}
-        >
-          <p>{error}</p>
-
+        <div className="me-accounts-error" role="alert">
+          <span>{error}</span>
           <button
             type="button"
-            onClick={loadAccounts}
             className="me-accounts-outline"
+            onClick={loadAccounts}
           >
-            <RefreshCw size={16} />
-            Retry
+            <RefreshCw size={16} /> Retry
           </button>
         </div>
       )}
 
-      {/* STATS */}
-
       <div className="me-accounts-stats">
-        <div>
+        <div className="me-stat-card">
           <Users size={23} />
           <span>Total Accounts</span>
           <strong>{accounts.length}</strong>
         </div>
 
-        <div>
+        <div className="me-stat-card">
           <Wallet size={23} />
           <span>Outstanding Balance</span>
           <strong>{money(outstanding)}</strong>
         </div>
 
-        <div>
+        <div className="me-stat-card">
           <IndianRupee size={23} />
           <span>Payments Received</span>
           <strong>{money(paymentsReceived)}</strong>
         </div>
 
-        <div>
+        <div className="me-stat-card">
           <Landmark size={23} />
           <span>Customer Advances</span>
           <strong>{money(advances)}</strong>
         </div>
       </div>
 
-      {/* CUSTOMER ACCOUNTS */}
-
-      <div className="me-accounts-card">
+      <section className="me-accounts-card">
         <div className="me-accounts-toolbar">
-          <div>
+          <div className="me-toolbar-info">
             <h3>Customer Accounts</h3>
-
             <p>
               {loading
                 ? "Loading accounts..."
@@ -553,33 +595,32 @@ export default function Accounts() {
           </div>
 
           <div className="me-accounts-tools">
-            <div className="me-accounts-search">
+            <label className="me-accounts-search">
               <Search size={17} />
-
               <input
+                aria-label="Search accounts"
                 placeholder="Search customer, phone or account..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
-            </div>
+            </label>
 
             <button
+              type="button"
               className="me-accounts-outline"
               onClick={loadAccounts}
               disabled={loading}
-              title="Refresh Accounts"
             >
-              <RefreshCw size={17} />
-              Refresh
+              <RefreshCw size={17} /> Refresh
             </button>
 
             <button
+              type="button"
               className="me-accounts-outline"
               onClick={exportAccounts}
               disabled={loading}
             >
-              <Download size={17} />
-              Export CSV
+              <Download size={17} /> Export CSV
             </button>
           </div>
         </div>
@@ -598,62 +639,53 @@ export default function Accounts() {
             </thead>
 
             <tbody>
-              {filtered.map((account) => {
-                const balance = getAccountBalance(account);
+              {!loading && filtered.map((account) => {
+                const balance = balanceOf(account);
 
                 return (
                   <tr key={account.id}>
                     <td>
                       <strong>{account.accountNo}</strong>
                     </td>
-
                     <td>{account.customerName}</td>
-
                     <td>{account.phone}</td>
-
                     <td>{money(account.openingBalance)}</td>
-
                     <td>
-                      <span
-                        className={
-                          balance > 0
-                            ? "me-accounts-due"
-                            : "me-accounts-paid"
-                        }
-                      >
+                      <span className={
+                        balance > 0
+                          ? "me-accounts-due"
+                          : "me-accounts-paid"
+                      }>
                         {money(Math.abs(balance))}
                         {balance < 0 ? " Advance" : ""}
                       </span>
                     </td>
-
                     <td>
                       <div className="me-accounts-actions">
                         <button
+                          type="button"
                           title="View Ledger"
-                          onClick={() =>
-                            setSelectedId(account.id)
-                          }
+                          aria-label="View Ledger"
+                          onClick={() => setSelectedId(account.id)}
                         >
                           <History size={16} />
                         </button>
-
                         <button
-                          title="Edit"
-                          onClick={() =>
-                            openEditAccount(account)
-                          }
+                          type="button"
+                          title="Edit Account"
+                          aria-label="Edit Account"
                           disabled={saving}
+                          onClick={() => openEditAccount(account)}
                         >
                           <Pencil size={16} />
                         </button>
-
                         <button
-                          title="Delete"
+                          type="button"
                           className="danger"
-                          onClick={() =>
-                            removeAccount(account)
-                          }
+                          title="Delete Account"
+                          aria-label="Delete Account"
                           disabled={saving}
+                          onClick={() => removeAccount(account)}
                         >
                           <Trash2 size={16} />
                         </button>
@@ -665,10 +697,7 @@ export default function Accounts() {
 
               {loading && (
                 <tr>
-                  <td
-                    colSpan={6}
-                    className="me-accounts-empty"
-                  >
+                  <td colSpan={6} className="me-accounts-empty">
                     Loading customer accounts...
                   </td>
                 </tr>
@@ -676,15 +705,10 @@ export default function Accounts() {
 
               {!loading && filtered.length === 0 && (
                 <tr>
-                  <td
-                    colSpan={6}
-                    className="me-accounts-empty"
-                  >
-                    <Users size={38} />
-
+                  <td colSpan={6} className="me-accounts-empty">
+                    <Users size={35} />
                     <p>No customer accounts found</p>
-
-                    <button onClick={openNewAccount}>
+                    <button type="button" onClick={openNewAccount}>
                       Add First Customer
                     </button>
                   </td>
@@ -693,36 +717,46 @@ export default function Accounts() {
             </tbody>
           </table>
         </div>
-      </div>
-
-      {/* CUSTOMER LEDGER */}
+      </section>
 
       {selectedAccount && (
-        <div className="me-accounts-card me-ledger-card">
+        <section className="me-accounts-card me-ledger-card">
           <div className="me-accounts-toolbar">
-            <div>
-              <h3>
-                {selectedAccount.customerName} — Ledger
-              </h3>
-
+            <div className="me-toolbar-info">
+              <h3>{selectedAccount.customerName} — Ledger</h3>
               <p>{selectedAccount.accountNo}</p>
-
               <strong>
-                Balance:{" "}
-                {money(getAccountBalance(selectedAccount))}
+                Balance: {money(balanceOf(selectedAccount))}
               </strong>
             </div>
 
             <div className="me-accounts-tools">
               <button
+                type="button"
                 className="me-accounts-outline"
                 onClick={exportLedger}
               >
-                <Download size={17} />
-                Export Ledger
+                <Download size={17} /> Export Ledger
               </button>
 
               <button
+                type="button"
+                className="me-accounts-outline"
+                onClick={printLedger}
+              >
+                <Printer size={17} /> Print Ledger
+              </button>
+
+              <button
+                type="button"
+                className="me-accounts-outline"
+                onClick={printStatement}
+              >
+                <FileText size={17} /> Account Statement
+              </button>
+
+              <button
+                type="button"
                 className="me-accounts-primary"
                 disabled={saving}
                 onClick={() => {
@@ -730,13 +764,14 @@ export default function Accounts() {
                   setShowTransactionForm(true);
                 }}
               >
-                <Plus size={17} />
-                Add Transaction
+                <Plus size={17} /> Add Transaction
               </button>
 
               <button
+                type="button"
                 className="me-accounts-outline"
                 onClick={() => setSelectedId(null)}
+                aria-label="Close Ledger"
               >
                 <X size={17} />
               </button>
@@ -759,54 +794,52 @@ export default function Accounts() {
               <tbody>
                 {[...(selectedAccount.transactions || [])]
                   .reverse()
-                  .map((transaction) => (
-                    <tr key={transaction.id}>
-                      <td>{transaction.date}</td>
-
+                  .map((t) => (
+                    <tr key={t.id}>
+                      <td>{t.date}</td>
                       <td>
                         <span className="me-ledger-type">
-                          {transaction.type === "Credit" ? (
-                            <ArrowDownLeft size={15} />
-                          ) : (
-                            <ArrowUpRight size={15} />
-                          )}
-
-                          {transaction.type === "Credit"
+                          {t.type === "Credit"
+                            ? <ArrowDownLeft size={15} />
+                            : <ArrowUpRight size={15} />}
+                          {t.type === "Credit"
                             ? "Payment Received"
                             : "Charge / Debit"}
                         </span>
                       </td>
-
-                      <td>{transaction.paymentMode}</td>
-
+                      <td>{t.paymentMode}</td>
+                      <td>{t.reference || "—"}</td>
+                      <td>{money(t.amount)}</td>
                       <td>
-                        {transaction.reference || "—"}
-                      </td>
-
-                      <td>{money(transaction.amount)}</td>
-
-                      <td>
-                        <button
-                          className="me-ledger-delete"
-                          disabled={saving}
-                          title="Delete Transaction"
-                          onClick={() =>
-                            removeTransaction(transaction)
-                          }
-                        >
-                          <Trash2 size={16} />
-                        </button>
+                        <div className="me-accounts-actions">
+                          {t.type === "Credit" && (
+                            <button
+                              type="button"
+                              title="Print Payment Receipt"
+                              aria-label="Print Payment Receipt"
+                              onClick={() => printReceipt(t)}
+                            >
+                              <Printer size={16} />
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            className="danger"
+                            title="Delete Transaction"
+                            aria-label="Delete Transaction"
+                            disabled={saving}
+                            onClick={() => removeTransaction(t)}
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
 
-                {(selectedAccount.transactions || []).length ===
-                  0 && (
+                {(selectedAccount.transactions || []).length === 0 && (
                   <tr>
-                    <td
-                      colSpan={6}
-                      className="me-accounts-empty"
-                    >
+                    <td colSpan={6} className="me-accounts-empty">
                       No transactions recorded.
                     </td>
                   </tr>
@@ -814,27 +847,28 @@ export default function Accounts() {
               </tbody>
             </table>
           </div>
-        </div>
+        </section>
       )}
-
-      {/* ADD / EDIT ACCOUNT MODAL */}
 
       {showAccountForm && (
         <div className="me-accounts-overlay">
-          <div className="me-accounts-modal">
+          <div
+            className="me-accounts-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Customer Account Form"
+          >
             <div className="me-accounts-modal-head">
               <h3>
                 {editingId !== null
                   ? "Edit Customer Account"
                   : "New Customer Account"}
               </h3>
-
               <button
                 type="button"
-                onClick={() =>
-                  setShowAccountForm(false)
-                }
                 disabled={saving}
+                onClick={() => setShowAccountForm(false)}
+                aria-label="Close"
               >
                 <X size={20} />
               </button>
@@ -844,72 +878,66 @@ export default function Accounts() {
               <div className="me-accounts-form-grid">
                 <label>
                   Customer Name *
-
                   <input
                     name="customerName"
                     value={form.customerName}
-                    onChange={updateForm}
+                    onChange={changeForm}
                     required
                   />
                 </label>
 
                 <label>
                   Mobile Number *
-
                   <input
                     name="phone"
                     type="tel"
                     inputMode="numeric"
                     maxLength={10}
                     value={form.phone}
-                    onChange={updateForm}
+                    onChange={changeForm}
                     required
                   />
                 </label>
 
                 <label>
                   Email
-
                   <input
-                    type="email"
                     name="email"
+                    type="email"
                     value={form.email}
-                    onChange={updateForm}
+                    onChange={changeForm}
                   />
                 </label>
 
                 <label>
-                  Opening Balance (₹)
-
+                  Opening Balance (₹) *
                   <input
+                    name="openingBalance"
                     type="number"
                     step="0.01"
-                    name="openingBalance"
                     value={form.openingBalance}
-                    onChange={updateForm}
+                    onChange={changeForm}
                     required
                   />
                 </label>
 
                 <label className="full">
                   Address
-
                   <textarea
                     name="address"
                     rows={2}
                     value={form.address}
-                    onChange={updateForm}
+                    onChange={changeForm}
                   />
                 </label>
 
                 <label className="full">
                   Remarks
-
                   <textarea
                     name="remarks"
                     rows={2}
                     value={form.remarks}
-                    onChange={updateForm}
+                    onChange={changeForm}
                   />
                 </label>
               </div>
@@ -919,20 +947,16 @@ export default function Accounts() {
                   type="button"
                   className="me-accounts-outline"
                   disabled={saving}
-                  onClick={() =>
-                    setShowAccountForm(false)
-                  }
+                  onClick={() => setShowAccountForm(false)}
                 >
                   Cancel
                 </button>
-
                 <button
                   type="submit"
                   className="me-accounts-primary"
                   disabled={saving}
                 >
                   <Save size={17} />
-
                   {saving
                     ? "Saving..."
                     : editingId !== null
@@ -945,20 +969,21 @@ export default function Accounts() {
         </div>
       )}
 
-      {/* ADD TRANSACTION MODAL */}
-
       {showTransactionForm && selectedAccount && (
         <div className="me-accounts-overlay">
-          <div className="me-accounts-modal">
+          <div
+            className="me-accounts-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Add Ledger Transaction"
+          >
             <div className="me-accounts-modal-head">
               <h3>Add Ledger Transaction</h3>
-
               <button
                 type="button"
                 disabled={saving}
-                onClick={() =>
-                  setShowTransactionForm(false)
-                }
+                onClick={() => setShowTransactionForm(false)}
+                aria-label="Close"
               >
                 <X size={20} />
               </button>
@@ -968,55 +993,46 @@ export default function Accounts() {
               <div className="me-accounts-form-grid">
                 <label>
                   Date *
-
                   <input
                     type="date"
                     name="date"
                     value={transactionForm.date}
-                    onChange={updateTransactionForm}
+                    onChange={changeTransaction}
                     required
                   />
                 </label>
 
                 <label>
                   Transaction Type *
-
                   <select
                     name="type"
                     value={transactionForm.type}
-                    onChange={updateTransactionForm}
+                    onChange={changeTransaction}
                   >
-                    <option value="Credit">
-                      Payment Received
-                    </option>
-
-                    <option value="Debit">
-                      Charge / Debit
-                    </option>
+                    <option value="Credit">Payment Received</option>
+                    <option value="Debit">Charge / Debit</option>
                   </select>
                 </label>
 
                 <label>
                   Amount (₹) *
-
                   <input
                     type="number"
                     min="0.01"
                     step="0.01"
                     name="amount"
                     value={transactionForm.amount}
-                    onChange={updateTransactionForm}
+                    onChange={changeTransaction}
                     required
                   />
                 </label>
 
                 <label>
                   Payment Mode
-
                   <select
                     name="paymentMode"
                     value={transactionForm.paymentMode}
-                    onChange={updateTransactionForm}
+                    onChange={changeTransaction}
                   >
                     <option>Cash</option>
                     <option>UPI</option>
@@ -1028,22 +1044,20 @@ export default function Accounts() {
 
                 <label className="full">
                   Reference Number
-
                   <input
                     name="reference"
                     value={transactionForm.reference}
-                    onChange={updateTransactionForm}
+                    onChange={changeTransaction}
                   />
                 </label>
 
                 <label className="full">
                   Remarks
-
                   <textarea
                     name="remarks"
                     rows={3}
                     value={transactionForm.remarks}
-                    onChange={updateTransactionForm}
+                    onChange={changeTransaction}
                   />
                 </label>
               </div>
@@ -1053,23 +1067,17 @@ export default function Accounts() {
                   type="button"
                   className="me-accounts-outline"
                   disabled={saving}
-                  onClick={() =>
-                    setShowTransactionForm(false)
-                  }
+                  onClick={() => setShowTransactionForm(false)}
                 >
                   Cancel
                 </button>
-
                 <button
                   type="submit"
                   className="me-accounts-primary"
                   disabled={saving}
                 >
                   <Save size={17} />
-
-                  {saving
-                    ? "Saving..."
-                    : "Save Transaction"}
+                  {saving ? "Saving..." : "Save Transaction"}
                 </button>
               </div>
             </form>

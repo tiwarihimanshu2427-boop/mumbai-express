@@ -10,6 +10,15 @@ function notify() {
 }
 
 async function request(url, options = {}) {
+
+  const token = sessionStorage.getItem("me_token");
+
+  if (!token) {
+    throw new Error(
+      "Admin login required. Please login again."
+    );
+  }
+
   let response;
 
   try {
@@ -18,7 +27,8 @@ async function request(url, options = {}) {
       headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
-        ...options.headers
+        ...options.headers,
+        Authorization: `Bearer ${token}`
       }
     });
   } catch {

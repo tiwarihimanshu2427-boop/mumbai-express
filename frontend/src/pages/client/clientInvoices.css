@@ -1,7 +1,17 @@
 
+/* ==========================================
+   MUMBAI EXPRESS - INVOICES & BILLING
+   PREMIUM MIDNIGHT PURPLE THEME
+   ========================================== */
+
 .ci-page {
   padding: 8px 0 35px;
+  width: 100%;
+  min-width: 0;
+  color: #f5efff;
 }
+
+/* HEADER */
 
 .ci-header,
 .ci-toolbar {
@@ -19,14 +29,17 @@
 .ci-header h1 {
   margin: 0 0 8px;
   font-size: 28px;
-  color: #172342;
+  color: #f5efff;
+  font-weight: 800;
 }
 
 .ci-header p {
   margin: 0;
-  color: #8995ac;
+  color: #b5a8c9;
   font-size: 14px;
 }
+
+/* SECONDARY BUTTONS */
 
 .ci-refresh,
 .ci-back,
@@ -35,13 +48,25 @@
   align-items: center;
   gap: 8px;
   padding: 11px 15px;
-  border: 1px solid #dfe5f2;
+  border: 1px solid #513b68;
   border-radius: 10px;
-  background: #fff;
-  color: #354563;
+  background: #30223f;
+  color: #eee5ff;
   cursor: pointer;
   font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s ease;
 }
+
+.ci-refresh:hover,
+.ci-back:hover,
+.ci-view:hover {
+  background: #402d57;
+  border-color: #a78bfa;
+  color: #ffffff;
+}
+
+/* STATS */
 
 .ci-stats {
   display: grid;
@@ -53,29 +78,49 @@
 .ci-stat,
 .ci-panel,
 .ci-paper {
-  background: #fff;
-  border: 1px solid #e6eaf4;
+  background: linear-gradient(145deg, #291e3b, #21172f);
+  border: 1px solid #403052;
   border-radius: 17px;
   padding: 23px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
 }
 
 .ci-stat {
   display: flex;
   flex-direction: column;
   gap: 11px;
-  color: #5947ef;
+  color: #b69aff;
+  min-width: 0;
+  transition: 0.2s ease;
+}
+
+.ci-stat:hover {
+  transform: translateY(-3px);
+  border-color: #7655a4;
 }
 
 .ci-stat span {
-  color: #8995ac;
+  color: #b5a8c9;
   font-size: 13px;
 }
 
 .ci-stat strong {
   font-size: 23px;
-  color: #182441;
+  color: #f5efff;
   overflow-wrap: anywhere;
 }
+
+/* PANELS */
+
+.ci-panel {
+  margin-bottom: 23px;
+}
+
+.ci-panel h2 {
+  color: #f5efff;
+}
+
+/* TOOLBAR */
 
 .ci-toolbar {
   margin-bottom: 22px;
@@ -88,9 +133,16 @@
   align-items: center;
   gap: 10px;
   padding: 0 14px;
-  border: 1px solid #dfe5f2;
+  border: 1px solid #4b365f;
   border-radius: 11px;
-  color: #8995ac;
+  color: #b5a8c9;
+  background: #1b142a;
+  transition: 0.2s ease;
+}
+
+.ci-search:focus-within {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
 }
 
 .ci-search input {
@@ -100,17 +152,39 @@
   border: none;
   outline: none;
   background: transparent;
+  color: #f5efff;
+  font: inherit;
+}
+
+.ci-search input::placeholder {
+  color: #9385aa;
 }
 
 .ci-toolbar select {
   padding: 13px;
-  border: 1px solid #dfe5f2;
+  border: 1px solid #4b365f;
   border-radius: 10px;
-  background: #fff;
+  background: #1b142a;
+  color: #f5efff;
+  outline: none;
+  cursor: pointer;
 }
+
+.ci-toolbar select:focus {
+  border-color: #a78bfa;
+}
+
+.ci-toolbar select option {
+  background: #241a34;
+  color: #f5efff;
+}
+
+/* TABLES */
 
 .ci-table-wrap {
   overflow-x: auto;
+  border: 1px solid #403052;
+  border-radius: 13px;
 }
 
 .ci-table,
@@ -125,47 +199,62 @@
 .ci-paper-table th,
 .ci-paper-table td {
   padding: 15px 12px;
-  border-bottom: 1px solid #edf0f6;
+  border-bottom: 1px solid #3b2c4d;
   font-size: 13px;
-  color: #354563;
+  color: #e9ddf7;
 }
 
 .ci-table th,
 .ci-paper-table th {
-  background: #f8f9fd;
-  color: #8592aa;
+  background: #30213f;
+  color: #c2b2d8;
   font-size: 11px;
   text-transform: uppercase;
+  font-weight: 800;
 }
+
+.ci-table tbody tr:hover {
+  background: #30223f;
+}
+
+.ci-table tbody tr:last-child td,
+.ci-paper-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* STATUS */
 
 .ci-status {
   display: inline-flex;
   padding: 7px 12px;
   border-radius: 25px;
-  background: #eef0f7;
+  background: #39245b;
+  color: #c4a5ff;
   font-size: 11px;
   font-weight: 800;
 }
 
 .ci-paid {
-  color: #168650;
-  background: #e4f8ed;
+  color: #86e6b6;
+  background: #1d4035;
 }
 
 .ci-unpaid {
-  color: #ae721a;
-  background: #fff2df;
+  color: #ffca86;
+  background: #49321f;
 }
 
 .ci-cancelled {
-  color: #c04a50;
-  background: #ffe9ea;
+  color: #ffb4c2;
+  background: #442333;
 }
 
 .ci-view {
   padding: 8px 12px;
   font-size: 12px;
 }
+
+/* EMPTY STATE */
 
 .ci-empty {
   display: flex;
@@ -174,11 +263,11 @@
   gap: 10px;
   padding: 55px 15px;
   text-align: center;
-  color: #8995ac;
+  color: #b5a8c9;
 }
 
 .ci-empty h3 {
-  color: #253453;
+  color: #f5efff;
   margin: 0;
 }
 
@@ -187,13 +276,22 @@
   font-size: 13px;
 }
 
+.ci-empty svg {
+  color: #b69aff;
+}
+
+/* ERROR */
+
 .ci-error {
   padding: 14px;
-  background: #fff0f0;
-  color: #b73343;
+  background: #442333;
+  color: #ffb4c2;
+  border: 1px solid #754055;
   border-radius: 10px;
   margin-bottom: 18px;
 }
+
+/* INVOICE DETAIL */
 
 .ci-invoice-detail {
   max-width: 950px;
@@ -202,6 +300,8 @@
 .ci-back {
   margin-bottom: 18px;
 }
+
+/* INVOICE PAPER */
 
 .ci-paper {
   padding: 40px;
@@ -212,16 +312,16 @@
   justify-content: space-between;
   gap: 20px;
   padding-bottom: 25px;
-  border-bottom: 2px solid #172342;
+  border-bottom: 2px solid #7655a4;
 }
 
 .ci-paper-header h2 {
-  color: #172342;
+  color: #f5efff;
   margin: 0 0 7px;
 }
 
 .ci-paper-header p {
-  color: #8592aa;
+  color: #b5a8c9;
   margin: 0;
 }
 
@@ -243,25 +343,28 @@
 }
 
 .ci-paper-grid span {
-  color: #8995ac;
+  color: #b5a8c9;
   font-size: 12px;
 }
 
 .ci-paper-grid strong {
-  color: #253453;
+  color: #f5efff;
+  overflow-wrap: anywhere;
 }
 
 .ci-paper-total td {
   font-weight: 850;
-  color: #172342;
+  color: #f5efff;
 }
 
 .ci-paper-footer {
   text-align: center;
-  color: #8995ac;
+  color: #b5a8c9;
   margin-top: 40px;
   font-size: 13px;
 }
+
+/* PRIMARY BUTTON */
 
 .ci-primary {
   display: inline-flex;
@@ -269,17 +372,30 @@
   justify-content: center;
   gap: 9px;
   padding: 13px 20px;
-  background: #5947ef;
+  background: linear-gradient(135deg, #7c3aed, #9333ea);
   color: #fff;
-  border: 0;
+  border: 1px solid #a78bfa;
   border-radius: 10px;
   font-weight: 800;
   cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ci-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #8b5cf6, #a855f7);
+  transform: translateY(-2px);
+}
+
+.ci-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .ci-print-button {
   margin-top: 20px;
 }
+
+/* RESPONSIVE */
 
 @media (max-width: 1000px) {
   .ci-stats {
@@ -300,7 +416,24 @@
   .ci-paper {
     padding: 20px;
   }
+
+  .ci-stat,
+  .ci-panel {
+    padding: 18px;
+  }
+
+  .ci-paper-header {
+    flex-wrap: wrap;
+  }
+
+  .ci-paper-header > div:last-child {
+    text-align: left;
+  }
 }
+
+/* ==========================================
+   PRINT INVOICE - WHITE A4 PAPER
+   ========================================== */
 
 @media print {
   body * {
@@ -317,8 +450,62 @@
     top: 0;
     left: 0;
     width: 100%;
+    box-sizing: border-box;
     border: none;
+    border-radius: 0;
     box-shadow: none;
+    background: #ffffff !important;
+    color: #172342 !important;
+    padding: 20px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  #client-invoice-print h1,
+  #client-invoice-print h2,
+  #client-invoice-print h3,
+  #client-invoice-print strong,
+  #client-invoice-print td,
+  #client-invoice-print .ci-paper-total td {
+    color: #172342 !important;
+  }
+
+  #client-invoice-print p,
+  #client-invoice-print span {
+    color: #64748b !important;
+  }
+
+  #client-invoice-print .ci-paper-header {
+    border-bottom: 2px solid #172342;
+  }
+
+  #client-invoice-print .ci-paper-table th {
+    background: #f1f3f8 !important;
+    color: #475569 !important;
+  }
+
+  #client-invoice-print .ci-paper-table td {
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  #client-invoice-print .ci-status {
+    color: #475569 !important;
+    background: #f1f3f8 !important;
+  }
+
+  #client-invoice-print .ci-paid {
+    color: #166534 !important;
+    background: #dcfce7 !important;
+  }
+
+  #client-invoice-print .ci-unpaid {
+    color: #92400e !important;
+    background: #fef3c7 !important;
+  }
+
+  #client-invoice-print .ci-cancelled {
+    color: #991b1b !important;
+    background: #fee2e2 !important;
   }
 
   @page {

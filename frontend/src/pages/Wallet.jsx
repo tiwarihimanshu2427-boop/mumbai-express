@@ -1,3 +1,4 @@
+import AdvancedWallet from "./AdvancedWallet";
 
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -37,7 +38,7 @@ const emptyForm = (type = "Credit") => ({
 });
 
 const money = (value) =>
-  `₹${Number(value || 0).toLocaleString("en-IN", {
+  `â‚¹${Number(value || 0).toLocaleString("en-IN", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
   })}`;
@@ -204,6 +205,9 @@ export default function Wallet() {
         </span>
       </div>
 
+      {/* ADVANCED_WALLET_V2 */}
+      <AdvancedWallet />
+      <h2 className="maw-internal-heading">Internal Wallet Ledger</h2>
       <div className="me-wallet-balance-card">
         <div className="me-wallet-balance-content">
           <div className="me-wallet-balance-icon">
@@ -212,7 +216,7 @@ export default function Wallet() {
 
           <span>Available Wallet Balance</span>
           <h2>{money(balance)}</h2>
-          <p>Internal ledger balance · Not a bank account</p>
+          <p>Internal ledger balance Â· Not a bank account</p>
         </div>
 
         <div className="me-wallet-balance-actions">
@@ -317,7 +321,7 @@ export default function Wallet() {
                   <td>{item.date}</td>
                   <td>{item.description || "Wallet transaction"}</td>
                   <td>{item.paymentMode}</td>
-                  <td>{item.reference || "—"}</td>
+                  <td>{item.reference || "â€”"}</td>
 
                   <td>
                     <span
@@ -407,7 +411,7 @@ export default function Wallet() {
                 </label>
 
                 <label>
-                  Amount (₹) *
+                  Amount (â‚¹) *
                   <input
                     type="number"
                     min="0.01"

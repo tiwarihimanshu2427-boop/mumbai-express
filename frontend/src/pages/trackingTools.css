@@ -1,0 +1,231 @@
+/* MUMBAI EXPRESS ADVANCED TRACKING */
+
+.mxt-tools {
+  padding: 26px;
+  margin: 22px 0;
+  border: 1px solid #49365f;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #291e3b, #21172f);
+  color: #f5efff;
+  box-shadow: 0 12px 32px #08041135;
+}
+
+.mxt-tools * {
+  box-sizing: border-box;
+}
+
+.mxt-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.mxt-heading span,
+.mxt-info span,
+.mxt-route span {
+  color: #b5a8c9;
+  font-size: 12px;
+}
+
+.mxt-heading h3 {
+  margin: 7px 0 0;
+  font-size: 21px;
+  color: #f5efff;
+}
+
+.mxt-heading .mxt-current {
+  padding: 9px 15px;
+  background: #392653;
+  border: 1px solid #70519c;
+  border-radius: 25px;
+  color: #d9c7ff;
+  font-weight: 800;
+}
+
+.mxt-progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.mxt-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 9px;
+  text-align: center;
+  color: #aa9bbb;
+}
+
+.mxt-stage-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid #5a456f;
+  background: #2d223e;
+  color: #a99abb;
+}
+
+.mxt-stage.current .mxt-stage-icon {
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  color: #fff;
+  border-color: #c4b5fd;
+  box-shadow: 0 0 0 6px #8b5cf625;
+}
+
+.mxt-stage.current strong {
+  color: #e0d1ff;
+}
+
+.mxt-stage strong {
+  font-size: 13px;
+}
+
+.mxt-stage small {
+  font-size: 11px;
+}
+
+.mxt-route {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 15px;
+  padding: 23px;
+  background: #1b1429;
+  border: 1px solid #49365f;
+  border-radius: 15px;
+}
+
+.mxt-route strong,
+.mxt-info strong {
+  display: block;
+  margin-top: 8px;
+  color: #f5efff;
+  overflow-wrap: anywhere;
+}
+
+.mxt-route > div:last-child {
+  text-align: right;
+}
+
+.mxt-route-icon {
+  color: #b79aff;
+}
+
+.mxt-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.mxt-info > div {
+  padding: 17px;
+  background: #1b1429;
+  border: 1px solid #49365f;
+  border-radius: 12px;
+}
+
+.mxt-latest {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 20px;
+  margin-top: 20px;
+  background: #33244a;
+  border: 1px solid #70519c;
+  border-radius: 14px;
+  color: #c4b5fd;
+}
+
+.mxt-latest h4 {
+  margin: 8px 0;
+  color: #f5efff;
+}
+
+.mxt-latest span,
+.mxt-latest small {
+  font-size: 11px;
+  color: #b5a8c9;
+}
+
+.mxt-latest p {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.mxt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 23px;
+}
+
+.mxt-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid #70519c;
+  border-radius: 10px;
+  background: #382653;
+  color: #e1d3ff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mxt-actions button:hover:not(:disabled) {
+  background: #503477;
+}
+
+.mxt-actions button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.mxt-message {
+  color: #86e6b6;
+  font-size: 13px;
+}
+
+.mxt-note {
+  margin: 18px 0 0;
+  color: #b5a8c9;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media(max-width: 550px) {
+  .mxt-tools {
+    padding: 16px;
+  }
+
+  .mxt-info {
+    grid-template-columns: 1fr;
+  }
+
+  .mxt-stage-icon {
+    width: 43px;
+    height: 43px;
+  }
+
+  .mxt-actions button {
+    flex: 1 1 140px;
+  }
+
+  .mxt-route {
+    padding: 14px;
+  }
+}

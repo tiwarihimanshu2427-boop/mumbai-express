@@ -28,3 +28,44 @@ backend/uploads/
 .DS_Store
 Thumbs.db
 .vscode/
+
+db-backups/
+
+db-backups/
+.vercel
+.env*
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build
+node_modules/
+dist/
+
+# Backup files
+*.bak
+*.backup*
+*-backup-*/
+
+# Exported source code
+/*-full-code.txt
+/*-api-code.txt
+
+# Local database and password scripts
+/backend/check-admin-password.cjs
+/backend/check-db.cjs
+/backend/check-login.cjs
+/backend/reset-admin.cjs
+/backend/reset-local-admin.cjs
+/backend/update-db-url.cjs
+
+# Database backups
+*.dump
+*.backup
+
+
+/backend/resetClientPassword.js
+/advanced-pod-code.txt
+/security-fix-code.txt

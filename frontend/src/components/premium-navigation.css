@@ -1042,3 +1042,396 @@
     transition: none !important;
   }
 }
+
+/* ==========================================
+   MUMBAI EXPRESS — PREMIUM NAVIGATION V6
+   Dark Luxury • Violet • Clean Contrast
+========================================== */
+
+/* SIDEBAR */
+
+.me-premium-sidebar {
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgba(137, 64, 245, .15),
+      transparent 40%
+    ),
+    #0d0a18 !important;
+  border-right: 1px solid #30263e !important;
+  color: #f7f3ff;
+}
+
+.me-premium-sidebar .sidebar-brand {
+  border-bottom: 1px solid #30263e;
+}
+
+.me-premium-sidebar .brand-logo {
+  background: linear-gradient(145deg, #b46dff, #7135dc);
+  box-shadow: 0 8px 22px rgba(126, 55, 225, .24);
+}
+
+.me-premium-sidebar .brand-info h2 {
+  color: #fff !important;
+  letter-spacing: -.3px;
+}
+
+.me-premium-sidebar .brand-info p {
+  color: #9f91b6 !important;
+}
+
+.me-premium-sidebar .me-sidebar-workspace {
+  background: linear-gradient(145deg, #21172f, #171125);
+  border: 1px solid #41304f;
+  border-radius: 13px;
+}
+
+.me-premium-sidebar .me-workspace-details strong {
+  color: #f8f3ff;
+}
+
+.me-premium-sidebar .me-workspace-details span {
+  color: #aa9cbd;
+}
+
+.me-premium-sidebar .menu-label {
+  color: #827398;
+  letter-spacing: 1.5px;
+}
+
+.me-premium-sidebar .menu-item {
+  color: #b7a9c9;
+  border-radius: 10px;
+  transition: background .2s ease, color .2s ease;
+}
+
+.me-premium-sidebar .menu-item:hover {
+  background: rgba(165, 94, 255, .1);
+  color: #fff;
+}
+
+.me-premium-sidebar .menu-item.active {
+  background: linear-gradient(100deg, #8c43ed, #6134c9);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(102, 45, 204, .23);
+}
+
+.me-premium-sidebar .menu-item.active svg {
+  color: #fff;
+}
+
+.me-premium-sidebar .me-sidebar-submenu {
+  border-left: 1px solid #483456;
+}
+
+.me-premium-sidebar .me-sidebar-subitem {
+  color: #b1a2c4;
+  border-radius: 8px;
+}
+
+.me-premium-sidebar .me-sidebar-subitem:hover {
+  background: rgba(165, 94, 255, .1);
+  color: #fff;
+}
+
+.me-premium-sidebar .me-sidebar-subitem.active {
+  background: rgba(165, 94, 255, .16);
+  color: #d5b6ff;
+}
+
+.me-premium-sidebar .me-sidebar-help {
+  background: #1a1428;
+  border: 1px solid #3b2d4c;
+  border-radius: 13px;
+}
+
+.me-premium-sidebar .me-sidebar-help strong,
+.me-premium-sidebar .sidebar-footer strong {
+  color: #fff;
+}
+
+.me-premium-sidebar .me-sidebar-help span,
+.me-premium-sidebar .sidebar-footer p {
+  color: #a99bbb;
+}
+
+.me-premium-sidebar .user-avatar {
+  background: linear-gradient(145deg, #a965ff, #7038d7);
+  color: #fff;
+}
+
+.me-premium-sidebar .me-sidebar-logout {
+  border: 1px solid #443450;
+  border-radius: 9px;
+  background: #21172e;
+  color: #d5b8ff;
+}
+
+.me-premium-sidebar .me-sidebar-logout:hover {
+  background: #3a204d;
+}
+
+/* HEADER */
+
+.me-v6-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  min-height: 76px;
+  background: #100d1c !important;
+  border-bottom: 1px solid #30263e !important;
+  color: #f7f3ff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+
+.me-v6-header .header-title h2 {
+  color: #fff !important;
+  font-weight: 850;
+}
+
+.me-v6-header .header-title p {
+  color: #a99bbb !important;
+}
+
+.me-v6-header .me-header-breadcrumb {
+  color: #a889df;
+  letter-spacing: 1px;
+}
+
+.me-v6-header .me-header-breadcrumb span {
+  color: #655476;
+}
+
+.me-v6-header .me-header-icon-button,
+.me-v6-header .menu-toggle {
+  background: #1b152b;
+  color: #e8dcfa;
+  border: 1px solid #3b2e4d;
+  border-radius: 11px;
+}
+
+.me-v6-header .me-header-icon-button:hover,
+.me-v6-header .menu-toggle:hover {
+  background: #2a1d3d;
+  color: #fff;
+}
+
+.me-v6-header .header-date {
+  color: #b7a9c9;
+}
+
+.me-v6-header .admin-badge {
+  background: rgba(166, 107, 255, .12);
+  border: 1px solid rgba(166, 107, 255, .2);
+  border-radius: 10px;
+  color: #d7bbff;
+}
+
+.me-v6-header .header-profile {
+  background: #1a1429;
+  border: 1px solid #3c2d4e;
+  border-radius: 12px;
+  color: #f7f3ff;
+}
+
+.me-v6-header .header-profile:hover {
+  background: #261a39;
+}
+
+.me-v6-header .header-avatar {
+  background: linear-gradient(145deg, #ae6dff, #7339da);
+  color: #fff;
+}
+
+.me-v6-header .me-header-user-info strong {
+  color: #fff;
+}
+
+.me-v6-header .me-header-user-info span {
+  color: #ad9dbf;
+}
+
+/* Search popover */
+
+.me-v6-header .me-header-search-popover {
+  background: #191326;
+  border: 1px solid #493458;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+}
+
+.me-v6-header .me-search-field {
+  background: #0f0b1a;
+  border: 1px solid #40304e;
+  border-radius: 9px;
+  color: #bfa8dc;
+}
+
+.me-v6-header .me-search-field input {
+  background: transparent;
+  color: #fff;
+}
+
+.me-v6-header .me-search-field input::placeholder {
+  color: #9485a9;
+}
+
+.me-v6-header .me-search-results button {
+  color: #e9dff6;
+}
+
+.me-v6-header .me-search-results button:hover {
+  background: #2b1e40;
+  color: #fff;
+}
+
+/* Profile dropdown */
+
+.me-v6-header .me-profile-dropdown {
+  background: #191326;
+  border: 1px solid #493458;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+}
+
+.me-v6-header .me-profile-dropdown-top {
+  border-bottom: 1px solid #3b2d4a;
+}
+
+.me-v6-header .me-profile-dropdown-top strong {
+  color: #fff;
+}
+
+.me-v6-header .me-profile-dropdown-top span {
+  color: #a99bbb;
+}
+
+.me-v6-header .me-profile-dropdown > button {
+  color: #e9dff6;
+}
+
+.me-v6-header .me-profile-dropdown > button:hover {
+  background: #2b1e40;
+}
+
+.me-v6-header .me-dropdown-divider {
+  background: #3b2d4a;
+}
+
+.me-v6-header .me-dropdown-logout {
+  color: #ff9cac !important;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .me-v6-header {
+    min-height: 65px;
+  }
+
+  .me-v6-header .header-date,
+  .me-v6-header .admin-badge {
+    display: none;
+  }
+}
+
+/* MUMBAI EXPRESS — HEADER + SIDEBAR COLOR FIX */
+
+/* Main header */
+body .app-layout .main-area .topbar.me-premium-header {
+  background: #100d1c !important;
+  background-color: #100d1c !important;
+  border-bottom: 1px solid #332747 !important;
+  color: #f8f5ff !important;
+  box-shadow: none !important;
+}
+
+/* Header text */
+body .topbar.me-premium-header .header-title h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+body .topbar.me-premium-header .header-title p {
+  color: #afa3c3 !important;
+}
+
+body .topbar.me-premium-header .me-header-breadcrumb {
+  color: #b98bff !important;
+}
+
+body .topbar.me-premium-header .header-date {
+  color: #c5b7d9 !important;
+}
+
+/* Header buttons */
+body .topbar.me-premium-header .me-header-icon-button,
+body .topbar.me-premium-header .menu-toggle {
+  background: #20182e !important;
+  color: #e9dfff !important;
+  border: 1px solid #463555 !important;
+}
+
+/* Admin badge */
+body .topbar.me-premium-header .admin-badge {
+  background: #241a39 !important;
+  color: #d7b5ff !important;
+  border: 1px solid #493364 !important;
+}
+
+/* Profile */
+body .topbar.me-premium-header .header-profile {
+  background: #1c152a !important;
+  border: 1px solid #443451 !important;
+  color: #ffffff !important;
+}
+
+body .topbar.me-premium-header .me-header-user-info strong {
+  color: #ffffff !important;
+}
+
+body .topbar.me-premium-header .me-header-user-info span {
+  color: #b9abc9 !important;
+}
+
+/* Sidebar */
+body .app-layout .sidebar.me-premium-sidebar {
+  background: #0e0b19 !important;
+  background-color: #0e0b19 !important;
+  border-right: 1px solid #30263e !important;
+}
+
+body .sidebar.me-premium-sidebar .sidebar-brand {
+  background: transparent !important;
+}
+
+body .sidebar.me-premium-sidebar .me-sidebar-workspace {
+  background: #1b152a !important;
+  border-color: #392b4b !important;
+}
+
+body .sidebar.me-premium-sidebar .menu-item.active {
+  background: linear-gradient(
+    90deg,
+    #873ce9,
+    #5d30c4
+  ) !important;
+  color: #ffffff !important;
+}
+
+body .sidebar.me-premium-sidebar .menu-item:not(.active) {
+  color: #b6a9c9 !important;
+}
+
+body .sidebar.me-premium-sidebar .menu-label {
+  color: #9181a9 !important;
+}
+
+/* Main background */
+body .app-layout .main-area {
+  background: #0b0916;
+}
+
+body .app-layout .page-content {
+  background: #0b0916;
+}

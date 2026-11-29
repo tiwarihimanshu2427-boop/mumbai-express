@@ -360,3 +360,232 @@
     justify-content: center;
   }
 }
+
+/* =========================================
+   MUMBAI EXPRESS — MIDNIGHT BOOKING FORM
+   ========================================= */
+
+.cnb-page {
+  --cnb-bg: #100b1c;
+  --cnb-card: #241a34;
+  --cnb-border: #403052;
+  --cnb-text: #f5efff;
+  --cnb-muted: #b3a4c9;
+  --cnb-accent: #a78bfa;
+
+  color: var(--cnb-text);
+}
+
+.cnb-back {
+  color: #c4b5fd;
+}
+
+.cnb-back:hover {
+  color: #e9d5ff;
+}
+
+.cnb-heading-icon,
+.cnb-card-icon {
+  background: #392550;
+  color: #c4b5fd;
+  border: 1px solid #594077;
+}
+
+.cnb-heading h1,
+.cnb-card-header h2 {
+  color: #f5efff;
+}
+
+.cnb-heading p,
+.cnb-card-header p {
+  color: #b3a4c9;
+}
+
+.cnb-view-link {
+  background: #241a34;
+  border: 1px solid #49365d;
+  color: #c4b5fd;
+}
+
+.cnb-view-link:hover {
+  background: #342348;
+  border-color: #8b5cf6;
+}
+
+.cnb-card {
+  background: #241a34;
+  border: 1px solid #403052;
+  box-shadow: 0 12px 35px #0002;
+}
+
+.cnb-card:hover {
+  border-color: #624780;
+}
+
+.cnb-card:focus-within {
+  border-color: #8b5cf6;
+  box-shadow: 0 12px 35px #8b5cf615;
+}
+
+.cnb-card-header {
+  border-bottom: 1px solid #403052;
+}
+
+.cnb-form-grid label {
+  color: #e5d9f5;
+}
+
+.cnb-form-grid input,
+.cnb-form-grid textarea,
+.cnb-form-grid select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  background: #1b142a;
+  border: 1px solid #49365d;
+  border-radius: 11px;
+  color: #f5efff;
+  padding: 13px 15px;
+  font: inherit;
+  font-weight: 500;
+  color-scheme: dark;
+}
+
+.cnb-form-grid input::placeholder,
+.cnb-form-grid textarea::placeholder {
+  color: #9485aa;
+}
+
+.cnb-form-grid input:hover,
+.cnb-form-grid textarea:hover,
+.cnb-form-grid select:hover {
+  border-color: #725394;
+}
+
+.cnb-form-grid input:focus,
+.cnb-form-grid textarea:focus,
+.cnb-form-grid select:focus {
+  background: #21172f;
+  border-color: #a78bfa;
+  outline: none;
+  box-shadow: 0 0 0 3px #8b5cf62b;
+}
+
+.cnb-form-grid input:disabled,
+.cnb-form-grid textarea:disabled,
+.cnb-form-grid select:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.cnb-footer {
+  background: #241a34;
+  border: 1px solid #403052;
+}
+
+.cnb-footer strong {
+  color: #f5efff;
+}
+
+.cnb-footer p {
+  color: #b3a4c9;
+}
+
+.cnb-primary-button {
+  background: linear-gradient(
+    135deg,
+    #7c3aed,
+    #a855f7
+  );
+  color: #fff;
+  border: 1px solid #9f7aea;
+  box-shadow: 0 8px 22px #7c3aed40;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    filter 0.2s;
+}
+
+.cnb-primary-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 12px 28px #7c3aed50;
+}
+
+.cnb-primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cnb-secondary-button {
+  background: #30213f;
+  border: 1px solid #594077;
+  color: #f5efff;
+}
+
+.cnb-secondary-button:hover {
+  background: #3d2a52;
+}
+
+.cnb-error {
+  background: #4b202e;
+  border: 1px solid #7f3448;
+  color: #fda4af;
+}
+
+.cnb-success {
+  background: #241a34;
+  border: 1px solid #403052;
+  box-shadow: 0 20px 50px #0004;
+}
+
+.cnb-success-icon {
+  background: #173b32;
+  color: #86efac;
+}
+
+.cnb-success h1 {
+  color: #f5efff;
+}
+
+.cnb-success > p,
+.cnb-note {
+  color: #b3a4c9;
+}
+
+.cnb-awb-box {
+  background: #332248;
+  border: 1px dashed #9f7aea;
+}
+
+.cnb-awb-box span {
+  color: #c4b5d8;
+}
+
+.cnb-awb-box strong {
+  color: #ddd6fe;
+  overflow-wrap: anywhere;
+}
+
+.cnb-page :focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .cnb-card {
+    padding: 20px;
+  }
+
+  .cnb-footer {
+    padding: 20px;
+  }
+
+  .cnb-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cnb-heading h1 {
+    font-size: 24px;
+  }
+}

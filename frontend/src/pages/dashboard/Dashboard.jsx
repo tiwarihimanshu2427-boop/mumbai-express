@@ -1,605 +1,799 @@
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+
 import {
   Package,
   Truck,
   CheckCircle2,
   Clock3,
-  PlusCircle,
-  ArrowRight,
-  MapPin,
-  FileText,
-  BarChart3,
-  Wallet,
-  TrendingUp,
-  CalendarDays,
-  RefreshCw,
+  Users,
+  Building2,
   IndianRupee,
-  AlertCircle,
-  Activity,
+  PlusCircle,
+  RefreshCw,
+  ArrowRight,
   ArrowUpRight,
-  Search
+  MapPin,
+  BarChart3,
+  FileText,
+  Wallet,
+  Activity,
+  CalendarDays,
+  Search,
+  AlertCircle
 } from "lucide-react";
 
 import "./dashboard-premium.css";
 
-const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000"
-).replace(/\/$/, "");
+const API = (
+  import.meta.env.VITE_API_URL ||
+  "http://localhost:5000"
+).replace(/\/+$/, "");
 
-const quickActions = [
+const actions = [
   {
     title: "New Booking",
-    description: "Create a shipment",
+    desc: "Create new shipment",
     path: "/bookings/new",
     icon: PlusCircle
   },
   {
-    title: "Track Shipment",
-    description: "Track an AWB",
-    path: "/tracking",
-    icon: MapPin
-  },
-  {
     title: "All Bookings",
-    description: "Manage shipments",
+    desc: "Manage shipments",
     path: "/bookings",
     icon: Package
   },
   {
+    title: "Track Shipment",
+    desc: "Track your AWB",
+    path: "/tracking",
+    icon: MapPin
+  },
+  {
     title: "Reports",
-    description: "Business analytics",
+    desc: "Business analytics",
     path: "/reports",
     icon: BarChart3
   },
   {
     title: "Quotations",
-    description: "Create estimates",
+    desc: "Create estimates",
     path: "/quotations",
     icon: FileText
   },
   {
     title: "Wallet",
-    description: "Manage balance",
+    desc: "Manage balance",
     path: "/wallet",
     icon: Wallet
   }
 ];
 
-function formatMoney(value) {
-  return new Intl.NumberFormat("en-IN", {
+const money = (value) =>
+  Number(value || 0).toLocaleString("en-IN", {
     style: "currency",
     currency: "INR",
     maximumFractionDigits: 2
-  }).format(Number(value) || 0);
-}
+  });
 
-function getStatus(booking) {
-  return String(
-    booking.status ||
-    booking.bookingStatus ||
-    booking.booking_status ||
-    "Pending"
-  ).trim();
-}
+function statusClass(status) {
+  switch (String(status).toLowerCase()) {
+    case "delivered":
+      return "green";
 
-function getBookingId(booking) {
-  return (
-    booking.awb ||
-    booking.awbNo ||
-    booking.awb_number ||
-    booking.trackingNumber ||
-    booking.bookingNo ||
-    booking.booking_no ||
-    booking.id ||
-    "—"
-  );
-}
+    case "in transit":
+      return "blue";
 
-function getCustomer(booking) {
-  return (
-    booking.senderName ||
-    booking.sender_name ||
-    booking.customerName ||
-    booking.customer_name ||
-    "—"
-  );
-}
+    case "pending":
+      return "orange";
 
-function getOrigin(booking) {
-  return (
-    booking.senderCity ||
-    booking.sender_city ||
-    booking.origin ||
-    "—"
-  );
-}
-
-function getDestination(booking) {
-  return (
-    booking.receiverCity ||
-    booking.receiver_city ||
-    booking.destination ||
-    "—"
-  );
-}
-
-function getAmount(booking) {
-  return Number(
-    booking.shippingCharge ??
-    booking.shipping_charge ??
-    booking.totalAmount ??
-    booking.total_amount ??
-    0
-  ) || 0;
-}
-
-function getDate(booking) {
-  const value =
-    booking.createdAt ||
-    booking.created_at ||
-    booking.bookingDate ||
-    booking.booking_date;
-
-  const date = value ? new Date(value) : null;
-
-  return date && !Number.isNaN(date.getTime())
-    ? date.getTime()
-    : 0;
+    default:
+      return "neutral";
+  }
 }
 
 export default function Dashboard() {
-  const [bookings, setBookings] = useState([]);
+  const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
 
-  const user = useMemo(() => {
+  const [user] = useState(() => {
     try {
-      return JSON.parse(sessionStorage.getItem("me_user") || "{}");
+      return JSON.parse(
+        sessionStorage.getItem("me_user") || "{}"
+      );
     } catch {
       return {};
     }
-  }, []);
+  });
 
-  const firstName = String(user.name || "Admin")
-    .trim()
-    .split(/\s+/)[0];
-
-  const loadDashboard = useCallback(async (refresh = false) => {
-    if (refresh) {
-      setRefreshing(true);
-    } else {
-      setLoading(true);
-    }
-
-    setError("");
-
-    try {
-      const token = sessionStorage.getItem("me_token");
-
-      const response = await fetch(`${API_URL}/api/bookings`, {
-        headers: token
-          ? { Authorization: `Bearer ${token}` }
-          : {}
-      });
-
-      if (!response.ok) {
-        throw new Error("Unable to load booking data.");
+  const loadDashboard = useCallback(
+    async (refresh = false) => {
+      if (refresh) {
+        setRefreshing(true);
+      } else {
+        setLoading(true);
       }
 
-      const result = await response.json();
+      setError("");
 
-      if (!result.success || !Array.isArray(result.bookings)) {
-        throw new Error("Invalid bookings response.");
+      try {
+        const token =
+          sessionStorage.getItem("me_token");
+
+        if (!token) {
+          throw new Error(
+            "Please login to the Admin Portal."
+          );
+        }
+
+        const response = await fetch(
+          `${API}/api/administration/dashboard`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
+          }
+        );
+
+        const result = await response
+          .json()
+          .catch(() => null);
+
+        if (response.status === 401) {
+          throw new Error(
+            "Session expired. Please login again."
+          );
+        }
+
+        if (!response.ok || !result?.success) {
+          throw new Error(
+            result?.message ||
+            "Unable to load dashboard."
+          );
+        }
+
+        setData(result);
+
+      } catch (err) {
+        setError(err.message);
+
+      } finally {
+        setLoading(false);
+        setRefreshing(false);
       }
-
-      setBookings(result.bookings);
-    } catch (err) {
-      setError(err.message || "Unable to load dashboard.");
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  }, []);
+    },
+    []
+  );
 
   useEffect(() => {
     loadDashboard();
   }, [loadDashboard]);
 
-  const summary = useMemo(() => {
-    const delivered = bookings.filter((booking) =>
-      /delivered/i.test(getStatus(booking))
-    ).length;
+  const summary = data?.summary || {};
+  const clients = data?.clientBookings || [];
+  const trend = data?.trend || [];
 
-    const inTransit = bookings.filter((booking) =>
-      /in[\s-]?transit|dispatched|out for delivery/i.test(
-        getStatus(booking)
-      )
-    ).length;
-
-    const pending = bookings.filter((booking) =>
-      /pending|booked|created|processing|pickup/i.test(
-        getStatus(booking)
-      )
-    ).length;
-
-    const revenue = bookings.reduce(
-      (sum, booking) => sum + getAmount(booking),
-      0
-    );
-
-    return {
-      total: bookings.length,
-      delivered,
-      inTransit,
-      pending,
-      revenue
-    };
-  }, [bookings]);
+  const recent = (
+    data?.recentBookings || []
+  ).filter((booking) =>
+    [
+      booking.awb,
+      booking.companyName,
+      booking.contactName,
+      booking.clientId,
+      booking.senderName,
+      booking.receiverName,
+      booking.senderCity,
+      booking.receiverCity,
+      booking.status
+    ]
+      .join(" ")
+      .toLowerCase()
+      .includes(search.trim().toLowerCase())
+  );
 
   const stats = [
     {
       title: "Total Bookings",
-      value: summary.total.toLocaleString("en-IN"),
-      subtitle: "All registered shipments",
+      value: summary.total,
+      desc: "All registered shipments",
       icon: Package,
-      color: "green"
+      color: "purple"
     },
     {
       title: "In Transit",
-      value: summary.inTransit.toLocaleString("en-IN"),
-      subtitle: "Shipments on the move",
+      value: summary.transit,
+      desc: "Shipments on the move",
       icon: Truck,
       color: "blue"
     },
     {
       title: "Delivered",
-      value: summary.delivered.toLocaleString("en-IN"),
-      subtitle: "Successfully completed",
+      value: summary.delivered,
+      desc: "Completed deliveries",
       icon: CheckCircle2,
-      color: "purple"
+      color: "green"
     },
     {
       title: "Pending",
-      value: summary.pending.toLocaleString("en-IN"),
-      subtitle: "Awaiting next action",
+      value: summary.pending,
+      desc: "Awaiting processing",
       icon: Clock3,
       color: "orange"
+    },
+    {
+      title: "Registered Clients",
+      value: summary.registeredClients,
+      desc: `${summary.activeClients ?? 0} active accounts`,
+      icon: Users,
+      color: "pink"
+    },
+    {
+      title: "Client Bookings",
+      value: summary.clientBookings,
+      desc: "Linked to client accounts",
+      icon: Building2,
+      color: "cyan"
     }
   ];
 
-  const recentBookings = useMemo(() => {
-    const keyword = search.trim().toLowerCase();
+  const total = Number(summary.total || 0);
 
-    return [...bookings]
-      .sort((a, b) => getDate(b) - getDate(a))
-      .filter((booking) => {
-        if (!keyword) return true;
+  const deliveredPercent = total
+    ? (Number(summary.delivered || 0) / total) * 100
+    : 0;
 
-        return [
-          getBookingId(booking),
-          getCustomer(booking),
-          getOrigin(booking),
-          getDestination(booking),
-          getStatus(booking)
-        ]
-          .join(" ")
-          .toLowerCase()
-          .includes(keyword);
-      })
-      .slice(0, 6);
-  }, [bookings, search]);
+  const transitPercent = total
+    ? (Number(summary.transit || 0) / total) * 100
+    : 0;
 
-  const today = new Intl.DateTimeFormat("en-IN", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric"
-  }).format(new Date());
+  const pendingPercent = total
+    ? (Number(summary.pending || 0) / total) * 100
+    : 0;
+
+  const transitEnd =
+    deliveredPercent + transitPercent;
+
+  const pendingEnd =
+    transitEnd + pendingPercent;
+
+  const maxTrend = Math.max(
+    1,
+    ...trend.map((item) => Number(item.total))
+  );
+
+  const maxClient = Math.max(
+    1,
+    ...clients.map((item) => Number(item.bookings))
+  );
+
+  const showValue = (value) =>
+    loading
+      ? "..."
+      : !data
+        ? "—"
+        : Number(value || 0).toLocaleString("en-IN");
+
+  const today = new Date().toLocaleDateString(
+    "en-IN",
+    {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    }
+  );
 
   return (
-    <div className="dashboard me-premium-dashboard">
-      <section className="welcome-banner">
-        <div className="welcome-content">
-          <div className="welcome-label">
-            <span className="welcome-dot" />
-            MUMBAI EXPRESS • COMMAND CENTER
+    <div className="mx-dashboard">
+
+      {/* HEADER */}
+
+      <header className="mx-header">
+        <div>
+          <div className="mx-eyebrow">
+            <Activity size={15} />
+            MUMBAI EXPRESS / ADMIN PORTAL
           </div>
 
-          <h1>
-            Welcome back, <span>{firstName}!</span>
-          </h1>
+          <h1>Dashboard <span>Overview</span></h1>
 
           <p>
-            Your logistics operations, all in one place.
-            Monitor shipments, track performance and
-            manage daily operations effortlessly.
+            Welcome back, {user.name || "Administrator"}.
+            Manage your logistics business.
           </p>
-
-          <div className="me-banner-actions">
-            <Link to="/bookings/new" className="banner-button">
-              <PlusCircle size={18} />
-              Create New Booking
-              <ArrowRight size={17} />
-            </Link>
-
-            <Link to="/reports" className="me-banner-secondary">
-              <BarChart3 size={18} />
-              View Reports
-            </Link>
-          </div>
         </div>
 
-        <div className="banner-illustration">
-          <div className="me-illustration-circle">
-            <Truck size={105} strokeWidth={1.3} />
-          </div>
-
-          <div className="me-floating-tag">
-            <Activity size={16} />
-            Logistics Control
-          </div>
-        </div>
-      </section>
-
-      <div className="me-dashboard-toolbar">
-        <div className="me-live-indicator">
-          <span />
-          Operations Overview
-        </div>
-
-        <div className="me-toolbar-right">
-          <span className="me-today-label">
+        <div className="mx-header-actions">
+          <span className="mx-date">
             <CalendarDays size={16} />
             {today}
           </span>
 
           <button
-            type="button"
-            className="me-refresh-button"
+            className="mx-secondary"
             onClick={() => loadDashboard(true)}
             disabled={loading || refreshing}
           >
             <RefreshCw
-              size={16}
-              className={refreshing ? "me-spin" : ""}
+              size={17}
+              className={refreshing ? "mx-spin" : ""}
             />
             Refresh
           </button>
+
+          <Link
+            className="mx-primary"
+            to="/bookings/new"
+          >
+            <PlusCircle size={18} />
+            New Booking
+          </Link>
         </div>
-      </div>
+      </header>
+
+      {/* ERROR */}
 
       {error && (
-        <div className="me-dashboard-error" role="alert">
-          <AlertCircle size={18} />
-          {error}
-          <button onClick={() => loadDashboard()}>
-            Try Again
+        <div className="mx-error" role="alert">
+          <AlertCircle size={20} />
+          <span>{error}</span>
+
+          <button onClick={() => loadDashboard(true)}>
+            Retry
           </button>
         </div>
       )}
 
-      <div className="dashboard-section-heading">
-        <div>
-          <h3>Business Overview</h3>
-          <p>Real-time overview of your courier operations</p>
+      {/* HERO */}
+
+      <section className="mx-hero">
+        <div className="mx-hero-content">
+          <span className="mx-hero-label">
+            LOGISTICS CONTROL CENTER
+          </span>
+
+          <h2>
+            Every shipment.
+            <br />
+            One powerful workspace.
+          </h2>
+
+          <p>
+            Monitor bookings, manage clients and track
+            your business performance in one place.
+          </p>
+
+          <Link to="/bookings" className="mx-primary">
+            Manage Shipments
+            <ArrowRight size={17} />
+          </Link>
         </div>
 
-        <div className="period-label">
-          <TrendingUp size={16} />
-          Live Data
+        <div className="mx-hero-art">
+          <div className="mx-orbit mx-orbit-one" />
+          <div className="mx-orbit mx-orbit-two" />
+          <div className="mx-truck">
+            <Truck size={100} strokeWidth={1.3} />
+          </div>
+          <div className="mx-floating-box">
+            <Package size={27} />
+          </div>
+          <div className="mx-floating-check">
+            <CheckCircle2 size={25} />
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div className="stats-grid">
-        {stats.map((stat) => {
-          const Icon = stat.icon;
+      {/* STATISTICS */}
+
+      <div className="mx-stats">
+        {stats.map((item) => {
+          const Icon = item.icon;
 
           return (
-            <div className="stat-card" key={stat.title}>
-              <div className="stat-top">
-                <div className={`stat-icon ${stat.color}`}>
+            <article
+              key={item.title}
+              className={`mx-stat ${item.color}`}
+            >
+              <div className="mx-stat-top">
+                <span className="mx-stat-icon">
                   <Icon size={23} />
-                </div>
+                </span>
 
                 <ArrowUpRight
-                  size={18}
-                  className="stat-trend"
+                  size={17}
+                  className="mx-muted"
                 />
               </div>
 
-              <p className="stat-title">{stat.title}</p>
+              <p>{item.title}</p>
 
-              <h2>
-                {loading ? "..." : stat.value}
-              </h2>
+              <strong>{showValue(item.value)}</strong>
 
-              <span className="stat-change">
-                {stat.subtitle}
-              </span>
-            </div>
+              <small>{item.desc}</small>
+            </article>
           );
         })}
       </div>
 
-      <div className="me-dashboard-insights">
-        <div className="me-insight-card me-revenue-card">
-          <div className="me-insight-icon">
-            <IndianRupee size={24} />
+      {/* ANALYTICS */}
+
+      <div className="mx-analytics">
+
+        <section className="mx-panel">
+          <div className="mx-panel-head">
+            <div>
+              <span>SHIPMENT ANALYTICS</span>
+              <h2>Booking Activity</h2>
+              <p>Last 7 days</p>
+            </div>
+
+            <span className="mx-panel-icon">
+              <BarChart3 size={23} />
+            </span>
           </div>
 
-          <div>
-            <p>Total Shipping Charges</p>
-            <h3>
-              {loading ? "..." : formatMoney(summary.revenue)}
-            </h3>
-            <span>Across all recorded bookings</span>
-          </div>
+          {data ? (
+            <div className="mx-chart">
+              {trend.map((item) => (
+                <div
+                  className="mx-chart-column"
+                  key={item.label}
+                >
+                  <div className="mx-chart-track">
+                    <div
+                      className="mx-chart-bar"
+                      style={{
+                        height: `${
+                          (item.total / maxTrend) * 100
+                        }%`
+                      }}
+                    >
+                      <span>{item.total}</span>
+                    </div>
+                  </div>
 
-          <Link to="/reports" aria-label="View reports">
-            <ArrowUpRight size={20} />
-          </Link>
-        </div>
-
-        <div className="me-insight-card me-delivery-card">
-          <div className="me-insight-icon">
-            <CheckCircle2 size={24} />
-          </div>
-
-          <div>
-            <p>Delivery Completion Rate</p>
-            <h3>
+                  <small>{item.label}</small>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="mx-empty">
               {loading
-                ? "..."
-                : summary.total
-                ? `${((summary.delivered / summary.total) * 100).toFixed(1)}%`
-                : "0.0%"}
-            </h3>
-            <span>Delivered shipments / total bookings</span>
+                ? "Loading analytics..."
+                : "Analytics unavailable"}
+            </div>
+          )}
+        </section>
+
+        <section className="mx-panel">
+          <div className="mx-panel-head">
+            <div>
+              <span>LIVE OPERATIONS</span>
+              <h2>Delivery Performance</h2>
+              <p>Overall shipment status</p>
+            </div>
+
+            <span className="mx-panel-icon">
+              <Activity size={23} />
+            </span>
           </div>
 
-          <Link to="/bookings" aria-label="View bookings">
-            <ArrowUpRight size={20} />
+          <div className="mx-performance">
+            <div
+              className="mx-donut"
+              style={{
+                background: total
+                  ? `conic-gradient(
+                    #34d399 0% ${deliveredPercent}%,
+                    #60a5fa ${deliveredPercent}% ${transitEnd}%,
+                    #fbbf24 ${transitEnd}% ${pendingEnd}%,
+                    #514361 ${pendingEnd}% 100%
+                  )`
+                  : "#403052"
+              }}
+            >
+              <div className="mx-donut-center">
+                <strong>
+                  {data
+                    ? `${summary.deliveryRate}%`
+                    : "—"}
+                </strong>
+
+                <small>Delivered</small>
+              </div>
+            </div>
+
+            <div className="mx-legend">
+              {[
+                ["Delivered", summary.delivered, "green"],
+                ["In Transit", summary.transit, "blue"],
+                ["Pending", summary.pending, "orange"],
+                ["Other", summary.other, "neutral"]
+              ].map(([label, value, color]) => (
+                <div key={label}>
+                  <i className={`mx-dot ${color}`} />
+                  <span>{label}</span>
+                  <b>{showValue(value)}</b>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      {/* FINANCE AND CLIENTS */}
+
+      <div className="mx-analytics">
+
+        <section className="mx-panel mx-finance">
+          <div className="mx-panel-head">
+            <div>
+              <span>FINANCIAL OVERVIEW</span>
+              <h2>Total Shipping Charges</h2>
+            </div>
+
+            <span className="mx-panel-icon">
+              <IndianRupee size={24} />
+            </span>
+          </div>
+
+          <div className="mx-money">
+            {loading
+              ? "..."
+              : data
+                ? money(summary.charges)
+                : "—"}
+          </div>
+
+          <p>
+            Total recorded charges across all shipments.
+          </p>
+
+          <div className="mx-finance-note">
+            Recorded charges are not necessarily
+            collected payments.
+          </div>
+
+          <Link to="/reports" className="mx-text-link">
+            View Financial Reports
+            <ArrowRight size={16} />
           </Link>
-        </div>
+        </section>
+
+        <section className="mx-panel">
+          <div className="mx-panel-head">
+            <div>
+              <span>CLIENT PERFORMANCE</span>
+              <h2>Client-wise Bookings</h2>
+              <p>Top 8 registered clients</p>
+            </div>
+
+            <span className="mx-panel-icon">
+              <Users size={23} />
+            </span>
+          </div>
+
+          <div className="mx-client-list">
+            {clients.map((client) => (
+              <div
+                className="mx-client-item"
+                key={client.clientId}
+              >
+                <div className="mx-client-avatar">
+                  <Building2 size={19} />
+                </div>
+
+                <div className="mx-client-info">
+                  <div className="mx-client-name">
+                    <strong>
+                      {client.companyName ||
+                        client.contactName ||
+                        `Client ${client.clientId}`}
+                    </strong>
+
+                    <b>{client.bookings}</b>
+                  </div>
+
+                  <small>
+                    Client ID: {client.clientId}
+                  </small>
+
+                  <div className="mx-progress">
+                    <div
+                      style={{
+                        width: `${
+                          (client.bookings / maxClient) * 100
+                        }%`
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
+
+            {clients.length === 0 && (
+              <div className="mx-empty">
+                {loading
+                  ? "Loading clients..."
+                  : data
+                    ? "No registered clients"
+                    : "Client data unavailable"}
+              </div>
+            )}
+          </div>
+        </section>
+
       </div>
 
-      <div className="dashboard-section-heading quick-heading">
+      {/* QUICK ACTIONS */}
+
+      <div className="mx-section-heading">
         <div>
-          <h3>Quick Actions</h3>
-          <p>Everything you need, just one click away</p>
+          <h2>Quick Actions</h2>
+          <p>Manage everyday courier operations</p>
         </div>
       </div>
 
-      <div className="quick-actions-grid">
-        {quickActions.map((action) => {
+      <div className="mx-actions">
+        {actions.map((action) => {
           const Icon = action.icon;
 
           return (
             <Link
               to={action.path}
-              className="quick-action-card"
               key={action.title}
+              className="mx-action"
             >
-              <div className="quick-action-icon">
+              <span className="mx-action-icon">
                 <Icon size={22} />
-              </div>
+              </span>
 
               <div>
-                <h4>{action.title}</h4>
-                <p>{action.description}</p>
+                <strong>{action.title}</strong>
+                <small>{action.desc}</small>
               </div>
 
               <ArrowRight
                 size={17}
-                className="quick-arrow"
+                className="mx-action-arrow"
               />
             </Link>
           );
         })}
       </div>
 
-      <div className="dashboard-section-heading bookings-heading">
-        <div>
-          <h3>Recent Bookings</h3>
-          <p>Latest shipments from your PostgreSQL database</p>
-        </div>
+      {/* RECENT BOOKINGS */}
 
-        <Link to="/bookings" className="view-all">
-          View All
-          <ArrowRight size={16} />
-        </Link>
-      </div>
-
-      <div className="bookings-card">
-        <div className="bookings-card-top">
+      <section className="mx-panel mx-bookings">
+        <div className="mx-bookings-header">
           <div>
-            <h3>Shipment Activity</h3>
-            <p>Monitor your latest customer bookings</p>
+            <span className="mx-eyebrow">
+              SHIPMENT ACTIVITY
+            </span>
+
+            <h2>Recent Bookings</h2>
+
+            <p>
+              Monitor shipments and identify booking clients
+            </p>
           </div>
 
-          <div className="me-booking-tools">
-            <div className="me-booking-search">
+          <div className="mx-booking-tools">
+            <label className="mx-search">
               <Search size={17} />
+
               <input
-                type="search"
-                placeholder="Search shipments..."
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) =>
+                  setSearch(e.target.value)
+                }
+                placeholder="Search client or AWB..."
               />
-            </div>
+            </label>
 
             <Link
-              to="/bookings/new"
-              className="primary-button"
+              to="/bookings"
+              className="mx-secondary"
             >
-              <PlusCircle size={17} />
-              New Booking
+              View All
+              <ArrowRight size={16} />
             </Link>
           </div>
         </div>
 
-        <div className="table-responsive">
-          <table className="bookings-table">
+        <div className="mx-table-wrap">
+          <table>
             <thead>
               <tr>
-                <th>Booking / AWB</th>
-                <th>Customer</th>
-                <th>Origin</th>
-                <th>Destination</th>
-                <th>Shipping Charge</th>
+                <th>AWB Number</th>
+                <th>Booked By</th>
+                <th>Sender</th>
+                <th>Receiver</th>
+                <th>Route</th>
+                <th>Charges</th>
                 <th>Status</th>
               </tr>
             </thead>
 
             <tbody>
-              {recentBookings.map((booking, index) => {
-                const status = getStatus(booking);
+              {recent.map((booking) => (
+                <tr key={booking.id}>
+                  <td>
+                    <strong className="mx-awb">
+                      {booking.awb}
+                    </strong>
 
-                return (
-                  <tr key={`${getBookingId(booking)}-${index}`}>
-                    <td className="booking-id">
-                      {getBookingId(booking)}
-                    </td>
+                    <small>Ref: {booking.id}</small>
+                  </td>
 
-                    <td>{getCustomer(booking)}</td>
-                    <td>{getOrigin(booking)}</td>
-                    <td>{getDestination(booking)}</td>
-                    <td>{formatMoney(getAmount(booking))}</td>
+                  <td>
+                    <strong>
+                      {booking.companyName ||
+                        booking.contactName ||
+                        (booking.clientId
+                          ? `Client ${booking.clientId}`
+                          : "Unknown")}
+                    </strong>
 
-                    <td>
-                      <span
-                        className={`booking-status ${status
-                          .toLowerCase()
-                          .replace(/[^a-z0-9]+/g, "-")}`}
-                      >
-                        {status}
-                      </span>
-                    </td>
-                  </tr>
-                );
-              })}
+                    <small>
+                      {booking.clientId
+                        ? `Client ID: ${booking.clientId}`
+                        : "No linked client"}
+                    </small>
+                  </td>
 
-              {!loading && recentBookings.length === 0 && (
-                <tr>
-                  <td colSpan={6} className="me-empty-bookings">
-                    <Package size={36} />
-                    <strong>No bookings found</strong>
-                    <span>
-                      {search
-                        ? "Try another search."
-                        : "Create your first shipment to get started."}
+                  <td>
+                    {booking.senderName || "—"}
+                  </td>
+
+                  <td>
+                    {booking.receiverName || "—"}
+                  </td>
+
+                  <td>
+                    <div className="mx-route">
+                      {booking.senderCity || "—"}
+                      <ArrowRight size={13} />
+                      {booking.receiverCity || "—"}
+                    </div>
+                  </td>
+
+                  <td>
+                    {money(booking.shippingCharge)}
+                  </td>
+
+                  <td>
+                    <span
+                      className={`mx-status ${
+                        statusClass(booking.status)
+                      }`}
+                    >
+                      {booking.status || "Unknown"}
                     </span>
                   </td>
                 </tr>
-              )}
+              ))}
 
-              {loading && (
+              {recent.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="me-empty-bookings">
-                    Loading shipments...
+                  <td colSpan={7}>
+                    <div className="mx-empty">
+                      <Package size={28} />
+
+                      {loading
+                        ? "Loading bookings..."
+                        : !data
+                          ? "Booking data unavailable"
+                          : search
+                            ? "No matching bookings"
+                            : "No bookings yet"}
+                    </div>
                   </td>
                 </tr>
               )}
@@ -607,15 +801,32 @@ export default function Dashboard() {
           </table>
         </div>
 
-        <div className="table-footer">
-          Showing {recentBookings.length} of {bookings.length} bookings
-        </div>
-      </div>
+        <footer className="mx-table-footer">
+          <span>
+            Showing {recent.length} recent bookings
+          </span>
 
-      <div className="dashboard-footer">
-        © {new Date().getFullYear()} Mumbai Express.
-        Built for smarter logistics operations.
-      </div>
+          <Link to="/bookings" className="mx-text-link">
+            Manage Bookings
+            <ArrowRight size={15} />
+          </Link>
+        </footer>
+      </section>
+
+      <footer className="mx-footer">
+        <span>
+          © {new Date().getFullYear()} Mumbai Express
+        </span>
+
+        <span>
+          {data?.updatedAt
+            ? `Last updated: ${new Date(
+                data.updatedAt
+              ).toLocaleTimeString("en-IN")}`
+            : "Logistics Management System"}
+        </span>
+      </footer>
+
     </div>
   );
 }

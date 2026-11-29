@@ -4,11 +4,21 @@ const API_URL =
   "http://localhost:5000";
 
 async function request(path, options = {}) {
+
+  const token = sessionStorage.getItem("me_token");
+
+  if (!token) {
+    throw new Error(
+      "Admin login required. Please login again."
+    );
+  }
+
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...options.headers
+      ...options.headers,
+        Authorization: `Bearer ${token}`
     }
   });
 

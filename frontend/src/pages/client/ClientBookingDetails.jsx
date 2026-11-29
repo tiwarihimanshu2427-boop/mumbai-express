@@ -19,6 +19,8 @@ import {
   UserRound
 } from "lucide-react";
 
+import ClientPOD from "./ClientPOD";
+import "./clientPOD.css";
 import "./clientBookingDetails.css";
 
 const API = (
@@ -555,6 +557,8 @@ export default function ClientBookingDetails() {
           </div>
         )}
       </section>
+
+      <ClientPOD key={booking.awb} awb={booking.awb} />
 
       {/* FOOTER */}
       <div className="cbd-bottom-actions">

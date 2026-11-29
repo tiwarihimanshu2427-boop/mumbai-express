@@ -14,6 +14,10 @@ const {
 
 const router = express.Router();
 
+const { requireAdmin: podRequireAdmin } = require("../middleware/adminMiddleware");
+
+router.use(podRequireAdmin);
+
 const uploadDir = path.join(
   __dirname,
   "..",

@@ -439,3 +439,357 @@
     flex-wrap: wrap;
   }
 }
+
+
+/* =========================================
+   MUMBAI EXPRESS
+   MY SHIPMENTS - MIDNIGHT PURPLE THEME
+   ========================================= */
+
+.client-shipments-page {
+  min-height: 100%;
+  padding: 32px;
+  background: #100b1c;
+  color: #f5efff;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* PAGE HEADER */
+
+.client-shipments-header h1 {
+  color: #f5efff;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.client-shipments-header p,
+.client-back-link {
+  color: #a99bbf;
+}
+
+.client-back-link:hover {
+  color: #c4b5fd;
+}
+
+/* PRIMARY BUTTON */
+
+.client-shipments-page .client-primary-btn {
+  background: linear-gradient(
+    135deg,
+    #7c3aed,
+    #a855f7
+  );
+  color: #ffffff;
+  border: 1px solid #a78bfa;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.22);
+  transition: 0.2s ease;
+}
+
+.client-shipments-page .client-primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(124, 58, 237, 0.3);
+}
+
+/* STATS GRID */
+
+.client-shipment-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.client-shipments-page .client-stat-card {
+  background: linear-gradient(
+    145deg,
+    #291d3c,
+    #21172f
+  );
+  border: 1px solid #403052;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+  transition: 0.2s ease;
+}
+
+.client-shipments-page .client-stat-card:hover {
+  border-color: #7655a4;
+  transform: translateY(-3px);
+}
+
+.client-shipments-page .client-stat-card svg {
+  color: #b69aff;
+}
+
+.client-shipments-page .client-stat-card span {
+  color: #b5a7c8;
+}
+
+.client-shipments-page .client-stat-card strong {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+/* STAT ICONS */
+
+.me-shipment-stat-icon.purple {
+  background: #39245b;
+  color: #c4a5ff;
+}
+
+.me-shipment-stat-icon.orange {
+  background: #4a301f;
+  color: #ffbd74;
+}
+
+.me-shipment-stat-icon.blue {
+  background: #202f50;
+  color: #86b8ff;
+}
+
+.me-shipment-stat-icon.green {
+  background: #1d4035;
+  color: #7be0b4;
+}
+
+/* MAIN PANEL */
+
+.client-shipments-page .client-shipments-panel {
+  background: #241a34;
+  border: 1px solid #403052;
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
+}
+
+.me-shipments-panel-header h2 {
+  color: #f5efff;
+}
+
+.me-shipments-panel-header p {
+  color: #a99bbf;
+}
+
+/* SEARCH */
+
+.client-shipments-page .client-search {
+  background: #1a1228;
+  border: 1px solid #4b365f;
+  border-radius: 12px;
+  color: #b7a6d0;
+}
+
+.client-shipments-page .client-search:focus-within {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
+}
+
+.client-shipments-page .client-search input {
+  color: #f5efff;
+}
+
+.client-shipments-page input::placeholder {
+  color: #9384aa;
+}
+
+/* REFRESH BUTTON */
+
+.client-shipments-page .client-refresh-btn {
+  background: #30223f;
+  color: #eee5ff;
+  border: 1px solid #513b68;
+}
+
+.client-shipments-page .client-refresh-btn:hover {
+  background: #402d57;
+  border-color: #8b5cf6;
+}
+
+/* FILTER BUTTONS */
+
+.client-shipments-page .me-shipment-filter {
+  background: #1c142a;
+  color: #b9aacf;
+  border: 1px solid #47345e;
+  transition: 0.2s ease;
+}
+
+.client-shipments-page .me-shipment-filter:hover {
+  border-color: #8b5cf6;
+  color: #ffffff;
+}
+
+.client-shipments-page .me-shipment-filter.active {
+  background: linear-gradient(
+    135deg,
+    #7c3aed,
+    #9333ea
+  );
+  color: #ffffff;
+  border-color: #a78bfa;
+}
+
+.client-shipments-page .me-shipment-filter span {
+  background: #352644;
+  color: #d5c4ec;
+}
+
+.client-shipments-page .me-shipment-filter.active span {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.me-shipment-result-count {
+  color: #a99bbf;
+}
+
+.me-clear-search {
+  color: #c4b5fd;
+}
+
+/* TABLE */
+
+.client-shipments-page .client-table-wrap {
+  border: 1px solid #403052;
+  border-radius: 14px;
+  overflow-x: auto;
+}
+
+.client-shipments-page .client-shipments-table {
+  background: #241a34;
+  color: #e9ddf7;
+}
+
+.client-shipments-page .client-shipments-table th {
+  background: #30213f;
+  color: #c2b2d8;
+  border-bottom: 1px solid #4c385f;
+  font-weight: 800;
+}
+
+.client-shipments-page .client-shipments-table td {
+  color: #e9ddf7;
+  border-bottom: 1px solid #3b2c4d;
+}
+
+.client-shipments-page .client-shipments-table tbody tr:hover {
+  background: #30223f;
+}
+
+.client-shipments-page .client-shipments-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* AWB & VIEW LINKS */
+
+.client-shipments-page .client-awb,
+.client-shipments-page .me-awb-link,
+.client-shipments-page .me-shipment-view {
+  color: #c4a5ff;
+}
+
+.client-shipments-page .me-awb-link:hover,
+.client-shipments-page .me-shipment-view:hover {
+  color: #e0d0ff;
+}
+
+/* SHIPMENT STATUS */
+
+.client-shipments-page .client-status-pill {
+  background: #39245b;
+  color: #c4a5ff;
+}
+
+.client-shipments-page .me-status-pending {
+  background: #49321f;
+  color: #ffca86;
+}
+
+.client-shipments-page .me-status-transit {
+  background: #213453;
+  color: #96c4ff;
+}
+
+.client-shipments-page .me-status-delivered {
+  background: #1d4035;
+  color: #86e6b6;
+}
+
+/* PAGINATION */
+
+.client-shipments-page .me-shipment-pagination {
+  color: #b5a7c8;
+}
+
+.client-shipments-page .me-shipment-pagination button {
+  background: #30223f;
+  color: #eee5ff;
+  border: 1px solid #513b68;
+}
+
+.client-shipments-page .me-shipment-pagination button:not(:disabled):hover {
+  background: #493263;
+  border-color: #a78bfa;
+}
+
+.client-shipments-page .me-shipment-pagination button:disabled {
+  opacity: 0.4;
+}
+
+/* EMPTY STATE */
+
+.client-shipments-page .client-empty {
+  color: #b5a7c8;
+}
+
+.client-shipments-page .client-empty h3 {
+  color: #f5efff;
+}
+
+.client-shipments-page .client-empty svg {
+  color: #a78bfa;
+}
+
+/* ERROR */
+
+.client-shipments-page .client-error {
+  background: #442333;
+  color: #ffb4c2;
+  border: 1px solid #754055;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .client-shipment-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .client-shipments-page {
+    padding: 20px;
+  }
+
+  .client-shipments-page .client-shipments-panel {
+    padding: 18px;
+  }
+
+  .client-shipments-header,
+  .client-shipments-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .client-search {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .client-shipment-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .client-shipments-page {
+    padding: 16px;
+  }
+}

@@ -606,3 +606,247 @@
     padding: 20px;
   }
 }
+
+/* ==========================================
+   MUMBAI EXPRESS — ADMINISTRATION LAYOUT FIX
+   ========================================== */
+
+.me-admin-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.me-admin-page *,
+.me-admin-page *::before,
+.me-admin-page *::after {
+  box-sizing: border-box;
+}
+
+.me-admin-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.me-admin-heading > div:first-child {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.me-admin-heading h2,
+.me-admin-heading p {
+  overflow-wrap: anywhere;
+}
+
+.me-admin-primary,
+.me-admin-outline {
+  flex-shrink: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.me-admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.me-admin-stat,
+.me-admin-stats > div {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.me-admin-stats strong {
+  overflow-wrap: anywhere;
+}
+
+.me-admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.me-admin-tabs button {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: normal;
+}
+
+.me-admin-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.me-admin-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.me-admin-toolbar > div:first-child {
+  min-width: 0;
+}
+
+.me-admin-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.me-admin-search {
+  flex: 1 1 200px;
+  width: 250px;
+  min-width: 0;
+  max-width: 350px;
+}
+
+.me-admin-search input {
+  width: 100%;
+  min-width: 0;
+}
+
+.me-admin-table-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.me-admin-table {
+  min-width: 780px;
+}
+
+.me-admin-role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.me-admin-role-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.me-admin-settings,
+.me-admin-roles {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.me-admin-settings form {
+  width: 100%;
+  max-width: 800px;
+}
+
+.me-admin-modal {
+  max-width: 100%;
+}
+
+@media (max-width: 1350px) {
+  .me-admin-toolbar {
+    align-items: flex-start;
+  }
+
+  .me-admin-tools {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 1100px) {
+  .me-admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .me-admin-role-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .me-admin-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .me-admin-heading > div:first-child {
+    flex: none;
+  }
+
+  .me-admin-heading > button {
+    width: 100%;
+  }
+
+  .me-admin-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+
+  .me-admin-tools {
+    width: 100%;
+    flex: none;
+    justify-content: flex-start;
+  }
+
+  .me-admin-search {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: none;
+  }
+
+  .me-admin-tabs button {
+    flex: 1 1 140px;
+  }
+
+  .me-admin-role-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .me-admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .me-admin-form-grid label.full {
+    grid-column: auto;
+  }
+
+  .me-admin-modal {
+    padding: 18px;
+  }
+
+  .me-admin-roles,
+  .me-admin-settings {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 400px) {
+  .me-admin-stats {
+    grid-template-columns: 1fr;
+  }
+}

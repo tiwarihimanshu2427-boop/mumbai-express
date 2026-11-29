@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import PortalNotifications from "./PortalNotifications";
-
+import "./premium-navigation.css";
 const pageTitles = {
   "/dashboard": "Dashboard",
   "/bookings/new": "New Booking",

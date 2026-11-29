@@ -304,4 +304,139 @@ router.get("/bookings/:awb", async (req, res) => {
   }
 });
 
+
+// ========================================
+// SECURE CLIENT POD ACCESS
+// ========================================
+
+router.get("/bookings/:awb/pods", async (req, res) => {
+  try {
+    res.setHeader("Cache-Control", "private, no-store");
+
+    const booking = await pool.query(
+      `SELECT id FROM bookings
+       WHERE awb = $1 AND client_id = $2`,
+      [req.params.awb, req.client.id]
+    );
+
+    if (!booking.rows.length) {
+      return res.status(404).json({
+        success: false,
+        message: "Shipment not found"
+      });
+    }
+
+    const result = await pool.query(
+      `SELECT
+         p.id,
+         p.receiver_name AS "receiverName",
+         p.delivered_at AS "deliveredAt",
+         p.file_name AS "fileName",
+         p.file_type AS "fileType",
+         p.file_size AS "fileSize"
+       FROM pods p
+       JOIN bookings b ON b.id = p.booking_id
+       WHERE b.awb = $1 AND b.client_id = $2
+       ORDER BY p.created_at DESC, p.id DESC`,
+      [req.params.awb, req.client.id]
+    );
+
+    return res.json({
+      success: true,
+      pods: result.rows
+    });
+
+  } catch (error) {
+    console.error("CLIENT POD ERROR:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to load delivery documents"
+    });
+  }
+});
+
+router.get("/bookings/:awb/pods/:id/file", async (req, res) => {
+  try {
+    if (!/^\d+$/.test(req.params.id)) {
+      return res.status(404).json({
+        success: false,
+        message: "Document not found"
+      });
+    }
+
+    const result = await pool.query(
+      `SELECT p.stored_name, p.file_name, p.file_type
+       FROM pods p
+       JOIN bookings b ON b.id = p.booking_id
+       WHERE b.awb = $1
+         AND b.client_id = $2
+         AND p.id = $3`,
+      [req.params.awb, req.client.id, req.params.id]
+    );
+
+    if (!result.rows.length) {
+      return res.status(404).json({
+        success: false,
+        message: "Document not found"
+      });
+    }
+
+    const pod = result.rows[0];
+
+    const allowed = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "application/pdf"
+    ];
+
+    if (!allowed.includes(pod.file_type)) {
+      return res.status(415).json({
+        success: false,
+        message: "Unsupported document type"
+      });
+    }
+
+    const path = require("path");
+    const fs = require("fs/promises");
+
+    const filePath = path.join(
+      __dirname,
+      "..",
+      "uploads",
+      "pods",
+      path.basename(pod.stored_name)
+    );
+
+    await fs.access(filePath);
+
+    res.setHeader("Cache-Control", "private, no-store");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Content-Type", pod.file_type);
+
+    if (req.query.download === "1") {
+      const name = pod.file_name
+        .replace(/[\r\n"\\]/g, "_")
+        .slice(0, 255);
+
+      return res.download(filePath, name);
+    }
+
+    res.setHeader("Content-Disposition", "inline");
+
+    return res.sendFile(filePath);
+
+  } catch (error) {
+    console.error("CLIENT POD FILE ERROR:", error);
+
+    if (!res.headersSent) {
+      return res.status(404).json({
+        success: false,
+        message: "Document unavailable"
+      });
+    }
+  }
+});
+
 module.exports = router;

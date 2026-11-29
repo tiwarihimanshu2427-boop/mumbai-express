@@ -4,18 +4,78 @@ const router = express.Router();
 
 const controller = require("../controllers/adminController");
 
-router.get("/", controller.getAdministration);
+const {
+  getDashboard
+} = require("../controllers/dashboardController");
 
-router.post("/branches", controller.createBranch);
-router.put("/branches/:id", controller.updateBranch);
-router.patch("/branches/:id", controller.updateBranch);
-router.delete("/branches/:id", controller.deleteBranch);
+const {
+  requireAdmin
+} = require("../middleware/adminMiddleware");
 
-router.post("/staff", controller.createStaff);
-router.put("/staff/:id", controller.updateStaff);
-router.patch("/staff/:id", controller.updateStaff);
-router.delete("/staff/:id", controller.deleteStaff);
+// ADMIN DASHBOARD
 
-router.put("/company", controller.saveCompanySettings);
+router.get(
+  "/dashboard",
+  requireAdmin,
+  getDashboard
+);
+
+// ADMINISTRATION
+
+router.get(
+  "/",
+  controller.getAdministration
+);
+
+// BRANCH MANAGEMENT
+
+router.post(
+  "/branches",
+  controller.createBranch
+);
+
+router.put(
+  "/branches/:id",
+  controller.updateBranch
+);
+
+router.patch(
+  "/branches/:id",
+  controller.updateBranch
+);
+
+router.delete(
+  "/branches/:id",
+  controller.deleteBranch
+);
+
+// STAFF MANAGEMENT
+
+router.post(
+  "/staff",
+  controller.createStaff
+);
+
+router.put(
+  "/staff/:id",
+  controller.updateStaff
+);
+
+router.patch(
+  "/staff/:id",
+  controller.updateStaff
+);
+
+router.delete(
+  "/staff/:id",
+  controller.deleteStaff
+);
+
+// COMPANY SETTINGS
+
+router.put(
+  "/company",
+  controller.saveCompanySettings
+);
 
 module.exports = router;

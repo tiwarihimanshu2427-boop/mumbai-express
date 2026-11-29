@@ -14,7 +14,10 @@ import {
   Eye,
   Trash2,
   PackageCheck,
-  RefreshCw
+  RefreshCw,
+  Truck,
+  Clock3,
+  ShieldCheck
 } from "lucide-react";
 
 import { fetchBookings } from "../services/bookingApi";
@@ -23,7 +26,7 @@ import {
   fetchPODs,
   uploadPODAPI,
   deletePODAPI,
-  getPODFileURL
+  openSecurePOD
 } from "../services/podApi";
 
 import "./pod.css";
@@ -38,11 +41,11 @@ const emptyForm = {
 const MAX_SIZE = 5 * 1024 * 1024;
 
 function formatDate(value) {
-  if (!value) return "—";
+  if (!value) return "-";
 
   const date = new Date(value);
 
-  if (Number.isNaN(date.getTime())) return "—";
+  if (Number.isNaN(date.getTime())) return "-";
 
   return date.toLocaleString("en-IN", {
     dateStyle: "medium",
@@ -54,6 +57,11 @@ export default function POD() {
   const [bookings, setBookings] = useState([]);
   const [pods, setPods] = useState([]);
   const [search, setSearch] = useState("");
+  const [courierFilter, setCourierFilter] = useState("");
+  const [clientFilter, setClientFilter] = useState("");
+  const [fromDate, setFromDate] = useState("");
+  const [toDate, setToDate] = useState("");
+  const [showPending, setShowPending] = useState(false);
   const [form, setForm] = useState(emptyForm);
   const [file, setFile] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -111,22 +119,223 @@ export default function POD() {
     [bookings]
   );
 
-  const filtered = useMemo(() => {
-    const q = search.toLowerCase().trim();
+  const bookingMap = useMemo(
+    () => new Map(bookings.map(b => [String(b.id), b])),
+    [bookings]
+  );
 
-    return pods.filter((pod) =>
-      [
-        pod.awb,
-        pod.receiverName,
-        pod.fileName,
-        pod.bookingId
-      ].some((value) =>
-        String(value || "")
-          .toLowerCase()
-          .includes(q)
-      )
+  function courierName(b) {
+    return String(
+      b?.courierPartner ||
+      b?.courier_partner ||
+      "Unassigned"
     );
-  }, [pods, search]);
+  }
+
+  function clientName(b) {
+    return String(
+      b?.companyName ||
+      b?.company_name ||
+      (b?.clientId || b?.client_id
+        ? `Client #${b.clientId || b.client_id}`
+        : "Direct Booking")
+    );
+  }
+
+  function localDate(value) {
+    if (!value) return "";
+    const d = new Date(value);
+    if (!Number.isFinite(d.getTime())) return "";
+
+    return [
+      d.getFullYear(),
+      String(d.getMonth() + 1).padStart(2, "0"),
+      String(d.getDate()).padStart(2, "0")
+    ].join("-");
+  }
+
+  const courierOptions = [
+    ...new Set(bookings.map(courierName))
+  ].sort();
+
+  const clientOptions = [
+    ...new Set(bookings.map(clientName))
+  ].sort();
+
+  const filtered = pods.filter(pod => {
+    const b = bookingMap.get(String(pod.bookingId));
+    const q = search.trim().toLowerCase();
+    const date = localDate(pod.deliveredAt);
+
+    const matches = [
+      pod.awb,
+      pod.receiverName,
+      pod.fileName,
+      courierName(b),
+      clientName(b)
+    ].some(value =>
+      String(value || "").toLowerCase().includes(q)
+    );
+
+    return matches &&
+      (!courierFilter || courierName(b) === courierFilter) &&
+      (!clientFilter || clientName(b) === clientFilter) &&
+      (!fromDate || (date && date >= fromDate)) &&
+      (!toDate || (date && date <= toDate));
+  });
+
+  const pendingBookings = deliveredBookings.filter(b =>
+    !pods.some(p =>
+      String(p.bookingId) === String(b.id)
+    ) &&
+    (!courierFilter || courierName(b) === courierFilter) &&
+    (!clientFilter || clientName(b) === clientFilter)
+  );
+
+  function resetFilters() {
+    setSearch("");
+    setCourierFilter("");
+    setClientFilter("");
+    setFromDate("");
+    setToDate("");
+  }
+
+  function exportCSV() {
+    const escape = value => {
+      let text = String(value ?? "");
+      if (/^[\s]*[=+\-@]/.test(text)) text = "'" + text;
+      return '"' + text.replace(/"/g, '""') + '"';
+    };
+
+    const rows = [
+      [
+        "AWB", "Courier", "Client", "Received By",
+        "Delivered At", "Document", "Remarks"
+      ],
+      ...filtered.map(p => {
+        const b = bookingMap.get(String(p.bookingId));
+
+        return [
+          p.awb,
+          courierName(b),
+          clientName(b),
+          p.receiverName,
+          formatDate(p.deliveredAt),
+          p.fileName,
+          p.remarks
+        ];
+      })
+    ];
+
+    const csv = rows.map(
+      row => row.map(escape).join(",")
+    ).join("\r\n");
+
+    const url = URL.createObjectURL(
+      new Blob(["\uFEFF", csv], {
+        type: "text/csv;charset=utf-8"
+      })
+    );
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "mumbai-express-pod-report.csv";
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function printReceipt(pod) {
+    const booking = bookingMap.get(String(pod.bookingId));
+
+    const safe = value => String(value ?? "-")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+    const fields = [
+      ["AWB Number", pod.awb],
+      ["Courier", courierName(booking)],
+      ["Client", clientName(booking)],
+      ["Sender", booking?.senderName],
+      ["Receiver", booking?.receiverName],
+      ["Received By", pod.receiverName],
+      ["Delivered At", formatDate(pod.deliveredAt)],
+      ["Document", pod.fileName],
+      ["Remarks", pod.remarks]
+    ];
+
+    const popup = window.open(
+      "", "_blank", "width=850,height=900"
+    );
+
+    if (!popup) {
+      alert("Allow pop-ups to print the receipt.");
+      return;
+    }
+
+    popup.opener = null;
+
+    popup.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="UTF-8">
+        <title>Mumbai Express Delivery Receipt</title>
+        <style>
+          *{box-sizing:border-box}
+          body{font-family:Arial,sans-serif;color:#201630;padding:35px}
+          .sheet{max-width:780px;margin:auto;border:1px solid #ddd;padding:30px}
+          header{border-bottom:4px solid #7138ce;padding-bottom:22px}
+          h1{color:#7138ce;margin:0;font-size:30px}
+          h2{font-size:22px;margin-top:30px}
+          small{color:#666}
+          table{width:100%;border-collapse:collapse;margin:25px 0}
+          td{padding:14px;border:1px solid #ddd;overflow-wrap:anywhere}
+          td:first-child{width:34%;font-weight:bold;background:#f5f0ff}
+          .sign{display:flex;justify-content:space-between;margin-top:65px}
+          .note{margin-top:35px;font-size:12px;color:#555}
+          button{background:#7138ce;color:white;border:0;padding:12px 20px;cursor:pointer}
+          @media print{
+            button{display:none}
+            body{padding:0}
+            .sheet{border:0}
+          }
+        </style>
+      </head>
+      <body>
+        <div class="sheet">
+          <header>
+            <h1>MUMBAI EXPRESS</h1>
+            <small>LOGISTICS MANAGEMENT</small>
+          </header>
+          <h2>Delivery Record Receipt</h2>
+          <table>
+            ${fields.map(([label,value]) =>
+              `<tr><td>${safe(label)}</td><td>${safe(value)}</td></tr>`
+            ).join("")}
+          </table>
+          <div class="sign">
+            <span>_________________<br>Receiver Signature</span>
+            <span>_________________<br>Authorized Signature</span>
+          </div>
+          <p class="note">
+            System-generated delivery record.
+            Refer to the original uploaded POD for actual delivery proof.
+          </p>
+          <button onclick="window.print()">Print / Save as PDF</button>
+        </div>
+      </body>
+      </html>
+    `);
+
+    popup.document.close();
+  }
 
   const pendingPODCount = deliveredBookings.filter(
     (booking) =>
@@ -261,33 +470,11 @@ export default function POD() {
     }
   }
 
-  function openFile(pod, download = false) {
-    const url = getPODFileURL(
-      pod.id,
-      download
-    );
-
-    if (download) {
-      const link = document.createElement("a");
-
-      link.href = url;
-      link.download = pod.fileName;
-
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-
-      return;
-    }
-
-    const opened = window.open(
-      url,
-      "_blank",
-      "noopener,noreferrer"
-    );
-
-    if (!opened) {
-      alert("Allow pop-ups to preview this file.");
+  async function openFile(pod, download = false) {
+    try {
+      await openSecurePOD(pod, download);
+    } catch (error) {
+      alert(error.message || "Unable to open POD");
     }
   }
 
@@ -324,6 +511,8 @@ export default function POD() {
 
   return (
     <div className="me-pod-page">
+      {/* PAGE HEADING */}
+
       <div className="me-pod-heading">
         <div>
           <h2>Proof of Delivery (POD)</h2>
@@ -337,6 +526,8 @@ export default function POD() {
         </div>
       </div>
 
+      {/* KPI STATS */}
+
       <div className="me-pod-stats">
         <div>
           <span>Total PODs</span>
@@ -345,9 +536,7 @@ export default function POD() {
 
         <div>
           <span>Delivered Bookings</span>
-          <strong>
-            {deliveredBookings.length}
-          </strong>
+          <strong>{deliveredBookings.length}</strong>
         </div>
 
         <div>
@@ -356,32 +545,29 @@ export default function POD() {
         </div>
       </div>
 
+      {/* ERROR MESSAGE */}
+
       {error && (
-        <div
-          role="alert"
-          style={{
-            padding: 14,
-            marginBottom: 16,
-            background: "#fff3f0",
-            color: "#b42318",
-            borderRadius: 10
-          }}
-        >
-          {error}
+        <div className="me-pod-error" role="alert">
+          <span>{error}</span>
 
           <button
             type="button"
             onClick={() => loadData(true)}
-            style={{ marginLeft: 12 }}
+            disabled={refreshing}
           >
             Retry
           </button>
         </div>
       )}
 
+      {/* MAIN TWO-COLUMN LAYOUT */}
+
       <div className="me-pod-layout">
+        {/* LEFT: UPLOAD FORM */}
+
         <form
-          className="me-pod-card"
+          className="me-pod-card me-pod-upload-card"
           onSubmit={handleSave}
         >
           <h3>
@@ -409,7 +595,7 @@ export default function POD() {
                   value={b.id}
                 >
                   {b.awb || b.bookingId}
-                  {" — "}
+                  {" - "}
                   {b.receiverName || "Receiver"}
                 </option>
               ))}
@@ -461,7 +647,7 @@ export default function POD() {
             />
 
             <small>
-              JPG, PNG, WEBP or PDF • Maximum 5 MB
+              JPG, PNG, WEBP or PDF | Maximum 5 MB
             </small>
           </label>
 
@@ -495,143 +681,310 @@ export default function POD() {
           </button>
         </form>
 
-        <div className="me-pod-card me-pod-list-card">
-          <div className="me-pod-list-heading">
-            <h3>
-              <FileCheck2 size={19} />
-              POD Records
-            </h3>
+        {/* RIGHT: RECORDS + OVERVIEW */}
 
-            <span>
-              {loading
-                ? "Loading..."
-                : `${filtered.length} records`}
-            </span>
+        <div className="me-pod-right-column">
+          {/* POD RECORDS */}
+
+          <div className="me-pod-card me-pod-list-card">
+            <div className="me-pod-list-heading">
+              <h3>
+                <FileCheck2 size={19} />
+                POD Records
+              </h3>
+
+              <span>
+                {loading
+                  ? "Loading..."
+                  : `${filtered.length} records`}
+              </span>
+            </div>
+
+            <div className="me-pod-search">
+              <Search size={17} />
+
+              <input
+                placeholder="Search AWB, receiver or document..."
+                value={search}
+                onChange={(e) =>
+                  setSearch(e.target.value)
+                }
+              />
+
+              <button
+                type="button"
+                title="Refresh POD records"
+                aria-label="Refresh POD records"
+                disabled={refreshing}
+                onClick={() => loadData(true)}
+              >
+                <RefreshCw size={17} />
+              </button>
+            </div>
+
+            <div className="me-pod-advanced">
+
+  <div className="me-pod-filter-grid">
+
+    <label>
+      Courier Partner
+      <select
+        value={courierFilter}
+        onChange={e => setCourierFilter(e.target.value)}
+      >
+        <option value="">All Couriers</option>
+        {courierOptions.map(name => (
+          <option key={name} value={name}>{name}</option>
+        ))}
+      </select>
+    </label>
+
+    <label>
+      Client
+      <select
+        value={clientFilter}
+        onChange={e => setClientFilter(e.target.value)}
+      >
+        <option value="">All Clients</option>
+        {clientOptions.map(name => (
+          <option key={name} value={name}>{name}</option>
+        ))}
+      </select>
+    </label>
+
+    <label>
+      From Delivery Date
+      <input
+        type="date"
+        value={fromDate}
+        max={toDate || undefined}
+        onChange={e => setFromDate(e.target.value)}
+      />
+    </label>
+
+    <label>
+      To Delivery Date
+      <input
+        type="date"
+        value={toDate}
+        min={fromDate || undefined}
+        onChange={e => setToDate(e.target.value)}
+      />
+    </label>
+
+  </div>
+
+  <div className="me-pod-toolbar">
+
+    <button type="button" onClick={exportCSV}
+      disabled={loading || !!error || !filtered.length}>
+      <Download size={15} /> Export CSV
+    </button>
+
+    <button type="button" onClick={resetFilters}>
+      <RefreshCw size={15} /> Reset
+    </button>
+
+    <button type="button"
+      onClick={() => setShowPending(v => !v)}>
+      <Clock3 size={15} />
+      Pending POD ({pendingBookings.length})
+    </button>
+
+  </div>
+
+  {showPending && (
+    <div className="me-pod-pending-list">
+      <h4>Shipments Awaiting POD</h4>
+      <small>Courier and client filters applied. All dates.</small>
+
+      {!pendingBookings.length && (
+        <p>No pending POD uploads.</p>
+      )}
+
+      {pendingBookings.map(b => (
+        <div className="me-pod-pending-row" key={b.id}>
+          <div>
+            <strong>{b.awb}</strong>
+            <small>
+              {b.receiverName} | {courierName(b)}
+            </small>
           </div>
 
-          <div className="me-pod-search">
-            <Search size={17} />
+          <button type="button"
+            onClick={() => {
+              selectBooking(String(b.id));
+              document.querySelector(".me-pod-upload-card")
+                ?.scrollIntoView({behavior:"smooth"});
+            }}>
+            Upload POD
+          </button>
+        </div>
+      ))}
+    </div>
+  )}
 
-            <input
-              placeholder="Search AWB, receiver or document..."
-              value={search}
-              onChange={(e) =>
-                setSearch(e.target.value)
-              }
-            />
+</div>
 
-            <button
-              type="button"
-              title="Refresh POD records"
-              disabled={refreshing}
-              onClick={() => loadData(true)}
-              style={{
-                border: 0,
-                background: "transparent",
-                cursor: "pointer"
-              }}
-            >
-              <RefreshCw size={17} />
-            </button>
-          </div>
-
-          <div className="me-pod-table-wrap">
-            <table className="me-pod-table">
-              <thead>
-                <tr>
-                  <th>AWB</th>
-                  <th>Received By</th>
-                  <th>Delivered At</th>
-                  <th>Document</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {filtered.map((pod) => (
-                  <tr key={pod.id}>
-                    <td>
-                      <strong>{pod.awb}</strong>
-                    </td>
-
-                    <td>{pod.receiverName}</td>
-
-                    <td>
-                      {formatDate(pod.deliveredAt)}
-                    </td>
-
-                    <td>
-                      {pod.fileName}
-                    </td>
-
-                    <td>
-                      <div className="me-pod-actions">
-                        <button
-                          type="button"
-                          title="Preview"
-                          onClick={() =>
-                            openFile(pod)
-                          }
-                        >
-                          <Eye size={16} />
-                        </button>
-
-                        <button
-                          type="button"
-                          title="Download"
-                          onClick={() =>
-                            openFile(pod, true)
-                          }
-                        >
-                          <Download size={16} />
-                        </button>
-
-                        <button
-                          type="button"
-                          className="danger"
-                          title="Delete"
-                          disabled={
-                            deletingId !== null
-                          }
-                          onClick={() =>
-                            removePOD(pod)
-                          }
-                        >
-                          <Trash2 size={16} />
-                        </button>
-                      </div>
-                    </td>
+<div className="me-pod-table-wrap">
+              <table className="me-pod-table">
+                <thead>
+                  <tr>
+                    <th>AWB</th>
+                    <th>Received By</th>
+                    <th>Delivered At</th>
+                    <th>Document</th>
+                    <th>Actions</th>
                   </tr>
-                ))}
+                </thead>
 
-                {!loading &&
-                  filtered.length === 0 && (
+                <tbody>
+                  {filtered.map((pod) => (
+                    <tr key={pod.id}>
+                      <td>
+                        <strong>{pod.awb}</strong>
+                      </td>
+
+                      <td>{pod.receiverName}</td>
+
+                      <td>
+                        {formatDate(pod.deliveredAt)}
+                      </td>
+
+                      <td>{pod.fileName}</td>
+
+                      <td>
+                        <div className="me-pod-actions">
+
+  <button
+    type="button"
+    title="Print Delivery Receipt"
+    aria-label={`Print receipt ${pod.awb}`}
+    onClick={() => printReceipt(pod)}
+  >
+    <FileCheck2 size={16} />
+  </button>
+                          <button
+                            type="button"
+                            title="Preview"
+                            aria-label={`Preview POD ${pod.awb}`}
+                            onClick={() =>
+                              openFile(pod)
+                            }
+                          >
+                            <Eye size={16} />
+                          </button>
+
+                          <button
+                            type="button"
+                            title="Download"
+                            aria-label={`Download POD ${pod.awb}`}
+                            onClick={() =>
+                              openFile(pod, true)
+                            }
+                          >
+                            <Download size={16} />
+                          </button>
+
+                          <button
+                            type="button"
+                            className="danger"
+                            title="Delete"
+                            aria-label={`Delete POD ${pod.awb}`}
+                            disabled={deletingId !== null}
+                            onClick={() =>
+                              removePOD(pod)
+                            }
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+
+                  {!loading &&
+                    filtered.length === 0 && (
+                      <tr>
+                        <td
+                          colSpan={5}
+                          className="me-pod-empty"
+                        >
+                          <FileCheck2 size={34} />
+
+                          <p>No POD records found</p>
+                        </td>
+                      </tr>
+                    )}
+
+                  {loading && (
                     <tr>
                       <td
                         colSpan={5}
                         className="me-pod-empty"
                       >
-                        <FileCheck2 size={34} />
-
-                        <p>
-                          No POD records found
-                        </p>
+                        Loading POD records...
                       </td>
                     </tr>
                   )}
+                </tbody>
+              </table>
+            </div>
+          </div>
 
-                {loading && (
-                  <tr>
-                    <td
-                      colSpan={5}
-                      className="me-pod-empty"
-                    >
-                      Loading POD records...
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
+          {/* DELIVERY OVERVIEW */}
+
+          <div className="me-pod-overview">
+            <div className="me-pod-overview-heading">
+              <div>
+                <span>DELIVERY INSIGHTS</span>
+                <h3>Delivery Overview</h3>
+                <p>
+                  Live summary of shipment delivery documents
+                </p>
+              </div>
+
+              <PackageCheck size={25} />
+            </div>
+
+            <div className="me-pod-overview-grid">
+              <div>
+                <Truck size={20} />
+                <span>Delivered Shipments</span>
+                <strong>
+                  {deliveredBookings.length}
+                </strong>
+                <small>
+                  Successfully delivered bookings
+                </small>
+              </div>
+
+              <div>
+                <FileCheck2 size={20} />
+                <span>POD Documents</span>
+                <strong>{pods.length}</strong>
+                <small>
+                  Uploaded delivery proofs
+                </small>
+              </div>
+
+              <div>
+                <Clock3 size={20} />
+                <span>Awaiting POD</span>
+                <strong>{pendingPODCount}</strong>
+                <small>
+                  Delivered bookings without proof
+                </small>
+              </div>
+            </div>
+
+            <div className="me-pod-overview-footer">
+              <ShieldCheck size={18} />
+              <span>
+                POD documents help maintain delivery records
+                and shipment verification.
+              </span>
+            </div>
           </div>
         </div>
       </div>

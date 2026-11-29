@@ -1,6 +1,9 @@
-
 import { useEffect, useState } from "react";
-import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import {
+  NavLink,
+  useLocation,
+  useNavigate
+} from "react-router-dom";
 
 import {
   LayoutDashboard,
@@ -22,7 +25,10 @@ import {
   LogOut,
   ShieldCheck,
   ArrowUpRight,
-  Users
+  Users,
+  Contact,
+  Receipt,
+  BookOpen
 } from "lucide-react";
 
 import "./premium-navigation.css";
@@ -74,13 +80,102 @@ const menuGroups = [
       },
       {
         name: "Accounts",
-        path: "/accounts",
-        icon: Landmark
+        icon: Landmark,
+        children: [
+          {
+            name: "Accounts Overview",
+            path: "/accounts",
+            icon: LayoutDashboard
+          },
+          {
+            name: "Clients",
+            path: "/accounts/clients",
+            icon: Users,
+            adminOnly: true
+          },
+          {
+            name: "Receivers",
+            path: "/accounts/receivers",
+            icon: Contact
+          },
+          {
+            name: "Client Invoices",
+            path: "/accounts/invoices",
+            icon: Receipt
+          },
+          {
+            name: "Client Ledger",
+            path: "/accounts/ledger",
+            icon: BookOpen
+          }
+        ]
       },
       {
         name: "Customer Support",
         path: "/support",
         icon: Headphones
+      },
+      {
+        name: "Master Setup",
+        icon: Settings,
+        adminOnly: true,
+        children: [
+          {
+            name: "Branch Master",
+            path: "/master/branches",
+            icon: Building2
+          },
+          {
+            name: "Courier Master",
+            path: "/master/couriers",
+            icon: Truck
+          },
+          {
+            name: "Service Master",
+            path: "/master/services",
+            icon: Package
+          },
+          {
+            name: "Rate Master",
+            path: "/master/rates",
+            icon: BarChart3
+          },
+          {
+            name: "Zone Master",
+            path: "/master/zones",
+            icon: MapPin
+          },
+          {
+            name: "Pincode Master",
+            path: "/master/pincodes",
+            icon: MapPin
+          },
+          {
+            name: "Package Type",
+            path: "/master/package-types",
+            icon: Package
+          },
+          {
+            name: "Payment Mode",
+            path: "/master/payment-modes",
+            icon: Wallet
+          },
+          {
+            name: "User Management",
+            path: "/master/users",
+            icon: Users
+          },
+          {
+            name: "Roles & Permissions",
+            path: "/master/roles",
+            icon: ShieldCheck
+          },
+          {
+            name: "Company Settings",
+            path: "/master/company",
+            icon: Settings
+          }
+        ]
       },
       {
         name: "Administration",
@@ -127,32 +222,57 @@ function getCurrentUser() {
   }
 }
 
+function isPathActive(pathname, path) {
+  return (
+    pathname === path ||
+    pathname.startsWith(`${path}/`)
+  );
+}
+
 export default function Sidebar({ open, close }) {
   const location = useLocation();
   const navigate = useNavigate();
 
   const [user] = useState(getCurrentUser);
 
-  const isBookingPage = [
-    "/bookings",
-    "/bookings/new",
-    "/pod",
-    "/expenses",
-    "/reports"
-  ].some(
-    (path) =>
-      location.pathname === path ||
-      location.pathname.startsWith(`${path}/`)
-  );
+  const isAdmin = user.role === "Administrator";
 
-  const [bookingsOpen, setBookingsOpen] =
-    useState(isBookingPage);
+  const [expandedMenus, setExpandedMenus] =
+    useState({});
 
   useEffect(() => {
-    if (isBookingPage) {
-      setBookingsOpen(true);
-    }
-  }, [isBookingPage]);
+    setExpandedMenus((previous) => {
+      const next = { ...previous };
+
+      menuGroups.forEach((group) => {
+        group.items.forEach((item) => {
+          if (!item.children) return;
+
+          const active = item.children.some(
+            (child) =>
+              (!child.adminOnly || isAdmin) &&
+              isPathActive(
+                location.pathname,
+                child.path
+              )
+          );
+
+          if (active) {
+            next[item.name] = true;
+          }
+        });
+      });
+
+      return next;
+    });
+  }, [location.pathname, isAdmin]);
+
+  function toggleMenu(name) {
+    setExpandedMenus((previous) => ({
+      ...previous,
+      [name]: !previous[name]
+    }));
+  }
 
   const handleClose = () => {
     if (typeof close === "function") {
@@ -186,6 +306,7 @@ export default function Sidebar({ open, close }) {
       }`}
     >
       {/* BRAND */}
+
       <div className="sidebar-brand">
         <div className="brand-logo">
           <Truck size={26} strokeWidth={2.2} />
@@ -207,6 +328,7 @@ export default function Sidebar({ open, close }) {
       </div>
 
       {/* WORKSPACE CARD */}
+
       <div className="me-sidebar-workspace">
         <div className="me-workspace-icon">
           <Building2 size={18} />
@@ -224,6 +346,7 @@ export default function Sidebar({ open, close }) {
       </div>
 
       {/* SIDEBAR MENU */}
+
       <div className="sidebar-scroll">
         {menuGroups.map((group) => (
           <div
@@ -241,14 +364,32 @@ export default function Sidebar({ open, close }) {
               {group.items
                 .filter(
                   (item) =>
-                    !item.adminOnly ||
-                    user.role === "Administrator"
+                    !item.adminOnly || isAdmin
                 )
                 .map((item) => {
                   const Icon = item.icon;
 
-                  // BOOKINGS DROPDOWN
                   if (item.children) {
+                    const children =
+                      item.children.filter(
+                        (child) =>
+                          !child.adminOnly || isAdmin
+                      );
+
+                    const active = children.some(
+                      (child) =>
+                        isPathActive(
+                          location.pathname,
+                          child.path
+                        )
+                    );
+
+                    const expanded =
+                      Boolean(expandedMenus[item.name]);
+
+                    const submenuId =
+                      `${item.name.toLowerCase().replace(/\s+/g, "-")}-submenu`;
+
                     return (
                       <div
                         className="me-sidebar-dropdown"
@@ -257,15 +398,13 @@ export default function Sidebar({ open, close }) {
                         <button
                           type="button"
                           className={`menu-item me-sidebar-toggle ${
-                            isBookingPage ? "active" : ""
+                            active ? "active" : ""
                           }`}
                           onClick={() =>
-                            setBookingsOpen(
-                              (value) => !value
-                            )
+                            toggleMenu(item.name)
                           }
-                          aria-expanded={bookingsOpen}
-                          aria-controls="bookings-submenu"
+                          aria-expanded={expanded}
+                          aria-controls={submenuId}
                         >
                           <Icon
                             size={19}
@@ -277,60 +416,53 @@ export default function Sidebar({ open, close }) {
                           <ChevronDown
                             size={16}
                             className={`me-sidebar-arrow ${
-                              bookingsOpen
+                              expanded
                                 ? "expanded"
                                 : ""
                             }`}
                           />
                         </button>
 
-                        {bookingsOpen && (
+                        {expanded && (
                           <div
                             className="me-sidebar-submenu"
-                            id="bookings-submenu"
+                            id={submenuId}
                           >
-                            {item.children.map(
-                              (child) => {
-                                const ChildIcon =
-                                  child.icon;
+                            {children.map((child) => {
+                              const ChildIcon =
+                                child.icon;
 
-                                return (
-                                  <NavLink
-                                    key={child.path}
-                                    to={child.path}
-                                    end
-                                    onClick={
-                                      handleClose
-                                    }
-                                    className={({
+                              return (
+                                <NavLink
+                                  key={child.path}
+                                  to={child.path}
+                                  end
+                                  onClick={handleClose}
+                                  className={({ isActive }) =>
+                                    `me-sidebar-subitem ${
                                       isActive
-                                    }) =>
-                                      `me-sidebar-subitem ${
-                                        isActive
-                                          ? "active"
-                                          : ""
-                                      }`
-                                    }
-                                  >
-                                    <ChildIcon
-                                      size={16}
-                                      strokeWidth={1.9}
-                                    />
+                                        ? "active"
+                                        : ""
+                                    }`
+                                  }
+                                >
+                                  <ChildIcon
+                                    size={16}
+                                    strokeWidth={1.9}
+                                  />
 
-                                    <span>
-                                      {child.name}
-                                    </span>
-                                  </NavLink>
-                                );
-                              }
-                            )}
+                                  <span>
+                                    {child.name}
+                                  </span>
+                                </NavLink>
+                              );
+                            })}
                           </div>
                         )}
                       </div>
                     );
                   }
 
-                  // NORMAL MENU ITEMS
                   return (
                     <NavLink
                       key={item.path}
@@ -358,6 +490,7 @@ export default function Sidebar({ open, close }) {
       </div>
 
       {/* SIDEBAR BOTTOM */}
+
       <div className="me-sidebar-bottom">
         <div className="me-sidebar-help">
           <div className="me-help-icon">
@@ -379,6 +512,7 @@ export default function Sidebar({ open, close }) {
         </div>
 
         {/* USER PROFILE */}
+
         <div className="sidebar-footer">
           <div className="user-avatar">
             {initials || "ME"}

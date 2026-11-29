@@ -11,7 +11,10 @@ import {
   Save,
   CalendarDays,
   ReceiptText,
-  RefreshCw
+  RefreshCw,
+  TrendingUp,
+  ArrowUpRight,
+  FilterX
 } from "lucide-react";
 
 import {
@@ -72,6 +75,28 @@ function money(value) {
   })}`;
 }
 
+function dateOnly(value) {
+  return String(value || "").slice(0, 10);
+}
+
+function formatDate(value) {
+  const date = dateOnly(value);
+
+  if (!date) return "—";
+
+  const parts = date.split("-");
+
+  if (parts.length !== 3) return date;
+
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+function normalizeExpenseResponse(data) {
+  if (Array.isArray(data)) return data;
+  if (Array.isArray(data?.expenses)) return data.expenses;
+  return [];
+}
+
 export default function Expenses() {
   const [expenses, setExpenses] = useState([]);
   const [form, setForm] = useState(initialForm);
@@ -98,7 +123,7 @@ export default function Expenses() {
     try {
       const data = await fetchExpenses();
 
-      setExpenses(Array.isArray(data) ? data : []);
+      setExpenses(normalizeExpenseResponse(data));
       setError("");
     } catch (err) {
       console.error("LOAD EXPENSES ERROR:", err);
@@ -113,11 +138,29 @@ export default function Expenses() {
     loadExpenses();
   }, [loadExpenses]);
 
+  useEffect(() => {
+    if (!showForm) return;
+
+    function onEscape(event) {
+      if (event.key === "Escape" && !saving) {
+        setShowForm(false);
+        setEditingId(null);
+        setForm(initialForm());
+      }
+    }
+
+    window.addEventListener("keydown", onEscape);
+
+    return () => {
+      window.removeEventListener("keydown", onEscape);
+    };
+  }, [showForm, saving]);
+
   function update(event) {
     const { name, value } = event.target;
 
-    setForm((prev) => ({
-      ...prev,
+    setForm((previous) => ({
+      ...previous,
       [name]: value
     }));
   }
@@ -132,7 +175,7 @@ export default function Expenses() {
     setEditingId(expense.id);
 
     setForm({
-      date: expense.date || localDate(),
+      date: dateOnly(expense.date) || localDate(),
       category: expense.category || "Fuel",
       title: expense.title || "",
       amount: String(expense.amount ?? ""),
@@ -164,7 +207,11 @@ export default function Expenses() {
       return;
     }
 
-    if (!Number.isFinite(amount) || amount <= 0) {
+    if (
+      !Number.isFinite(amount) ||
+      amount <= 0 ||
+      amount > 9999999999.99
+    ) {
       alert("Enter a valid expense amount.");
       return;
     }
@@ -200,9 +247,11 @@ export default function Expenses() {
       setShowForm(false);
       setEditingId(null);
       setForm(initialForm());
+
+      // Reload to keep totals and records synced with backend.
+      await loadExpenses(true);
     } catch (err) {
       console.error("SAVE EXPENSE ERROR:", err);
-
       alert(err.message || "Unable to save expense.");
     } finally {
       setSaving(false);
@@ -210,9 +259,7 @@ export default function Expenses() {
   }
 
   async function handleDelete(expense) {
-    if (
-      !window.confirm(`Delete expense "${expense.title}"?`)
-    ) {
+    if (!window.confirm(`Delete expense "${expense.title}"?`)) {
       return;
     }
 
@@ -230,7 +277,6 @@ export default function Expenses() {
       setError("");
     } catch (err) {
       console.error("DELETE EXPENSE ERROR:", err);
-
       alert(err.message || "Unable to delete expense.");
     } finally {
       setDeletingId(null);
@@ -246,7 +292,8 @@ export default function Expenses() {
         expense.title,
         expense.category,
         expense.reference,
-        expense.paymentMode
+        expense.paymentMode,
+        expense.remarks
       ].some((value) =>
         String(value || "").toLowerCase().includes(q)
       );
@@ -257,7 +304,7 @@ export default function Expenses() {
 
       const matchesMonth =
         !monthFilter ||
-        String(expense.date || "").startsWith(monthFilter);
+        dateOnly(expense.date).startsWith(monthFilter);
 
       return matchesSearch && matchesCategory && matchesMonth;
     });
@@ -273,7 +320,7 @@ export default function Expenses() {
 
   const monthlyAmount = expenses
     .filter((expense) =>
-      String(expense.date || "").startsWith(currentMonth)
+      dateOnly(expense.date).startsWith(currentMonth)
     )
     .reduce(
       (sum, expense) => sum + Number(expense.amount || 0),
@@ -281,7 +328,7 @@ export default function Expenses() {
     );
 
   const todayAmount = expenses
-    .filter((expense) => expense.date === today)
+    .filter((expense) => dateOnly(expense.date) === today)
     .reduce(
       (sum, expense) => sum + Number(expense.amount || 0),
       0
@@ -291,6 +338,17 @@ export default function Expenses() {
     (sum, expense) => sum + Number(expense.amount || 0),
     0
   );
+
+  const hasFilters =
+    search.trim() !== "" ||
+    categoryFilter !== "All" ||
+    monthFilter !== "";
+
+  function clearFilters() {
+    setSearch("");
+    setCategoryFilter("All");
+    setMonthFilter("");
+  }
 
   function exportCSV() {
     if (filtered.length === 0) {
@@ -311,7 +369,7 @@ export default function Expenses() {
 
     const rows = filtered.map((expense) => [
       expense.expenseId,
-      expense.date,
+      dateOnly(expense.date),
       expense.title,
       expense.category,
       expense.amount,
@@ -353,10 +411,19 @@ export default function Expenses() {
 
   return (
     <div className="me-exp-page">
+      {/* HEADER */}
+
       <div className="me-exp-heading">
         <div>
+          <div className="me-exp-eyebrow">
+            WORKSPACE / FINANCIAL MANAGEMENT
+          </div>
+
           <h2>Expense Management</h2>
-          <p>Track and manage Mumbai Express business expenses</p>
+
+          <p>
+            Track and manage Mumbai Express business expenses
+          </p>
         </div>
 
         <button
@@ -369,75 +436,114 @@ export default function Expenses() {
         </button>
       </div>
 
+      {/* PREMIUM HERO */}
+
+      <div className="me-exp-hero">
+        <div>
+          <span>EXPENSE CONTROL CENTER</span>
+
+          <h3>
+            Every expense. Complete financial clarity.
+          </h3>
+
+          <p>
+            Monitor operational costs, organize payments and
+            maintain accurate expense records.
+          </p>
+        </div>
+
+        <div className="me-exp-hero-icon">
+          <Wallet size={32} />
+        </div>
+      </div>
+
+      {/* KPI CARDS */}
+
       <div className="me-exp-stats">
         <div className="me-exp-stat">
-          <div className="me-exp-stat-icon">
-            <Wallet size={22} />
+          <div className="me-exp-stat-top">
+            <span>Total Expenses</span>
+
+            <div className="me-exp-stat-icon">
+              <Wallet size={21} />
+            </div>
           </div>
-          <span>Total Expenses</span>
+
           <strong>{money(totalAmount)}</strong>
-          <small>All-time expenses</small>
+          <small>All-time business expenses</small>
         </div>
 
         <div className="me-exp-stat">
-          <div className="me-exp-stat-icon">
-            <CalendarDays size={22} />
+          <div className="me-exp-stat-top">
+            <span>This Month</span>
+
+            <div className="me-exp-stat-icon">
+              <CalendarDays size={21} />
+            </div>
           </div>
-          <span>This Month</span>
+
           <strong>{money(monthlyAmount)}</strong>
           <small>Current month expenses</small>
         </div>
 
         <div className="me-exp-stat">
-          <div className="me-exp-stat-icon">
-            <ReceiptText size={22} />
+          <div className="me-exp-stat-top">
+            <span>Today's Expenses</span>
+
+            <div className="me-exp-stat-icon">
+              <ReceiptText size={21} />
+            </div>
           </div>
-          <span>Today's Expenses</span>
+
           <strong>{money(todayAmount)}</strong>
           <small>Expenses recorded today</small>
         </div>
 
         <div className="me-exp-stat">
-          <div className="me-exp-stat-icon">
-            <Search size={22} />
+          <div className="me-exp-stat-top">
+            <span>Filtered Total</span>
+
+            <div className="me-exp-stat-icon">
+              <TrendingUp size={21} />
+            </div>
           </div>
-          <span>Filtered Total</span>
+
           <strong>{money(filteredAmount)}</strong>
           <small>{filtered.length} matching records</small>
         </div>
       </div>
 
+      {/* ERROR */}
+
       {error && (
-        <div
-          role="alert"
-          style={{
-            padding: 14,
-            marginBottom: 16,
-            background: "#fff3f0",
-            color: "#b42318",
-            borderRadius: 10
-          }}
-        >
-          {error}
+        <div className="me-exp-error" role="alert">
+          <span>{error}</span>
 
           <button
             type="button"
             onClick={() => loadExpenses(true)}
-            style={{ marginLeft: 12 }}
+            disabled={refreshing}
           >
             Retry
           </button>
         </div>
       )}
 
+      {/* EXPENSE RECORDS */}
+
       <div className="me-exp-card">
         <div className="me-exp-toolbar">
           <div>
+            <div className="me-exp-section-label">
+              FINANCIAL RECORDS
+            </div>
+
             <h3>Expense Records</h3>
+
             <p>
               {loading
                 ? "Loading expenses..."
-                : `${filtered.length} records found`}
+                : `${filtered.length} of ${expenses.length} records`}
             </p>
           </div>
 
@@ -446,9 +552,11 @@ export default function Expenses() {
               <Search size={17} />
 
               <input
+                type="search"
                 placeholder="Search expenses..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
+                aria-label="Search expenses"
               />
             </div>
 
@@ -457,11 +565,14 @@ export default function Expenses() {
               onChange={(e) =>
                 setCategoryFilter(e.target.value)
               }
+              aria-label="Filter by category"
             >
               <option value="All">All Categories</option>
 
               {categories.map((category) => (
-                <option key={category}>{category}</option>
+                <option key={category} value={category}>
+                  {category}
+                </option>
               ))}
             </select>
 
@@ -472,20 +583,37 @@ export default function Expenses() {
               aria-label="Filter by month"
             />
 
+            {hasFilters && (
+              <button
+                type="button"
+                className="me-exp-outline me-exp-icon-btn"
+                title="Clear filters"
+                aria-label="Clear filters"
+                onClick={clearFilters}
+              >
+                <FilterX size={17} />
+              </button>
+            )}
+
             <button
               type="button"
-              className="me-exp-outline"
+              className="me-exp-outline me-exp-icon-btn"
               onClick={() => loadExpenses(true)}
               disabled={refreshing}
               title="Refresh expenses"
+              aria-label="Refresh expenses"
             >
-              <RefreshCw size={17} />
+              <RefreshCw
+                size={17}
+                className={refreshing ? "me-exp-spin" : ""}
+              />
             </button>
 
             <button
               type="button"
               className="me-exp-outline"
               onClick={exportCSV}
+              disabled={filtered.length === 0}
             >
               <Download size={17} />
               Export CSV
@@ -511,14 +639,19 @@ export default function Expenses() {
               {filtered.map((expense) => (
                 <tr key={expense.id}>
                   <td>
-                    <strong>{expense.expenseId}</strong>
+                    <strong>
+                      {expense.expenseId || `#${expense.id}`}
+                    </strong>
                   </td>
 
-                  <td>{expense.date}</td>
+                  <td>{formatDate(expense.date)}</td>
 
                   <td>
                     <strong>{expense.title}</strong>
-                    <small>{expense.reference || "—"}</small>
+
+                    <small>
+                      {expense.reference || "No reference"}
+                    </small>
                   </td>
 
                   <td>
@@ -527,7 +660,11 @@ export default function Expenses() {
                     </span>
                   </td>
 
-                  <td>{expense.paymentMode}</td>
+                  <td>
+                    <span className="me-exp-payment">
+                      {expense.paymentMode || "—"}
+                    </span>
+                  </td>
 
                   <td className="me-exp-amount">
                     {money(expense.amount)}
@@ -537,7 +674,8 @@ export default function Expenses() {
                     <div className="me-exp-row-actions">
                       <button
                         type="button"
-                        title="Edit"
+                        title="Edit expense"
+                        aria-label={`Edit ${expense.title}`}
                         onClick={() => openEdit(expense)}
                       >
                         <Pencil size={16} />
@@ -545,7 +683,8 @@ export default function Expenses() {
 
                       <button
                         type="button"
-                        title="Delete"
+                        title="Delete expense"
+                        aria-label={`Delete ${expense.title}`}
                         className="danger"
                         disabled={deletingId !== null}
                         onClick={() => handleDelete(expense)}
@@ -561,12 +700,25 @@ export default function Expenses() {
                 <tr>
                   <td colSpan={7}>
                     <div className="me-exp-empty">
-                      <ReceiptText size={40} />
-                      <h3>No expenses found</h3>
-                      <p>Add an expense or adjust your filters.</p>
+                      <ReceiptText size={42} />
 
-                      <button type="button" onClick={openNew}>
-                        Add First Expense
+                      <h3>No expenses found</h3>
+
+                      <p>
+                        {hasFilters
+                          ? "No records match your filters."
+                          : "Start by adding your first expense."}
+                      </p>
+
+                      <button
+                        type="button"
+                        onClick={hasFilters ? clearFilters : openNew}
+                      >
+                        {hasFilters
+                          ? "Clear Filters"
+                          : "Add First Expense"}
+
+                        <ArrowUpRight size={15} />
                       </button>
                     </div>
                   </td>
@@ -585,13 +737,27 @@ export default function Expenses() {
             </tbody>
           </table>
         </div>
+
+        <div className="me-exp-table-footer">
+          <span>
+            Showing {filtered.length} expense records
+          </span>
+
+          <strong>
+            Total: {money(filteredAmount)}
+          </strong>
+        </div>
       </div>
+
+      {/* ADD / EDIT MODAL */}
 
       {showForm && (
         <div
           className="me-exp-modal-overlay"
           onMouseDown={(e) => {
-            if (e.target === e.currentTarget) closeForm();
+            if (e.target === e.currentTarget) {
+              closeForm();
+            }
           }}
         >
           <div
@@ -606,12 +772,19 @@ export default function Expenses() {
           >
             <div className="me-exp-modal-heading">
               <div>
+                <div className="me-exp-section-label">
+                  EXPENSE MANAGEMENT
+                </div>
+
                 <h3>
                   {editingId !== null
                     ? "Edit Expense"
                     : "Add New Expense"}
                 </h3>
-                <p>Enter expense information</p>
+
+                <p>
+                  Enter and manage expense information
+                </p>
               </div>
 
               <button
@@ -648,7 +821,10 @@ export default function Expenses() {
                     required
                   >
                     {categories.map((category) => (
-                      <option key={category}>
+                      <option
+                        key={category}
+                        value={category}
+                      >
                         {category}
                       </option>
                     ))}
@@ -679,6 +855,7 @@ export default function Expenses() {
                     step="0.01"
                     value={form.amount}
                     onChange={update}
+                    placeholder="0.00"
                     required
                   />
                 </label>
@@ -693,7 +870,7 @@ export default function Expenses() {
                     required
                   >
                     {paymentModes.map((mode) => (
-                      <option key={mode}>
+                      <option key={mode} value={mode}>
                         {mode}
                       </option>
                     ))}
@@ -707,7 +884,7 @@ export default function Expenses() {
                     name="reference"
                     value={form.reference}
                     onChange={update}
-                    placeholder="Optional reference number"
+                    placeholder="Optional transaction reference"
                     maxLength={200}
                   />
                 </label>

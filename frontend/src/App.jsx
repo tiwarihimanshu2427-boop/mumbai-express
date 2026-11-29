@@ -1,3 +1,14 @@
+import BranchMaster from "./pages/master/BranchMaster";
+import CourierMaster from "./pages/master/CourierMaster";
+import ServiceMaster from "./pages/master/ServiceMaster";
+import RateMaster from "./pages/master/RateMaster";
+import ZoneMaster from "./pages/master/ZoneMaster";
+import PincodeMaster from "./pages/master/PincodeMaster";
+import PackageType from "./pages/master/PackageType";
+import PaymentMode from "./pages/master/PaymentMode";
+import UserManagement from "./pages/master/UserManagement";
+import RolesPermissions from "./pages/master/RolesPermissions";
+import CompanySettings from "./pages/master/CompanySettings";
 
 import {
   BrowserRouter,
@@ -9,12 +20,14 @@ import {
 // =====================================
 // ADMIN LAYOUT & AUTH
 // =====================================
+
 import MainLayout from "./layouts/MainLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 // =====================================
 // ADMIN PAGES
 // =====================================
+
 import Login from "./pages/Login";
 import Dashboard from "./pages/dashboard/Dashboard";
 import NewBooking from "./pages/bookings/NewBooking";
@@ -30,23 +43,32 @@ import Tracking from "./pages/Tracking";
 import Wallet from "./pages/Wallet";
 import Couriers from "./pages/Couriers";
 
-// ADMIN CLIENT MANAGEMENT
+// =====================================
+// ADMIN ACCOUNTS PAGES
+// =====================================
+
 import AdminClients from "./pages/client/AdminClients";
+import Receivers from "./pages/accounts/Receivers";
+import AdminClientInvoices from "./pages/accounts/ClientInvoices";
+import ClientLedger from "./pages/accounts/ClientLedger";
 
 // =====================================
 // CLIENT AUTHENTICATION
 // =====================================
+
 import ClientRegister from "./pages/client/ClientRegister";
 import ClientProtectedRoute from "./pages/client/ClientProtectedRoute";
 
 // =====================================
 // CLIENT LAYOUT
 // =====================================
+
 import ClientLayout from "./pages/client/ClientLayout";
 
 // =====================================
 // CLIENT MAIN PAGES
 // =====================================
+
 import ClientDashboard from "./pages/client/ClientDashboard";
 import ClientNewBooking from "./pages/client/ClientNewBooking";
 import ClientShipments from "./pages/client/ClientShipments";
@@ -56,6 +78,7 @@ import ClientTracking from "./pages/client/ClientTracking";
 // =====================================
 // CLIENT PICKUP & FINANCE
 // =====================================
+
 import ClientPickups from "./pages/client/ClientPickups";
 import ClientInvoices from "./pages/client/ClientInvoices";
 import ClientWallet from "./pages/client/ClientWallet";
@@ -64,6 +87,7 @@ import ClientPayments from "./pages/client/ClientPayments";
 // =====================================
 // CLIENT SUPPORT & ACCOUNT
 // =====================================
+
 import ClientSupport from "./pages/client/ClientSupport";
 import ClientProfile from "./pages/client/ClientProfile";
 import ClientSettings from "./pages/client/ClientSettings";
@@ -73,9 +97,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
 
-        {/* =================================
-            LOGIN & REGISTRATION
-        ================================= */}
+        {/* LOGIN & REGISTRATION */}
 
         <Route
           path="/login"
@@ -99,7 +121,6 @@ export default function App() {
         <Route element={<ClientProtectedRoute />}>
           <Route element={<ClientLayout />}>
 
-            {/* CLIENT DEFAULT */}
             <Route
               path="/client"
               element={
@@ -110,73 +131,61 @@ export default function App() {
               }
             />
 
-            {/* DASHBOARD */}
             <Route
               path="/client/dashboard"
               element={<ClientDashboard />}
             />
 
-            {/* CREATE BOOKING */}
             <Route
               path="/client/bookings/new"
               element={<ClientNewBooking />}
             />
 
-            {/* MY SHIPMENTS */}
             <Route
               path="/client/shipments"
               element={<ClientShipments />}
             />
 
-            {/* SHIPMENT DETAILS */}
             <Route
               path="/client/shipments/:awb"
               element={<ClientBookingDetails />}
             />
 
-            {/* TRACK SHIPMENT */}
             <Route
               path="/client/tracking"
               element={<ClientTracking />}
             />
 
-            {/* PICKUP REQUESTS */}
             <Route
               path="/client/pickups"
               element={<ClientPickups />}
             />
 
-            {/* INVOICES & BILLING */}
             <Route
               path="/client/invoices"
               element={<ClientInvoices />}
             />
 
-            {/* WALLET */}
             <Route
               path="/client/wallet"
               element={<ClientWallet />}
             />
 
-            {/* PAYMENT HISTORY */}
             <Route
               path="/client/payments"
               element={<ClientPayments />}
             />
 
-            {/* SUPPORT TICKETS */}
             <Route
               path="/client/support"
               element={<ClientSupport />}
             />
 
-            {/* COMPANY PROFILE */}
             <Route
               path="/client/profile"
               element={<ClientProfile />}
             />
 
-            {/* SETTINGS */}
             <Route
               path="/client/settings"
               element={<ClientSettings />}
@@ -192,7 +201,6 @@ export default function App() {
         <Route element={<ProtectedRoute />}>
           <Route element={<MainLayout />}>
 
-            {/* ADMIN DEFAULT */}
             <Route
               path="/"
               element={
@@ -203,85 +211,111 @@ export default function App() {
               }
             />
 
-            {/* ADMIN DASHBOARD */}
             <Route
               path="/dashboard"
               element={<Dashboard />}
             />
 
-            {/* NEW BOOKING */}
             <Route
               path="/bookings/new"
               element={<NewBooking />}
             />
 
-            {/* ALL BOOKINGS */}
             <Route
               path="/bookings"
               element={<AllBookings />}
             />
 
-            {/* POD */}
             <Route
               path="/pod"
               element={<POD />}
             />
 
-            {/* EXPENSES */}
             <Route
               path="/expenses"
               element={<Expenses />}
             />
 
-            {/* REPORTS */}
             <Route
               path="/reports"
               element={<Reports />}
             />
 
-            {/* QUOTATIONS */}
             <Route
               path="/quotations"
               element={<Quotations />}
             />
 
-            {/* ACCOUNTS */}
+            {/* =================================
+                ACCOUNTS DROPDOWN ROUTES
+            ================================= */}
+
             <Route
               path="/accounts"
               element={<Accounts />}
             />
 
-            {/* SUPPORT */}
+            <Route path="/master/branches" element={<BranchMaster />} />
+            <Route path="/master/couriers" element={<CourierMaster />} />
+            <Route path="/master/services" element={<ServiceMaster />} />
+            <Route path="/master/rates" element={<RateMaster />} />
+            <Route path="/master/zones" element={<ZoneMaster />} />
+            <Route path="/master/pincodes" element={<PincodeMaster />} />
+            <Route path="/master/package-types" element={<PackageType />} />
+            <Route path="/master/payment-modes" element={<PaymentMode />} />
+            <Route path="/master/users" element={<UserManagement />} />
+            <Route path="/master/roles" element={<RolesPermissions />} />
+            <Route path="/master/company" element={<CompanySettings />} />
+
+            <Route
+              path="/accounts/clients"
+              element={<AdminClients />}
+            />
+
+            <Route
+              path="/accounts/receivers"
+              element={<Receivers />}
+            />
+
+            <Route
+              path="/accounts/invoices"
+              element={<AdminClientInvoices />}
+            />
+
+            <Route
+              path="/accounts/ledger"
+              element={<ClientLedger />}
+            />
+
+            {/* =================================
+                OTHER ADMIN ROUTES
+            ================================= */}
+
             <Route
               path="/support"
               element={<Support />}
             />
 
-            {/* ADMINISTRATION */}
             <Route
               path="/administration"
               element={<Administration />}
             />
 
-            {/* CLIENT MANAGEMENT */}
             <Route
               path="/administration/clients"
               element={<AdminClients />}
             />
 
-            {/* TRACKING */}
             <Route
               path="/tracking"
               element={<Tracking />}
             />
 
-            {/* WALLET */}
             <Route
               path="/wallet"
               element={<Wallet />}
             />
 
-            {/* COURIERS */}
             <Route
               path="/couriers"
               element={<Couriers />}
@@ -290,9 +324,7 @@ export default function App() {
           </Route>
         </Route>
 
-        {/* =================================
-            UNKNOWN ROUTES
-        ================================= */}
+        {/* UNKNOWN ROUTES */}
 
         <Route
           path="*"

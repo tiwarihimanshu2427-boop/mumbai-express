@@ -1,4 +1,3 @@
-
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -18,23 +17,14 @@ const {
 // ========================================
 
 const clientRoutes = require("./routes/clientRoutes");
-
 const clientBookingRoutes = require("./routes/clientBookingRoutes");
-
 const clientPickupRoutes = require("./routes/clientPickupRoutes");
-
 const clientInvoiceRoutes = require("./routes/clientInvoiceRoutes");
-
 const clientWalletRoutes = require("./routes/clientWalletRoutes");
-
 const clientPaymentRoutes = require("./routes/clientPaymentRoutes");
-
 const clientNotificationRoutes = require("./routes/clientNotificationRoutes");
-
 const clientSupportRoutes = require("./routes/clientSupportRoutes");
-
 const clientSettingsRoutes = require("./routes/clientSettingsRoutes");
-
 const clientProfileRoutes = require("./routes/clientProfileRoutes");
 
 // ========================================
@@ -42,35 +32,27 @@ const clientProfileRoutes = require("./routes/clientProfileRoutes");
 // ========================================
 
 const adminClientRoutes = require("./routes/adminClientRoutes");
-
 const adminPickupRoutes = require("./routes/adminPickupRoutes");
-
 const adminWalletRoutes = require("./routes/adminWalletRoutes");
-
 const adminNotificationRoutes = require("./routes/adminNotificationRoutes");
-
 const adminSupportTicketRoutes = require("./routes/adminSupportTicketRoutes");
+
+// NEW ADMIN INVOICE ROUTE
+
+const adminInvoiceRoutes = require("./routes/adminInvoiceRoutes");
 
 // ========================================
 // GENERAL ROUTES
 // ========================================
 
 const bookingRoutes = require("./routes/bookingRoutes");
-
 const trackingRoutes = require("./routes/trackingRoutes");
-
 const podRoutes = require("./routes/podRoutes");
-
 const expenseRoutes = require("./routes/expenseRoutes");
-
 const quotationRoutes = require("./routes/quotationRoutes");
-
 const accountRoutes = require("./routes/accountRoutes");
-
 const supportRoutes = require("./routes/supportRoutes");
-
 const adminRoutes = require("./routes/adminRoutes");
-
 const authRoutes = require("./routes/authRoutes");
 
 // ========================================
@@ -78,7 +60,9 @@ const authRoutes = require("./routes/authRoutes");
 // ========================================
 
 const app = express();
+
 app.set("trust proxy", 1);
+
 // ========================================
 // SECURITY
 // ========================================
@@ -88,7 +72,7 @@ app.disable("x-powered-by");
 app.use(helmet());
 
 // ========================================
-// CORS CONFIGURATION
+// CORS
 // ========================================
 
 app.use(
@@ -130,7 +114,6 @@ app.use(
 
 // ========================================
 // HEALTH CHECK
-// GET /api/health
 // ========================================
 
 app.get("/api/health", async (req, res) => {
@@ -181,16 +164,19 @@ app.use(
 
 app.use(
   "/api/expenses",
+  requireAdmin,
   expenseRoutes
 );
 
 app.use(
   "/api/quotations",
+  requireAdmin,
   quotationRoutes
 );
 
 app.use(
   "/api/accounts",
+  requireAdmin,
   accountRoutes
 );
 
@@ -211,26 +197,6 @@ app.use(
 // ========================================
 // PUBLIC CLIENT AUTHENTICATION
 // ========================================
-//
-// IMPORTANT FIX:
-//
-// Client login and registration must
-// be registered BEFORE any protected
-// /api/client router.
-//
-// Otherwise requireClient middleware
-// can block /api/client/login.
-//
-// Available endpoints:
-//
-// POST /api/client/login
-// POST /api/client/register
-// GET  /api/client/me
-//
-// /me remains JWT-protected inside
-// clientRoutes.js.
-//
-// ========================================
 
 app.use(
   "/api/client",
@@ -240,11 +206,6 @@ app.use(
 // ========================================
 // CLIENT PROFILE
 // ========================================
-//
-// GET   /api/client/profile
-// PATCH /api/client/profile
-//
-// ========================================
 
 app.use(
   "/api/client/profile",
@@ -253,12 +214,6 @@ app.use(
 
 // ========================================
 // CLIENT NOTIFICATIONS
-// ========================================
-//
-// GET   /api/client/notifications
-// PATCH /api/client/notifications/read-all
-// PATCH /api/client/notifications/:id/read
-//
 // ========================================
 
 app.use(
@@ -314,14 +269,6 @@ app.use(
 // ========================================
 // CLIENT SETTINGS
 // ========================================
-//
-// Existing settings endpoints are
-// defined inside clientSettingsRoutes.js.
-//
-// This router is mounted AFTER public
-// login/register routes.
-//
-// ========================================
 
 app.use(
   "/api/client",
@@ -330,14 +277,6 @@ app.use(
 
 // ========================================
 // CLIENT BOOKINGS
-// ========================================
-//
-// Booking endpoints remain protected
-// by requireClient inside the router.
-//
-// IMPORTANT:
-// Keep this router after clientRoutes.
-//
 // ========================================
 
 app.use(
@@ -378,11 +317,6 @@ app.use(
 // ========================================
 // ADMIN NOTIFICATIONS
 // ========================================
-//
-// Use existing admin authentication
-// middleware to protect notifications.
-//
-// ========================================
 
 app.use(
   "/api/administration/notifications",
@@ -398,6 +332,20 @@ app.use(
   "/api/administration/support-tickets",
   requireAdmin,
   adminSupportTicketRoutes
+);
+
+// ========================================
+// ADMIN CLIENT INVOICES — NEW
+// ========================================
+//
+// Authentication is already applied
+// inside adminInvoiceRoutes.js.
+//
+// ========================================
+
+app.use(
+  "/api/administration/invoices",
+  adminInvoiceRoutes
 );
 
 // ========================================

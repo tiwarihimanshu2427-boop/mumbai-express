@@ -1,0 +1,705 @@
+
+/* ============================================
+   MUMBAI EXPRESS
+   PREMIUM MIDNIGHT PURPLE LAYOUT
+   ============================================ */
+
+.me-app-shell {
+  --me-bg: #0d0917;
+  --me-sidebar: #100b1c;
+  --me-surface: #20172e;
+  --me-surface-2: #291d39;
+  --me-border: #3b2b4d;
+  --me-text: #f5eeff;
+  --me-muted: #b5a5ce;
+  --me-primary: #8b5cf6;
+  --me-primary-hover: #a477ff;
+
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--me-bg);
+  color: var(--me-text);
+  overflow-x: clip;
+}
+
+.me-app-shell *,
+.me-app-shell *::before,
+.me-app-shell *::after {
+  box-sizing: border-box;
+}
+
+/* MAIN CONTENT AREA */
+
+.me-app-shell .me-main-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+
+  width: calc(100% - 290px);
+  min-width: 0;
+  max-width: 100%;
+
+  margin-left: 290px;
+  background: var(--me-bg);
+}
+
+/* PAGE CONTENT */
+
+.me-app-shell .me-page-content {
+  flex: 1 1 auto;
+
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  margin: 0;
+  padding: 28px 30px 42px;
+
+  background: var(--me-bg);
+  color: var(--me-text);
+}
+
+/* SIDEBAR */
+
+.me-app-shell .sidebar {
+  width: 290px;
+  max-width: 290px;
+  background: var(--me-sidebar);
+  border-right: 1px solid var(--me-border);
+}
+
+/* PREVENT PAGE OVERFLOW */
+
+.me-page-content > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.me-page-content img,
+.me-page-content video {
+  max-width: 100%;
+}
+
+/* ============================================
+   SUPPORT AND ADMINISTRATION
+   ============================================ */
+
+.me-app-shell .me-support-page,
+.me-app-shell .me-admin-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  color: var(--me-text);
+}
+
+/* HEADINGS */
+
+.me-app-shell .me-support-heading,
+.me-app-shell .me-admin-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 26px;
+}
+
+.me-app-shell .me-support-heading > div,
+.me-app-shell .me-admin-heading > div {
+  min-width: 0;
+}
+
+.me-app-shell .me-support-heading h2,
+.me-app-shell .me-admin-heading h2 {
+  margin: 0 0 8px;
+  color: #f5eeff !important;
+  font-size: clamp(23px, 2.2vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.me-app-shell .me-support-heading p,
+.me-app-shell .me-admin-heading p {
+  color: var(--me-muted) !important;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* STATS GRID */
+
+.me-app-shell .me-support-stats,
+.me-app-shell .me-admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 28px;
+}
+
+/* STATS CARDS */
+
+.me-app-shell .me-support-stats > *,
+.me-app-shell .me-admin-stats > * {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 13px;
+
+  min-width: 0;
+  min-height: 160px;
+  margin: 0;
+  padding: 24px;
+
+  background: linear-gradient(
+    145deg,
+    #291d39,
+    #1e162b
+  ) !important;
+
+  border: 1px solid var(--me-border) !important;
+  border-radius: 18px !important;
+
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .12);
+  overflow: hidden;
+
+  transition:
+    transform .2s ease,
+    border-color .2s ease;
+}
+
+.me-app-shell .me-support-stats > *:hover,
+.me-app-shell .me-admin-stats > *:hover {
+  transform: translateY(-3px);
+  border-color: #7852a6 !important;
+}
+
+/* COLORED TOP BORDERS */
+
+.me-app-shell .me-support-stats > *::before,
+.me-app-shell .me-admin-stats > *::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: #a477ff;
+}
+
+.me-app-shell .me-support-stats > :nth-child(2)::before,
+.me-app-shell .me-admin-stats > :nth-child(2)::before {
+  background: #65b9ff;
+}
+
+.me-app-shell .me-support-stats > :nth-child(3)::before,
+.me-app-shell .me-admin-stats > :nth-child(3)::before {
+  background: #f6c45b;
+}
+
+.me-app-shell .me-support-stats > :nth-child(4)::before,
+.me-app-shell .me-admin-stats > :nth-child(4)::before {
+  background: #4cdaa0;
+}
+
+/* STAT ICONS */
+
+.me-app-shell .me-support-stats > * > svg,
+.me-app-shell .me-admin-stats > * > svg {
+  width: 25px;
+  height: 25px;
+  color: #b68aff;
+  flex-shrink: 0;
+}
+
+.me-app-shell .me-support-stats > :nth-child(2) > svg,
+.me-app-shell .me-admin-stats > :nth-child(2) > svg {
+  color: #65b9ff;
+}
+
+.me-app-shell .me-support-stats > :nth-child(3) > svg,
+.me-app-shell .me-admin-stats > :nth-child(3) > svg {
+  color: #f6c45b;
+}
+
+.me-app-shell .me-support-stats > :nth-child(4) > svg,
+.me-app-shell .me-admin-stats > :nth-child(4) > svg {
+  color: #4cdaa0;
+}
+
+/* STAT LABELS */
+
+.me-app-shell .me-support-stats > * > span,
+.me-app-shell .me-admin-stats > * > span {
+  color: #b9a7d1 !important;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* STAT VALUES */
+
+.me-app-shell .me-support-stats > * > strong,
+.me-app-shell .me-admin-stats > * > strong {
+  color: #f8f2ff !important;
+  font-size: clamp(25px, 2.5vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* MAIN CARDS */
+
+.me-app-shell .me-support-card,
+.me-app-shell .me-admin-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  background: #21182f !important;
+  border: 1px solid var(--me-border) !important;
+  border-radius: 20px !important;
+
+  color: var(--me-text);
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .12);
+}
+
+/* CARD TOOLBARS */
+
+.me-app-shell .me-support-toolbar,
+.me-app-shell .me-admin-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+
+  background: #261b36 !important;
+  border-bottom: 1px solid var(--me-border) !important;
+}
+
+.me-app-shell .me-support-toolbar h3,
+.me-app-shell .me-admin-toolbar h3 {
+  color: #f5eeff !important;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.me-app-shell .me-support-toolbar p,
+.me-app-shell .me-admin-toolbar p {
+  color: #ad9bc6 !important;
+}
+
+/* FILTERS AND SEARCH */
+
+.me-app-shell .me-support-filters,
+.me-app-shell .me-admin-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.me-app-shell .me-support-search,
+.me-app-shell .me-admin-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  flex: 1 1 210px;
+  width: 250px;
+  min-width: 0;
+  max-width: 350px;
+  min-height: 44px;
+  padding: 0 13px;
+
+  background: #171121 !important;
+  border: 1px solid #483456 !important;
+  border-radius: 11px !important;
+  color: #c6b6df !important;
+}
+
+.me-app-shell .me-support-search input,
+.me-app-shell .me-admin-search input {
+  width: 100%;
+  min-width: 0;
+  background: transparent !important;
+  color: #f5eeff !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+.me-app-shell .me-support-search input::placeholder,
+.me-app-shell .me-admin-search input::placeholder {
+  color: #9886b1 !important;
+}
+
+/* SELECT FIELDS */
+
+.me-app-shell .me-support-filters select,
+.me-app-shell .me-admin-tools select {
+  min-height: 44px;
+  padding: 10px 14px;
+
+  background: #191225 !important;
+  border: 1px solid #483456 !important;
+  border-radius: 10px !important;
+  color: #e9ddfa !important;
+}
+
+/* BUTTONS */
+
+.me-app-shell .me-support-primary,
+.me-app-shell .me-admin-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 45px;
+  max-width: 100%;
+  padding: 12px 19px;
+
+  background: linear-gradient(
+    110deg,
+    #8044e7,
+    #9d65f1
+  ) !important;
+
+  color: #fff !important;
+  border: 1px solid #a477ff !important;
+  border-radius: 11px !important;
+
+  font-size: 13px;
+  font-weight: 750;
+  white-space: normal;
+
+  box-shadow: 0 8px 20px rgba(112, 62, 198, .16);
+}
+
+.me-app-shell .me-support-outline,
+.me-app-shell .me-admin-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 15px;
+
+  background: #30213f !important;
+  color: #dcc3ff !important;
+
+  border: 1px solid #58406d !important;
+  border-radius: 10px !important;
+  font-weight: 650;
+  white-space: normal;
+}
+
+.me-app-shell .me-support-primary:hover,
+.me-app-shell .me-admin-primary:hover {
+  filter: brightness(1.1);
+}
+
+.me-app-shell .me-support-outline:hover,
+.me-app-shell .me-admin-outline:hover {
+  background: #3d2a51 !important;
+}
+
+/* TABLE CONTAINERS */
+
+.me-app-shell .me-support-table-wrap,
+.me-app-shell .me-admin-table-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #6a4c87 #20172e;
+}
+
+/* TABLES */
+
+.me-app-shell .me-support-table,
+.me-app-shell .me-admin-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.me-app-shell .me-support-table th,
+.me-app-shell .me-admin-table th {
+  padding: 17px 18px;
+  background: #30213f !important;
+  color: #d0b7eb !important;
+
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+
+  border-bottom: 1px solid #483456 !important;
+}
+
+.me-app-shell .me-support-table td,
+.me-app-shell .me-admin-table td {
+  padding: 18px;
+  background: #21182f !important;
+  color: #e5d9f5 !important;
+
+  font-size: 12px;
+  border-bottom: 1px solid #382a49 !important;
+}
+
+.me-app-shell .me-support-table tbody tr:hover td,
+.me-app-shell .me-admin-table tbody tr:hover td {
+  background: #2b1f3d !important;
+}
+
+.me-app-shell .me-support-table td strong,
+.me-app-shell .me-admin-table td strong {
+  color: #c89cff !important;
+}
+
+/* TABLE ACTION BUTTONS */
+
+.me-app-shell .me-support-table button,
+.me-app-shell .me-admin-table button {
+  border-radius: 9px;
+}
+
+/* ADMINISTRATION TABS */
+
+.me-app-shell .me-admin-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 24px;
+}
+
+.me-app-shell .me-admin-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 46px;
+  padding: 12px 17px;
+
+  background: #281d38;
+  color: #cbb9e3;
+
+  border: 1px solid #493559;
+  border-radius: 11px;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.me-app-shell .me-admin-tabs button:hover {
+  background: #39264d;
+}
+
+.me-app-shell .me-admin-tabs button.active,
+.me-app-shell .me-admin-tabs button[aria-selected="true"] {
+  background: linear-gradient(110deg, #7942dc, #9255ed);
+  color: #fff;
+  border-color: #a477ff;
+}
+
+/* ROLE CARDS */
+
+.me-app-shell .me-admin-role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.me-app-shell .me-admin-role-card,
+.me-app-shell .me-admin-roles,
+.me-app-shell .me-admin-settings {
+  min-width: 0;
+  background: #251a34;
+  border: 1px solid #483456;
+  border-radius: 15px;
+  color: #f5eeff;
+}
+
+/* FORMS */
+
+.me-app-shell .me-support-page input,
+.me-app-shell .me-support-page textarea,
+.me-app-shell .me-support-page select,
+.me-app-shell .me-admin-page input,
+.me-app-shell .me-admin-page textarea,
+.me-app-shell .me-admin-page select {
+  max-width: 100%;
+}
+
+.me-app-shell .me-support-form-grid,
+.me-app-shell .me-admin-form-grid {
+  min-width: 0;
+}
+
+.me-app-shell .me-support-form-grid input,
+.me-app-shell .me-support-form-grid textarea,
+.me-app-shell .me-support-form-grid select,
+.me-app-shell .me-admin-form-grid input,
+.me-app-shell .me-admin-form-grid textarea,
+.me-app-shell .me-admin-form-grid select {
+  width: 100%;
+  min-width: 0;
+  background: #191225;
+  color: #f5eeff;
+  border: 1px solid #483456;
+  border-radius: 10px;
+}
+
+.me-app-shell .me-support-page input:focus,
+.me-app-shell .me-support-page select:focus,
+.me-app-shell .me-support-page textarea:focus,
+.me-app-shell .me-admin-page input:focus,
+.me-app-shell .me-admin-page select:focus,
+.me-app-shell .me-admin-page textarea:focus {
+  outline: none;
+  border-color: #a477ff;
+}
+
+/* MODALS */
+
+.me-app-shell .me-support-modal,
+.me-app-shell .me-admin-modal {
+  width: min(94vw, 720px);
+  max-width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  background: #241a33;
+  color: #f5eeff;
+
+  border: 1px solid #503866;
+  border-radius: 19px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1350px) {
+  .me-app-shell .me-page-content {
+    padding: 24px;
+  }
+
+  .me-app-shell .me-support-filters,
+  .me-app-shell .me-admin-tools {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 1200px) {
+  .me-app-shell .me-support-stats,
+  .me-app-shell .me-admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .me-app-shell .me-admin-role-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .me-app-shell .me-main-area {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .me-app-shell .sidebar {
+    width: min(290px, 85vw);
+    max-width: 85vw;
+  }
+
+  .me-app-shell .me-page-content {
+    padding: 20px 16px 32px;
+  }
+
+  .me-app-shell .me-support-heading,
+  .me-app-shell .me-admin-heading {
+    align-items: flex-start;
+  }
+
+  .me-app-shell .me-support-toolbar,
+  .me-app-shell .me-admin-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px;
+  }
+
+  .me-app-shell .me-support-filters,
+  .me-app-shell .me-admin-tools {
+    width: 100%;
+  }
+
+  .me-app-shell .me-support-search,
+  .me-app-shell .me-admin-search {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: none;
+  }
+
+  .me-app-shell .me-admin-role-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .me-app-shell .me-support-stats,
+  .me-app-shell .me-admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .me-app-shell .me-support-stats > *,
+  .me-app-shell .me-admin-stats > * {
+    min-height: 125px;
+    padding: 16px;
+  }
+
+  .me-app-shell .me-support-stats > * > strong,
+  .me-app-shell .me-admin-stats > * > strong {
+    font-size: 25px;
+  }
+
+  .me-app-shell .me-support-heading,
+  .me-app-shell .me-admin-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .me-app-shell .me-support-heading button,
+  .me-app-shell .me-admin-heading button {
+    width: 100%;
+  }
+
+  .me-app-shell .me-admin-tabs button {
+    flex: 1 1 135px;
+  }
+}

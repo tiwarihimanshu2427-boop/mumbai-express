@@ -73,17 +73,17 @@ const emptyStaff = () => ({
 });
 
 function formatDate(value) {
-  if (!value) return "—";
+  if (!value) return "â€”";
 
   const date = new Date(value);
 
   return Number.isNaN(date.getTime())
-    ? "—"
+    ? "â€”"
     : date.toLocaleDateString("en-IN");
 }
 
-export default function Administration() {
-  const [activeTab, setActiveTab] = useState("branches");
+export default function Administration({ initialTab = "branches" }) {
+  const [activeTab, setActiveTab] = useState(initialTab);
 
   const [branches, setBranches] = useState([]);
   const [staff, setStaff] = useState([]);
@@ -728,7 +728,7 @@ export default function Administration() {
                             : ""}
                         </td>
 
-                        <td>{branch.phone || "—"}</td>
+                        <td>{branch.phone || "â€”"}</td>
 
                         <td>{staffCount}</td>
 
@@ -1352,7 +1352,7 @@ export default function Administration() {
                         key={branch.id}
                         value={branch.id}
                       >
-                        {branch.name} — {branch.city}
+                        {branch.name} â€” {branch.city}
                       </option>
                     ))}
                   </select>

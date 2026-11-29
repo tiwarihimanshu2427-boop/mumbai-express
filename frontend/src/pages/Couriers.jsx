@@ -24,6 +24,7 @@ import {
   isPincodeServiceable,
   COURIER_SERVICES
 } from "../utils/courierStorage";
+import AdvancedCourierRates from "./AdvancedCourierRates";
 import "./couriers.css";
 
 const emptyForm = () => ({
@@ -532,6 +533,8 @@ export default function Couriers() {
           are not included.
         </p>
       </div>
+
+      <AdvancedCourierRates />
 
       {showForm && (
         <div className="me-couriers-overlay">

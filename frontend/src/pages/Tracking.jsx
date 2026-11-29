@@ -22,6 +22,7 @@ import {
   addTrackingEventAPI
 } from "../services/trackingApi";
 
+import TrackingTools from "./TrackingTools";
 import "./tracking.css";
 
 const STATUS_OPTIONS = ["Pending", "In Transit", "Delivered"];
@@ -450,7 +451,16 @@ export default function Tracking() {
             </div>
           </div>
 
-          <div className="me-tracking-timeline-card">
+          <TrackingTools
+  key={selectedAwb}
+  booking={selectedBooking}
+  events={events}
+  historyAvailable={true}
+  onRefresh={refreshTracking}
+  busy={tracking}
+/>
+
+<div className="me-tracking-timeline-card">
             <div className="me-tracking-section-head">
               <div>
                 <h3>Shipment Timeline</h3>

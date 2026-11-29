@@ -1,7 +1,17 @@
 
+/* ==========================================
+   MUMBAI EXPRESS - PICKUP REQUESTS
+   PREMIUM MIDNIGHT PURPLE THEME
+   ========================================== */
+
 .cp-page {
   padding: 8px 0 35px;
+  width: 100%;
+  min-width: 0;
+  color: #f5efff;
 }
+
+/* HEADER */
 
 .cp-header,
 .cp-list-header,
@@ -19,34 +29,46 @@
 
 .cp-header h1 {
   font-size: 28px;
-  color: #172342;
+  color: #f5efff;
   margin: 0 0 8px;
+  font-weight: 800;
 }
 
 .cp-header p {
   margin: 0;
-  color: #8793ac;
+  color: #b5a8c9;
   font-size: 14px;
 }
+
+/* PRIMARY BUTTON */
 
 .cp-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  background: #5947ef;
+  background: linear-gradient(135deg, #7c3aed, #9333ea);
   color: #fff;
-  border: 0;
+  border: 1px solid #a78bfa;
   border-radius: 11px;
   padding: 13px 18px;
   font-weight: 750;
   cursor: pointer;
+  transition: 0.2s ease;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.2);
+}
+
+.cp-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #8b5cf6, #a855f7);
 }
 
 .cp-primary:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* STATS */
 
 .cp-stats {
   display: grid;
@@ -57,39 +79,51 @@
 
 .cp-stat,
 .cp-card {
-  background: #fff;
-  border: 1px solid #e6eaf4;
+  background: linear-gradient(145deg, #291e3b, #21172f);
+  border: 1px solid #403052;
   border-radius: 17px;
   padding: 23px;
-  box-shadow: 0 6px 22px rgba(20, 35, 70, 0.035);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
 }
 
 .cp-stat {
   display: flex;
   flex-direction: column;
   gap: 11px;
-  color: #5947ef;
+  color: #b69aff;
+  min-width: 0;
+  transition: 0.2s ease;
+}
+
+.cp-stat:hover {
+  transform: translateY(-3px);
+  border-color: #7655a4;
 }
 
 .cp-stat span {
-  color: #8995ac;
+  color: #b5a8c9;
   font-size: 13px;
 }
 
 .cp-stat strong {
   font-size: 28px;
-  color: #182441;
+  color: #f5efff;
+  overflow-wrap: anywhere;
 }
+
+/* MAIN CARDS */
 
 .cp-card {
   margin-bottom: 23px;
 }
 
 .cp-card h2 {
-  color: #1b2846;
+  color: #f5efff;
   font-size: 20px;
   margin: 0 0 20px;
 }
+
+/* FORM */
 
 .cp-form-grid {
   display: grid;
@@ -104,30 +138,46 @@
   gap: 9px;
   font-size: 13px;
   font-weight: 700;
-  color: #354360;
+  color: #ded2ef;
+  min-width: 0;
 }
 
 .cp-form-grid input,
 .cp-form-grid textarea,
 .cp-list-actions select {
+  box-sizing: border-box;
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid #dfe5f2;
+  border: 1px solid #4b365f;
   border-radius: 10px;
   outline: none;
   font: inherit;
-  color: #253453;
-  background: #fff;
+  color: #f5efff;
+  background: #1b142a;
+  transition: 0.2s ease;
 }
 
 .cp-form-grid input:focus,
-.cp-form-grid textarea:focus {
-  border-color: #5947ef;
+.cp-form-grid textarea:focus,
+.cp-list-actions select:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
+}
+
+.cp-form-grid input::placeholder,
+.cp-form-grid textarea::placeholder {
+  color: #9385aa;
+}
+
+.cp-form-grid textarea {
+  resize: vertical;
 }
 
 .cp-wide {
   grid-column: 1 / -1;
 }
+
+/* SUCCESS AND ERROR */
 
 .cp-success,
 .cp-error {
@@ -138,14 +188,18 @@
 }
 
 .cp-success {
-  background: #e8f9ef;
-  color: #167c49;
+  background: #1d4035;
+  color: #86e6b6;
+  border: 1px solid #356950;
 }
 
 .cp-error {
-  background: #fff0f0;
-  color: #b73343;
+  background: #442333;
+  color: #ffb4c2;
+  border: 1px solid #754055;
 }
+
+/* PICKUP LIST HEADER */
 
 .cp-list-header {
   margin-bottom: 18px;
@@ -153,6 +207,7 @@
 
 .cp-list-header h2 {
   margin: 0;
+  color: #f5efff;
 }
 
 .cp-list-actions button {
@@ -160,14 +215,30 @@
   align-items: center;
   gap: 7px;
   padding: 12px 14px;
-  border: 1px solid #dfe5f2;
+  border: 1px solid #513b68;
   border-radius: 10px;
-  background: #fff;
+  background: #30223f;
+  color: #eee5ff;
   cursor: pointer;
+  transition: 0.2s ease;
 }
+
+.cp-list-actions button:hover:not(:disabled) {
+  background: #402d57;
+  border-color: #a78bfa;
+}
+
+.cp-list-actions select option {
+  background: #241a34;
+  color: #f5efff;
+}
+
+/* TABLE */
 
 .cp-table-wrap {
   overflow-x: auto;
+  border: 1px solid #403052;
+  border-radius: 13px;
 }
 
 .cp-table {
@@ -179,26 +250,37 @@
 .cp-table th,
 .cp-table td {
   padding: 16px 13px;
-  border-bottom: 1px solid #eef0f6;
+  border-bottom: 1px solid #3b2c4d;
   font-size: 13px;
-  color: #344363;
+  color: #e9ddf7;
 }
 
 .cp-table th {
-  background: #f8f9fd;
-  color: #8290a8;
+  background: #30213f;
+  color: #c2b2d8;
   font-size: 11px;
   text-transform: uppercase;
   white-space: nowrap;
+  font-weight: 800;
+}
+
+.cp-table tbody tr:hover {
+  background: #30223f;
+}
+
+.cp-table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .cp-table td small {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #8a96ad;
+  color: #b5a8c9;
   margin-top: 7px;
 }
+
+/* STATUS BADGES */
 
 .cp-status {
   display: inline-flex;
@@ -206,38 +288,48 @@
   padding: 7px 11px;
   font-size: 11px;
   font-weight: 800;
-  background: #eef0f7;
+  background: #39245b;
+  color: #c4a5ff;
 }
 
 .cp-pending {
-  color: #ae721a;
-  background: #fff2df;
+  color: #ffca86;
+  background: #49321f;
 }
 
 .cp-approved {
-  color: #276ad0;
-  background: #e7f0ff;
+  color: #96c4ff;
+  background: #213453;
 }
 
 .cp-picked-up {
-  color: #168650;
-  background: #e2f8eb;
+  color: #86e6b6;
+  background: #1d4035;
 }
 
 .cp-rejected,
 .cp-cancelled {
-  color: #c04a50;
-  background: #ffe9ea;
+  color: #ffb4c2;
+  background: #442333;
 }
 
+/* CANCEL BUTTON */
+
 .cp-cancel {
-  border: 0;
-  background: #fff0f0;
-  color: #c7444e;
+  border: 1px solid #754055;
+  background: #442333;
+  color: #ffb4c2;
   padding: 8px 12px;
   border-radius: 8px;
   cursor: pointer;
+  transition: 0.2s ease;
 }
+
+.cp-cancel:hover {
+  background: #5b2d42;
+}
+
+/* EMPTY STATE */
 
 .cp-empty {
   display: flex;
@@ -246,13 +338,19 @@
   gap: 10px;
   text-align: center;
   padding: 50px 15px;
-  color: #8794ac;
+  color: #b5a8c9;
 }
 
 .cp-empty h3 {
-  color: #253453;
+  color: #f5efff;
   margin: 0;
 }
+
+.cp-empty svg {
+  color: #b69aff;
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 1000px) {
   .cp-stats {
@@ -273,5 +371,9 @@
   .cp-stat,
   .cp-card {
     padding: 18px;
+  }
+
+  .cp-wide {
+    grid-column: auto;
   }
 }

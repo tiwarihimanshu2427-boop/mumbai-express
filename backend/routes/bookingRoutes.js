@@ -1,28 +1,92 @@
 
 const express = require("express");
+
 const router = express.Router();
+
+const {
+  requireAdmin
+} = require("../middleware/adminMiddleware");
 
 const {
   createBooking,
   getBookings,
   getBookingByAwb,
+  updateBooking,
   updateBookingStatus,
-  deleteBooking,
-  getBookingTracking
+  getBookingTracking,
+  deleteBooking
 } = require("../controllers/bookingController");
 
-router.get("/", getBookings);
+// ========================================
+// MUMBAI EXPRESS
+// PROTECTED ADMIN BOOKING ROUTES
+// ========================================
 
-router.post("/", createBooking);
+// Protect all booking routes
 
-router.patch("/:id/status", updateBookingStatus);
+router.use(requireAdmin);
 
-router.delete("/:id", deleteBooking);
+// ========================================
+// GET ALL BOOKINGS
+// ========================================
 
-// Tracking history
-router.get("/:awb/tracking", getBookingTracking);
+router.get(
+  "/",
+  getBookings
+);
 
-// Booking details
-router.get("/:awb", getBookingByAwb);
+// ========================================
+// CREATE NEW BOOKING
+// ========================================
+
+router.post(
+  "/",
+  createBooking
+);
+
+// ========================================
+// EDIT BOOKING
+// ========================================
+
+router.put(
+  "/:id",
+  updateBooking
+);
+
+// ========================================
+// UPDATE BOOKING STATUS
+// ========================================
+
+router.patch(
+  "/:id/status",
+  updateBookingStatus
+);
+
+// ========================================
+// DELETE BOOKING
+// ========================================
+
+router.delete(
+  "/:id",
+  deleteBooking
+);
+
+// ========================================
+// GET TRACKING HISTORY
+// ========================================
+
+router.get(
+  "/:awb/tracking",
+  getBookingTracking
+);
+
+// ========================================
+// GET BOOKING DETAILS
+// ========================================
+
+router.get(
+  "/:awb",
+  getBookingByAwb
+);
 
 module.exports = router;

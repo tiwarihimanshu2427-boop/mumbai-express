@@ -11,6 +11,7 @@ import {
   Truck
 } from "lucide-react";
 
+import TrackingTools from "../TrackingTools";
 import "./clientTracking.css";
 
 const API = (
@@ -45,6 +46,7 @@ export default function ClientTracking() {
   const [error, setError] = useState("");
 
   async function trackShipment(event) {
+    if (loading) return;
     event.preventDefault();
 
     const number = awb.trim();
@@ -183,7 +185,16 @@ export default function ClientTracking() {
             </span>
           </div>
 
-          <div className="ct-result-grid">
+          <TrackingTools
+  key={booking.awb}
+  booking={booking}
+  busy={loading}
+  onRefresh={() => trackShipment({
+    preventDefault() {}
+  })}
+/>
+
+<div className="ct-result-grid">
             <div>
               <span>Receiver</span>
               <strong>{booking.receiver_name || "—"}</strong>

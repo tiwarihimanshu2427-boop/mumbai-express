@@ -42,3 +42,187 @@ a:focus-visible {
   outline: 2px solid #32c9a8;
   outline-offset: 3px;
 }
+
+/* =====================================
+   MUMBAI EXPRESS PREMIUM V6 HEADER
+===================================== */
+
+.me-v6-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  padding: 0 28px;
+  background: #100d1d;
+  border-bottom: 1px solid #30263f;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .12);
+  color: #f7f3ff;
+}
+
+.me-v6-header h1,
+.me-v6-header h2,
+.me-v6-header h3,
+.me-v6-header strong {
+  color: #fff;
+}
+
+.me-v6-header p,
+.me-v6-header small {
+  color: #a99fbd;
+}
+
+.me-v6-header button {
+  border-radius: 10px;
+  transition: background .2s ease;
+}
+
+.me-v6-header button:hover {
+  background: rgba(166, 107, 255, .12);
+}
+
+.me-v6-header input {
+  background: #191428;
+  color: #fff;
+  border: 1px solid #403150;
+  border-radius: 10px;
+}
+
+.me-v6-header input::placeholder {
+  color: #9488aa;
+}
+
+@media (max-width: 768px) {
+  .me-v6-header {
+    min-height: 65px;
+    padding: 0 15px;
+  }
+}
+
+/* =====================================
+   MUMBAI EXPRESS PREMIUM V6 SIDEBAR
+===================================== */
+
+.me-app-shell .sidebar {
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgba(132, 62, 238, .15),
+      transparent 42%
+    ),
+    #0e0b19;
+  border-right: 1px solid #30263f;
+  color: #eae2f6;
+}
+
+.me-app-shell .sidebar a {
+  color: #ada2c2;
+  transition:
+    color .2s ease,
+    background .2s ease;
+}
+
+.me-app-shell .sidebar a:hover {
+  background: rgba(166, 107, 255, .1);
+  color: #fff;
+}
+
+.me-app-shell .sidebar a.active,
+.me-app-shell .sidebar a[aria-current="page"] {
+  background: linear-gradient(
+    90deg,
+    rgba(158, 83, 255, .26),
+    rgba(158, 83, 255, .08)
+  );
+  color: #fff;
+  border-left: 3px solid #b27aff;
+  box-shadow: inset 0 0 18px rgba(155, 83, 255, .07);
+}
+
+.me-app-shell .sidebar a.active svg,
+.me-app-shell .sidebar a[aria-current="page"] svg {
+  color: #c49bff;
+}
+
+.me-app-shell .sidebar button {
+  color: #d4c8e6;
+}
+
+.me-app-shell .sidebar button:hover {
+  background: rgba(166, 107, 255, .1);
+}
+
+.me-app-shell .sidebar .sidebar-footer {
+  border-top: 1px solid #30263f;
+}
+
+/* MUMBAI EXPRESS — FINAL MIDNIGHT PURPLE OVERRIDES */
+
+.me-app-shell .me-tracking-page,
+.me-app-shell .me-wallet-page,
+.me-app-shell .me-couriers-page {
+  color: #f5efff !important;
+}
+
+.me-app-shell .me-tracking-stat,
+.me-app-shell .me-tracking-search-card,
+.me-app-shell .me-tracking-detail-card,
+.me-app-shell .me-tracking-timeline-card,
+.me-app-shell .me-tracking-recent-card,
+.me-app-shell .me-wallet-stats > div,
+.me-app-shell .me-wallet-card,
+.me-app-shell .me-couriers-stat,
+.me-app-shell .me-couriers-card {
+  background: #241a34 !important;
+  border-color: #403052 !important;
+  color: #f5efff !important;
+}
+
+.me-app-shell .me-tracking-heading h2,
+.me-app-shell .me-wallet-heading h2,
+.me-app-shell .me-couriers-heading h2,
+.me-app-shell .me-tracking-search-card h3,
+.me-app-shell .me-tracking-section-head h3,
+.me-app-shell .me-wallet-toolbar h3,
+.me-app-shell .me-couriers-toolbar h3,
+.me-app-shell .me-couriers-calculator-head h3 {
+  color: #f5efff !important;
+}
+
+.me-app-shell .me-tracking-stat strong,
+.me-app-shell .me-wallet-stats strong,
+.me-app-shell .me-couriers-stat strong {
+  color: #fff !important;
+}
+
+.me-app-shell .me-tracking-table th,
+.me-app-shell .me-wallet-table th,
+.me-app-shell .me-couriers-table th {
+  background: #1c142a !important;
+  color: #ad9dc2 !important;
+}
+
+.me-app-shell .me-tracking-table td,
+.me-app-shell .me-wallet-table td,
+.me-app-shell .me-couriers-table td {
+  background: transparent !important;
+  border-color: #403052 !important;
+  color: #e2d9ed !important;
+}
+
+.me-app-shell .me-tracking-table tbody tr:hover,
+.me-app-shell .me-wallet-table tbody tr:hover,
+.me-app-shell .me-couriers-table tbody tr:hover {
+  background: #2d2141 !important;
+}
+
+.me-app-shell .me-wallet-balance-card {
+  background: linear-gradient(
+    125deg,
+    #24113e,
+    #4c1d95 58%,
+    #7c3aed
+  ) !important;
+}

@@ -1,10 +1,17 @@
 
+/* ==========================================
+   MUMBAI EXPRESS - PAYMENT HISTORY
+   PREMIUM MIDNIGHT PURPLE THEME
+   ========================================== */
+
 .cpm-page {
   padding: 12px 0 40px;
   width: 100%;
   min-width: 0;
-  color: #172342;
+  color: #f5efff;
 }
+
+/* HEADER */
 
 .cpm-header,
 .cpm-header-actions,
@@ -24,7 +31,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #5947ef;
+  color: #c4a5ff;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.1px;
@@ -36,14 +43,17 @@
   font-size: clamp(24px, 3vw, 32px);
   font-weight: 800;
   letter-spacing: -0.8px;
+  color: #f5efff;
 }
 
 .cpm-header p {
   margin: 0;
-  color: #8190a8;
+  color: #b5a8c9;
   font-size: 14px;
   line-height: 1.6;
 }
+
+/* BUTTONS */
 
 .cpm-primary,
 .cpm-outline,
@@ -58,6 +68,7 @@
   cursor: pointer;
   transition: 0.2s ease;
   font-family: inherit;
+  text-decoration: none;
 }
 
 .cpm-primary,
@@ -67,28 +78,28 @@
 
 .cpm-primary {
   color: #fff;
-  background: linear-gradient(135deg, #6855f5, #4835dc);
-  border: 1px solid transparent;
-  box-shadow: 0 6px 18px rgba(89, 71, 239, 0.18);
+  background: linear-gradient(135deg, #7c3aed, #9333ea);
+  border: 1px solid #a78bfa;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.2);
 }
 
 .cpm-primary:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(89, 71, 239, 0.24);
+  background: linear-gradient(135deg, #8b5cf6, #a855f7);
 }
 
 .cpm-outline,
 .cpm-view {
-  background: #fff;
-  color: #354563;
-  border: 1px solid #dfe5f2;
+  background: #30223f;
+  color: #eee5ff;
+  border: 1px solid #513b68;
 }
 
 .cpm-outline:hover:not(:disabled),
 .cpm-view:hover {
-  color: #5947ef;
-  border-color: #bdb4ff;
-  background: #f8f7ff;
+  color: #ffffff;
+  border-color: #a78bfa;
+  background: #402d57;
 }
 
 .cpm-primary:disabled,
@@ -96,6 +107,8 @@
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+/* STATISTICS */
 
 .cpm-stats {
   display: grid;
@@ -105,11 +118,11 @@
 }
 
 .cpm-stat {
-  background: #fff;
-  border: 1px solid #e6eaf4;
+  background: linear-gradient(145deg, #291e3b, #21172f);
+  border: 1px solid #403052;
   border-radius: 18px;
   padding: 22px;
-  box-shadow: 0 8px 28px rgba(20, 35, 70, 0.04);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -119,7 +132,8 @@
 
 .cpm-stat:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(20, 35, 70, 0.08);
+  border-color: #7655a4;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
 
 .cpm-stat-icon {
@@ -132,45 +146,47 @@
 }
 
 .cpm-stat-total .cpm-stat-icon {
-  background: #efedff;
-  color: #5947ef;
+  background: #39245b;
+  color: #c4a5ff;
 }
 
 .cpm-stat-success .cpm-stat-icon {
-  background: #e5f9ef;
-  color: #13965b;
+  background: #1d4035;
+  color: #86e6b6;
 }
 
 .cpm-stat-pending .cpm-stat-icon {
-  background: #fff4df;
-  color: #d28a19;
+  background: #49321f;
+  color: #ffca86;
 }
 
 .cpm-stat-failed .cpm-stat-icon {
-  background: #ffe9ec;
-  color: #d44758;
+  background: #442333;
+  color: #ffb4c2;
 }
 
 .cpm-stat span {
   font-size: 13px;
   font-weight: 550;
-  color: #8794aa;
+  color: #b5a8c9;
 }
 
 .cpm-stat strong {
   font-size: clamp(20px, 2vw, 27px);
   font-weight: 800;
-  color: #182441;
+  color: #f5efff;
   overflow-wrap: anywhere;
   letter-spacing: -0.5px;
 }
 
+/* MAIN PANEL */
+
 .cpm-panel {
-  background: #fff;
-  border: 1px solid #e6eaf4;
+  background: linear-gradient(145deg, #291e3b, #21172f);
+  border: 1px solid #403052;
   border-radius: 19px;
   padding: 24px;
-  box-shadow: 0 8px 28px rgba(20, 35, 70, 0.04);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
   min-width: 0;
 }
 
@@ -186,13 +202,16 @@
   margin: 0 0 6px;
   font-size: 19px;
   font-weight: 800;
+  color: #f5efff;
 }
 
 .cpm-panel-heading p {
   margin: 0;
-  color: #8995ac;
+  color: #b5a8c9;
   font-size: 12px;
 }
+
+/* SEARCH AND FILTERS */
 
 .cpm-toolbar {
   margin-bottom: 22px;
@@ -205,15 +224,16 @@
   align-items: center;
   gap: 10px;
   padding: 0 15px;
-  border: 1px solid #dfe5f2;
+  border: 1px solid #4b365f;
   border-radius: 12px;
-  color: #8995ac;
-  background: #fafbff;
+  color: #b5a8c9;
+  background: #1b142a;
+  transition: 0.2s ease;
 }
 
 .cpm-search:focus-within {
-  border-color: #7465f2;
-  box-shadow: 0 0 0 3px rgba(89, 71, 239, 0.08);
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
 }
 
 .cpm-search input {
@@ -224,24 +244,39 @@
   outline: none;
   background: transparent;
   font-size: 13px;
-  color: #253453;
+  color: #f5efff;
+}
+
+.cpm-search input::placeholder {
+  color: #9385aa;
 }
 
 .cpm-toolbar select {
   padding: 13px 16px;
-  border: 1px solid #dfe5f2;
+  border: 1px solid #4b365f;
   border-radius: 11px;
-  background: #fff;
-  color: #354563;
+  background: #1b142a;
+  color: #f5efff;
   font-size: 13px;
   outline: none;
   cursor: pointer;
 }
 
+.cpm-toolbar select:focus {
+  border-color: #a78bfa;
+}
+
+.cpm-toolbar select option {
+  background: #241a34;
+  color: #f5efff;
+}
+
+/* PAYMENT TABLE */
+
 .cpm-table-wrap {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid #edf0f6;
+  border: 1px solid #403052;
   border-radius: 13px;
 }
 
@@ -255,14 +290,14 @@
 .cpm-table th,
 .cpm-table td {
   padding: 17px 15px;
-  border-bottom: 1px solid #edf0f6;
+  border-bottom: 1px solid #3b2c4d;
   font-size: 12px;
-  color: #354563;
+  color: #e9ddf7;
 }
 
 .cpm-table th {
-  background: #f7f8fd;
-  color: #8190a8;
+  background: #30213f;
+  color: #c2b2d8;
   font-size: 10px;
   font-weight: 800;
   text-transform: uppercase;
@@ -271,7 +306,7 @@
 }
 
 .cpm-table tbody tr:hover {
-  background: #fafaff;
+  background: #30223f;
 }
 
 .cpm-table tbody tr:last-child td {
@@ -285,14 +320,16 @@
 
 .cpm-table td strong {
   font-weight: 800;
-  color: #243451;
+  color: #f5efff;
 }
 
 .cpm-table td small {
   margin-top: 6px;
-  color: #8995ac;
+  color: #b5a8c9;
   overflow-wrap: anywhere;
 }
+
+/* PAYMENT STATUS */
 
 .cpm-status {
   display: inline-flex;
@@ -303,34 +340,36 @@
   font-size: 11px;
   font-weight: 800;
   white-space: nowrap;
-  background: #eef0f7;
-  color: #58657b;
+  background: #39245b;
+  color: #c4a5ff;
 }
 
 .cpm-success {
-  background: #e4f8ed;
-  color: #168650;
+  background: #1d4035;
+  color: #86e6b6;
 }
 
 .cpm-pending {
-  background: #fff2df;
-  color: #ae721a;
+  background: #49321f;
+  color: #ffca86;
 }
 
 .cpm-failed {
-  background: #ffe9ea;
-  color: #bf4851;
+  background: #442333;
+  color: #ffb4c2;
 }
 
 .cpm-refunded {
-  background: #e7f0ff;
-  color: #2869cb;
+  background: #213453;
+  color: #96c4ff;
 }
 
 .cpm-view {
   padding: 9px 13px;
   font-size: 12px;
 }
+
+/* EMPTY STATE */
 
 .cpm-empty {
   display: flex;
@@ -340,15 +379,15 @@
   gap: 12px;
   padding: 65px 15px;
   text-align: center;
-  color: #8995ac;
+  color: #b5a8c9;
 }
 
 .cpm-empty > svg {
-  color: #786af2;
+  color: #b69aff;
 }
 
 .cpm-empty h3 {
-  color: #253453;
+  color: #f5efff;
   font-size: 17px;
   margin: 0;
 }
@@ -359,15 +398,19 @@
   line-height: 1.6;
 }
 
+/* ERROR */
+
 .cpm-error {
-  background: #fff0f0;
-  color: #b73343;
-  border: 1px solid #ffd5d9;
+  background: #442333;
+  color: #ffb4c2;
+  border: 1px solid #754055;
   padding: 14px 17px;
   border-radius: 12px;
   margin-bottom: 20px;
   font-size: 13px;
 }
+
+/* PAYMENT DETAILS */
 
 .cpm-detail {
   max-width: 1100px;
@@ -382,7 +425,7 @@
   align-items: center;
   gap: 16px;
   padding-bottom: 24px;
-  border-bottom: 1px solid #edf0f6;
+  border-bottom: 1px solid #493657;
 }
 
 .cpm-detail-icon {
@@ -392,19 +435,19 @@
   align-items: center;
   justify-content: center;
   border-radius: 15px;
-  color: #5947ef;
-  background: #efedff;
+  color: #c4a5ff;
+  background: #39245b;
 }
 
 .cpm-detail-title h2 {
   margin: 0 0 7px;
   font-size: 21px;
-  color: #172342;
+  color: #f5efff;
 }
 
 .cpm-detail-title p {
   margin: 0;
-  color: #8995ac;
+  color: #b5a8c9;
   font-size: 13px;
 }
 
@@ -423,15 +466,17 @@
 }
 
 .cpm-detail-field span {
-  color: #8995ac;
+  color: #b5a8c9;
   font-size: 12px;
 }
 
 .cpm-detail-field strong {
-  color: #253453;
+  color: #f5efff;
   font-size: 14px;
   overflow-wrap: anywhere;
 }
+
+/* LOADING ANIMATION */
 
 .cpm-spin {
   animation: cpm-spin 1s linear infinite;
@@ -442,6 +487,8 @@
     transform: rotate(360deg);
   }
 }
+
+/* RESPONSIVE */
 
 @media (max-width: 1100px) {
   .cpm-stats {

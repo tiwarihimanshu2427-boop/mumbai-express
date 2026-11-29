@@ -1,0 +1,230 @@
+.maw-panel {
+  padding: 24px;
+  margin-bottom: 26px;
+  border: 1px solid #403052;
+  border-radius: 20px;
+  background: linear-gradient(145deg,#291e3b,#21172f);
+  color: #f5efff;
+}
+
+.maw-header,.maw-tabs,.maw-filters,.maw-actions {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.maw-header {
+  justify-content:space-between;
+  margin-bottom:24px;
+}
+
+.maw-header h2,.maw-modal h2 {
+  margin:0 0 8px;
+  color:#fff;
+}
+
+.maw-header p,.maw-modal p {
+  color:#b5a8c9;
+  margin:6px 0;
+}
+
+.maw-panel button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:11px 15px;
+  border:1px solid #60478d;
+  border-radius:10px;
+  background:#35254f;
+  color:#e9ddff;
+  font:inherit;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.maw-panel button:hover {
+  border-color:#a78bfa;
+}
+
+.maw-panel button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.maw-stats {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:24px;
+}
+
+.maw-stats > div {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:20px;
+  border:1px solid #514064;
+  border-radius:15px;
+  background:#1b1429;
+  min-width:0;
+}
+
+.maw-stats svg {color:#a78bfa;}
+.maw-stats span {color:#b5a8c9;font-size:13px;}
+.maw-stats strong {font-size:25px;overflow-wrap:anywhere;}
+
+.maw-tabs {
+  border-bottom:1px solid #403052;
+  padding-bottom:15px;
+  margin-bottom:20px;
+}
+
+.maw-tabs button.active {
+  background:linear-gradient(135deg,#7c3aed,#9333ea);
+  color:white;
+}
+
+.maw-filters {
+  align-items:flex-end;
+  margin-bottom:20px;
+}
+
+.maw-panel label {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:12px;
+  color:#d5c5ea;
+}
+
+.maw-panel input:not([type=checkbox]),
+.maw-panel select,.maw-panel textarea {
+  padding:11px;
+  background:#1b1429;
+  color:#f5efff;
+  border:1px solid #514064;
+  border-radius:9px;
+  font:inherit;
+  color-scheme:dark;
+  min-width:0;
+}
+
+.maw-search {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.maw-table-wrap {
+  overflow-x:auto;
+  border:1px solid #403052;
+  border-radius:12px;
+}
+
+.maw-panel table {
+  width:100%;
+  min-width:700px;
+  border-collapse:collapse;
+}
+
+.maw-panel th,.maw-panel td {
+  padding:15px 12px;
+  text-align:left;
+  border-bottom:1px solid #403052;
+  font-size:13px;
+}
+
+.maw-panel th {
+  background:#1b1429;
+  color:#b5a8c9;
+  font-size:11px;
+  text-transform:uppercase;
+}
+
+.maw-panel td small {
+  display:block;
+  margin-top:5px;
+  color:#b5a8c9;
+}
+
+.maw-money {color:#86e6b6;font-weight:800;}
+
+.maw-status {
+  display:inline-block;
+  border-radius:20px;
+  padding:7px 11px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.maw-status.pending {background:#49321f;color:#ffca86;}
+.maw-status.approved {background:#1d4035;color:#86e6b6;}
+.maw-status.rejected {background:#442333;color:#ffb4c2;}
+
+.maw-panel button.maw-approve {
+  background:#1d4035;
+  border-color:#347c60;
+  color:#86e6b6;
+}
+
+.maw-panel button.maw-reject {
+  background:#442333;
+  border-color:#824055;
+  color:#ffb4c2;
+}
+
+.maw-overlay {
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  background:#080411dd;
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+
+.maw-modal {
+  width:100%;
+  max-width:520px;
+  max-height:90vh;
+  overflow:auto;
+  background:#241a34;
+  border:1px solid #60478d;
+  border-radius:20px;
+  padding:26px;
+}
+
+.maw-modal label {margin:18px 0;}
+.maw-modal .maw-verification {
+  flex-direction:row;
+  align-items:flex-start;
+  line-height:1.6;
+}
+
+.maw-modal .maw-actions {justify-content:flex-end;}
+.maw-error,.maw-success {
+  padding:13px;
+  border-radius:10px;
+  margin-bottom:15px;
+}
+
+.maw-error {background:#442333;color:#ffb4c2;}
+.maw-success {background:#1d4035;color:#86e6b6;}
+.maw-empty {padding:25px;text-align:center;color:#b5a8c9;}
+
+.maw-internal-heading {
+  margin:25px 0 16px;
+  color:#f5efff;
+}
+
+@media(max-width:1000px) {
+  .maw-stats {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+
+@media(max-width:600px) {
+  .maw-panel {padding:15px;}
+  .maw-stats {grid-template-columns:1fr;}
+  .maw-filters label {width:100%;}
+}

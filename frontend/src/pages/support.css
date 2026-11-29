@@ -624,3 +624,196 @@
     max-width: 95%;
   }
 }
+
+/* ==========================================
+   MUMBAI EXPRESS — SUPPORT LAYOUT FIX
+   ========================================== */
+
+.me-support-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.me-support-page *,
+.me-support-page *::before,
+.me-support-page *::after {
+  box-sizing: border-box;
+}
+
+.me-support-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.me-support-heading > div {
+  flex: 1 1 250px;
+  min-width: 0;
+}
+
+.me-support-heading h2,
+.me-support-heading p {
+  overflow-wrap: anywhere;
+}
+
+.me-support-primary,
+.me-support-outline {
+  flex-shrink: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.me-support-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.me-support-stat {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.me-support-stat strong {
+  overflow-wrap: anywhere;
+}
+
+.me-support-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.me-support-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  min-width: 0;
+}
+
+.me-support-toolbar > div:first-child {
+  min-width: 0;
+}
+
+.me-support-filters {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.me-support-search {
+  flex: 1 1 200px;
+  width: 250px;
+  min-width: 0;
+  max-width: 350px;
+}
+
+.me-support-search input {
+  width: 100%;
+  min-width: 0;
+}
+
+.me-support-table-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.me-support-table {
+  min-width: 900px;
+}
+
+.me-support-modal {
+  max-width: 100%;
+}
+
+@media (max-width: 1350px) {
+  .me-support-toolbar {
+    align-items: flex-start;
+  }
+
+  .me-support-filters {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 1100px) {
+  .me-support-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .me-support-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .me-support-heading > div {
+    flex: none;
+  }
+
+  .me-support-heading > button {
+    width: 100%;
+  }
+
+  .me-support-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+
+  .me-support-filters {
+    width: 100%;
+    flex: none;
+    justify-content: flex-start;
+  }
+
+  .me-support-search {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: none;
+  }
+
+  .me-support-filters select {
+    flex: 1 1 120px;
+    min-width: 0;
+  }
+
+  .me-support-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .me-support-form-grid label.full {
+    grid-column: auto;
+  }
+
+  .me-support-modal {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 400px) {
+  .me-support-stats {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,158 +1,133 @@
-
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
-  BarChart3,
-  Package,
-  Truck,
-  CheckCircle2,
-  Wallet,
-  IndianRupee,
-  Download,
-  RotateCcw,
-  CalendarDays,
-  RefreshCcw
+  BarChart3, Package, Truck, CheckCircle2,
+  Wallet, IndianRupee, Download, RotateCcw,
+  CalendarDays, RefreshCcw, Printer
 } from "lucide-react";
 import "./reports.css";
 
 const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000"
-).replace(/\/$/, "");
+  import.meta.env.VITE_API_URL ||
+  "http://localhost:5000"
+).replace(/\/+$/, "");
+
+const number = (value) => {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : 0;
+};
 
 const money = (value) =>
-  `₹${Number(value || 0).toLocaleString("en-IN", {
+  "\u20B9" + number(value).toLocaleString("en-IN", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
-  })}`;
+  });
 
-function todayLocal() {
-  const date = new Date();
-  const offset = date.getTimezoneOffset() * 60000;
-
-  return new Date(date.getTime() - offset)
-    .toISOString()
-    .slice(0, 10);
+function localDate(date = new Date()) {
+  return new Date(
+    date.getTime() - date.getTimezoneOffset() * 60000
+  ).toISOString().slice(0, 10);
 }
 
 function dateOnly(value) {
-  if (!value) return "";
-
-  if (typeof value === "string") {
-    return value.slice(0, 10);
-  }
-
-  return "";
+  return String(value || "").slice(0, 10);
 }
 
-function normalizeStatus(value) {
-  const status = String(value || "Pending").trim().toLowerCase();
+function statusName(value) {
+  const s = String(value || "Pending").trim().toLowerCase();
 
-  if (status === "booked" || status === "pending") {
-    return "Pending";
-  }
+  if (["pending", "booked"].includes(s)) return "Pending";
 
-  if (
-    status === "in transit" ||
-    status === "in_transit" ||
-    status === "dispatched" ||
-    status === "shipped" ||
-    status === "out for delivery"
-  ) {
-    return "In Transit";
-  }
+  if ([
+    "in transit", "in_transit", "shipped",
+    "dispatched", "out for delivery"
+  ].includes(s)) return "In Transit";
 
-  if (status === "delivered") {
-    return "Delivered";
-  }
+  if (s === "delivered") return "Delivered";
 
   return value || "Pending";
 }
 
 function normalizeBooking(b) {
+  const clientId = b.clientId ?? b.client_id;
+
   return {
-    ...b,
     id: String(b.id),
-    bookingId: b.bookingId || b.booking_id || b.awb || "",
     awb: b.awb || b.bookingId || "",
-    bookingDate: dateOnly(
-      b.bookingDate || b.booking_date || b.createdAt || b.created_at
+    date: dateOnly(
+      b.bookingDate || b.booking_date ||
+      b.createdAt || b.created_at
     ),
-    senderName: b.senderName || b.sender_name || b.customer_name || "",
-    receiverName: b.receiverName || b.receiver_name || "",
-    senderCity: b.senderCity || b.sender_city || "",
-    receiverCity:
-      b.receiverCity ||
-      b.receiver_city ||
-      b.destination_city ||
-      "",
-    status: normalizeStatus(b.status),
-    weight: Number(b.weight || 0),
-    shippingCharge: Number(
-      b.shippingCharge ??
-      b.shipping_charge ??
-      b.amount ??
-      0
-    )
+    sender: b.senderName || b.sender_name || "",
+    receiver: b.receiverName || b.receiver_name || "",
+    origin: b.senderCity || b.sender_city || "",
+    destination: b.receiverCity || b.receiver_city ||
+      b.destination_city || "",
+    courier: b.courierPartner || b.courier_partner ||
+      "Unassigned",
+    client: clientId != null
+      ? `${b.companyName || b.company_name || "Client"} (#${clientId})`
+      : "Not Linked",
+    status: statusName(b.status),
+    weight: number(b.weight),
+    charge: number(
+      b.shippingCharge ?? b.shipping_charge ?? b.amount
+    ),
+    cod: number(b.codAmount ?? b.cod_amount),
+    payment: b.paymentMode || b.payment_mode || ""
   };
 }
 
 function normalizeExpense(e) {
   return {
-    ...e,
     id: String(e.id),
-    expenseId:
-      e.expenseId ||
-      e.expense_id ||
-      `EXP-${String(e.id).padStart(6, "0")}`,
     date: dateOnly(
       e.date || e.expenseDate || e.expense_date || e.created_at
     ),
     title: e.title || e.description || "",
     category: e.category || "Other",
-    paymentMode: e.paymentMode || e.payment_mode || "",
-    amount: Number(e.amount || 0)
+    payment: e.paymentMode || e.payment_mode || "",
+    amount: number(e.amount)
   };
 }
 
 async function fetchList(path, key, signal) {
+  const token = sessionStorage.getItem("me_token");
+
+  if (!token) {
+    throw new Error("Admin login required. Please login again.");
+  }
+
   const response = await fetch(`${API_URL}${path}`, {
     signal,
+    cache: "no-store",
     headers: {
-      Accept: "application/json"
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`
     }
   });
 
-  let data;
-
-  try {
-    data = await response.json();
-  } catch {
-    throw new Error(`Invalid response from ${path}`);
-  }
+  const data = await response.json();
 
   if (!response.ok || data.success === false) {
-    throw new Error(data.message || `Unable to load ${key}`);
+    throw new Error(data.message || "Unable to load reports");
   }
 
-  const list = Array.isArray(data)
+  const rows = Array.isArray(data)
     ? data
-    : Array.isArray(data[key])
-      ? data[key]
-      : Array.isArray(data.data)
-        ? data.data
-        : null;
+    : data[key] ?? data.data;
 
-  if (!list) {
-    throw new Error(`Unexpected ${key} response`);
+  if (!Array.isArray(rows)) {
+    throw new Error(`Invalid ${key} response`);
   }
 
-  return list;
+  return rows;
 }
 
-function csvDownload(filename, headers, rows) {
-  const escapeCell = (value) => {
+function exportCSV(filename, headers, rows) {
+  const escape = (value) => {
     let text = String(value ?? "");
 
-    if (/^\s*[=+\-@]/.test(text)) {
+    if (/^[\s]*[=+\-@]/.test(text)) {
       text = "'" + text;
     }
 
@@ -160,84 +135,131 @@ function csvDownload(filename, headers, rows) {
   };
 
   const csv = [headers, ...rows]
-    .map((row) => row.map(escapeCell).join(","))
+    .map(row => row.map(escape).join(","))
     .join("\r\n");
 
-  const blob = new Blob(["\uFEFF", csv], {
-    type: "text/csv;charset=utf-8"
-  });
+  const url = URL.createObjectURL(
+    new Blob(["\uFEFF", csv], {
+      type: "text/csv;charset=utf-8"
+    })
+  );
 
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = filename;
-
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
 
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function groupRows(rows, key) {
+  const map = new Map();
+
+  rows.forEach(row => {
+    const name = row[key] || "Unknown";
+
+    const item = map.get(name) || {
+      name, total: 0, delivered: 0, charge: 0, cod: 0
+    };
+
+    item.total += 1;
+    item.delivered += row.status === "Delivered" ? 1 : 0;
+    item.charge += row.charge;
+    item.cod += row.cod;
+
+    map.set(name, item);
+  });
+
+  return [...map.values()].sort((a, b) => b.total - a.total);
+}
+
+function Bars({ title, description, rows, format = String }) {
+  const max = Math.max(1, ...rows.map(r => r.value));
+
+  return (
+    <section className="me-reports-card">
+      <h3>{title}</h3>
+      <p>{description}</p>
+
+      {!rows.length && (
+        <div className="me-reports-no-data">
+          No records found.
+        </div>
+      )}
+
+      {rows.map(row => (
+        <div className="me-reports-bar-item" key={row.name}>
+          <div className="me-reports-bar-label">
+            <span>{row.name}</span>
+            <strong>{format(row.value)}</strong>
+          </div>
+
+          <div className="me-reports-bar-track">
+            <div style={{
+              width: `${Math.max(0, row.value / max * 100)}%`,
+              background: row.color || "#a66bff"
+            }} />
+          </div>
+        </div>
+      ))}
+    </section>
+  );
 }
 
 export default function Reports() {
   const [bookings, setBookings] = useState([]);
   const [expenses, setExpenses] = useState([]);
-
-  const [reportType, setReportType] = useState("overview");
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState(todayLocal());
-
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
 
-  const refresh = useCallback(() => {
-    setRefreshKey((value) => value + 1);
-  }, []);
+  const [type, setType] = useState("overview");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState(localDate());
+  const [courier, setCourier] = useState("");
+  const [client, setClient] = useState("");
+  const [status, setStatus] = useState("");
+  const [search, setSearch] = useState("");
+  const [groupBy, setGroupBy] = useState("month");
+  const [page, setPage] = useState(1);
+
+  const pageSize = 15;
 
   useEffect(() => {
     const controller = new AbortController();
 
-    async function loadReports() {
-      setLoading(true);
-      setError("");
+    setLoading(true);
+    setError("");
 
-      try {
-        const [bookingData, expenseData] = await Promise.all([
-          fetchList(
-            "/api/bookings",
-            "bookings",
-            controller.signal
-          ),
-          fetchList(
-            "/api/expenses",
-            "expenses",
-            controller.signal
-          )
-        ]);
-
+    Promise.all([
+      fetchList("/api/bookings", "bookings", controller.signal),
+      fetchList("/api/expenses", "expenses", controller.signal)
+    ])
+      .then(([b, e]) => {
         if (controller.signal.aborted) return;
 
-        setBookings(bookingData.map(normalizeBooking));
-        setExpenses(expenseData.map(normalizeExpense));
-      } catch (err) {
-        if (controller.signal.aborted) return;
-
-        setError(err.message || "Unable to load reports");
-      } finally {
+        setBookings(b.map(normalizeBooking));
+        setExpenses(e.map(normalizeExpense));
+      })
+      .catch(err => {
+        if (!controller.signal.aborted) {
+          setError(err.message);
+        }
+      })
+      .finally(() => {
         if (!controller.signal.aborted) {
           setLoading(false);
         }
-      }
-    }
-
-    loadReports();
+      });
 
     return () => controller.abort();
   }, [refreshKey]);
 
   useEffect(() => {
+    const refresh = () => setRefreshKey(v => v + 1);
+
     window.addEventListener("bookingsUpdated", refresh);
     window.addEventListener("expensesUpdated", refresh);
 
@@ -245,572 +267,543 @@ export default function Reports() {
       window.removeEventListener("bookingsUpdated", refresh);
       window.removeEventListener("expensesUpdated", refresh);
     };
-  }, [refresh]);
+  }, []);
 
-  const filteredBookings = useMemo(() => {
-    return bookings.filter((booking) => {
-      const date = booking.bookingDate;
+  useEffect(() => {
+    setPage(1);
+  }, [type, from, to, courier, client, status, search, refreshKey]);
 
-      if (!date) return false;
-      if (startDate && date < startDate) return false;
-      if (endDate && date > endDate) return false;
+  const couriers = [...new Set(bookings.map(b => b.courier))].sort();
+  const clients = [...new Set(bookings.map(b => b.client))].sort();
+  const statuses = [...new Set(bookings.map(b => b.status))].sort();
 
-      return true;
-    });
-  }, [bookings, startDate, endDate]);
+  const invalidDates = Boolean(from && to && from > to);
 
-  const filteredExpenses = useMemo(() => {
-    return expenses.filter((expense) => {
-      const date = expense.date;
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
 
-      if (!date) return false;
-      if (startDate && date < startDate) return false;
-      if (endDate && date > endDate) return false;
+    return bookings.filter(b =>
+      b.date &&
+      (!from || b.date >= from) &&
+      (!to || b.date <= to) &&
+      (!courier || b.courier === courier) &&
+      (!client || b.client === client) &&
+      (!status || b.status === status) &&
+      (!q || [
+        b.awb, b.sender, b.receiver, b.origin,
+        b.destination, b.client, b.courier
+      ].join(" ").toLowerCase().includes(q))
+    );
+  }, [bookings, from, to, courier, client, status, search]);
 
-      return true;
-    });
-  }, [expenses, startDate, endDate]);
+  const expenseRows = useMemo(() =>
+    expenses.filter(e =>
+      e.date &&
+      (!from || e.date >= from) &&
+      (!to || e.date <= to)
+    ).sort((a, b) => b.date.localeCompare(a.date)),
+    [expenses, from, to]
+  );
+
+  const scoped = Boolean(courier || client || status || search.trim());
 
   const stats = useMemo(() => {
-    const total = filteredBookings.length;
-
-    const pending = filteredBookings.filter(
-      (b) => b.status === "Pending"
-    ).length;
-
-    const transit = filteredBookings.filter(
-      (b) => b.status === "In Transit"
-    ).length;
-
-    const delivered = filteredBookings.filter(
-      (b) => b.status === "Delivered"
-    ).length;
-
-    const revenue = filteredBookings.reduce(
-      (sum, b) => sum + b.shippingCharge,
-      0
-    );
-
-    const expenseTotal = filteredExpenses.reduce(
-      (sum, e) => sum + e.amount,
-      0
-    );
+    const total = filtered.length;
+    const delivered = filtered.filter(b => b.status === "Delivered").length;
 
     return {
       total,
-      pending,
-      transit,
       delivered,
-      revenue,
-      expenseTotal,
-      balance: revenue - expenseTotal,
-      deliveryRate: total
-        ? ((delivered / total) * 100).toFixed(1)
-        : "0.0"
+      pending: filtered.filter(b => b.status === "Pending").length,
+      transit: filtered.filter(b => b.status === "In Transit").length,
+      charges: filtered.reduce((s, b) => s + b.charge, 0),
+      expenses: expenseRows.reduce((s, e) => s + e.amount, 0),
+      cod: filtered.reduce((s, b) => s + b.cod, 0),
+      rate: total ? (delivered / total * 100).toFixed(1) : "0.0"
     };
-  }, [filteredBookings, filteredExpenses]);
+  }, [filtered, expenseRows]);
 
-  const statusData = [
-    {
-      name: "Pending",
-      count: stats.pending,
-      color: "#f4b740"
-    },
-    {
-      name: "In Transit",
-      count: stats.transit,
-      color: "#4d91df"
-    },
-    {
-      name: "Delivered",
-      count: stats.delivered,
-      color: "#0e9f79"
+  const statusRows = statuses.map(name => ({
+    name,
+    value: filtered.filter(b => b.status === name).length,
+    color: name === "Delivered" ? "#34d399" :
+      name === "In Transit" ? "#60a5fa" : "#f5b942"
+  }));
+
+  const expenseCategories = useMemo(() => {
+    const map = new Map();
+
+    expenseRows.forEach(e =>
+      map.set(e.category, (map.get(e.category) || 0) + e.amount)
+    );
+
+    return [...map].map(([name, value]) => ({
+      name, value, color: "#f5b942"
+    })).sort((a, b) => b.value - a.value);
+  }, [expenseRows]);
+
+  const trends = useMemo(() => {
+    const map = new Map();
+
+    function period(value) {
+      if (groupBy === "day") return value;
+      if (groupBy === "year") return value.slice(0, 4);
+
+      if (groupBy === "week") {
+        const d = new Date(value + "T00:00:00Z");
+        d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7);
+        return d.toISOString().slice(0, 10);
+      }
+
+      return value.slice(0, 7);
     }
-  ];
 
-  const categoryData = useMemo(() => {
-    const totals = {};
-
-    filteredExpenses.forEach((expense) => {
-      const category = expense.category || "Other";
-
-      totals[category] =
-        (totals[category] || 0) + expense.amount;
+    filtered.forEach(b => {
+      const name = period(b.date);
+      map.set(name, (map.get(name) || 0) + 1);
     });
 
-    return Object.entries(totals)
-      .map(([name, amount]) => ({ name, amount }))
-      .sort((a, b) => b.amount - a.amount);
-  }, [filteredExpenses]);
+    return [...map].sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([name, value]) => ({ name, value }));
+  }, [filtered, groupBy]);
 
-  const maxCategory = Math.max(
-    1,
-    ...categoryData.map((item) => item.amount)
+  const courierRows = groupRows(filtered, "courier");
+  const clientRows = groupRows(filtered, "client");
+
+  const reportRows = filtered.filter(b =>
+    type === "delivery" ? b.status === "Delivered" :
+    type === "cod" ? b.cod > 0 || b.payment.toLowerCase() === "cod" :
+    true
+  ).sort((a, b) => b.date.localeCompare(a.date));
+
+  const isGroup = type === "courier" || type === "client";
+
+  const detailRows = type === "expenses" ? expenseRows :
+    type === "courier" ? courierRows :
+    type === "client" ? clientRows : reportRows;
+
+  const pages = Math.max(1, Math.ceil(detailRows.length / pageSize));
+  const currentPage = Math.min(page, pages);
+
+  const visible = detailRows.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
   );
 
-  const reportBookings = useMemo(() => {
-    const selected =
-      reportType === "delivery"
-        ? filteredBookings.filter(
-            (b) => b.status === "Delivered"
-          )
-        : filteredBookings;
+  function setPeriod(period) {
+    const now = new Date();
+    const start = new Date(now);
 
-    return [...selected].sort((a, b) =>
-      b.bookingDate.localeCompare(a.bookingDate)
-    );
-  }, [filteredBookings, reportType]);
-
-  const visibleBookings = reportBookings.slice(0, 10);
-
-  const visibleExpenses = [...filteredExpenses]
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, 10);
-
-  function exportReport() {
-    if (loading || error) {
-      alert("Please wait for report data to load.");
+    if (period === "all") {
+      setFrom("");
+      setTo(localDate(now));
       return;
     }
 
-    if (reportType === "expenses") {
-      csvDownload(
-        "mumbai-express-expense-report.csv",
-        [
-          "Date",
-          "Expense ID",
-          "Title",
-          "Category",
-          "Amount",
-          "Payment"
-        ],
-        filteredExpenses.map((e) => [
-          e.date,
-          e.expenseId,
-          e.title,
-          e.category,
-          e.amount,
-          e.paymentMode
+    if (period === "week") {
+      start.setDate(now.getDate() - (now.getDay() + 6) % 7);
+    }
+
+    if (period === "month") start.setDate(1);
+    if (period === "year") start.setMonth(0, 1);
+
+    setFrom(localDate(start));
+    setTo(localDate(now));
+  }
+
+  function reset() {
+    setFrom("");
+    setTo(localDate());
+    setCourier("");
+    setClient("");
+    setStatus("");
+    setSearch("");
+    setType("overview");
+    setGroupBy("month");
+  }
+
+  function download() {
+    if (loading || error || invalidDates) return;
+
+    const filename = `mumbai-express-${type}-report.csv`;
+
+    if (type === "overview") {
+      exportCSV(filename, ["Metric", "Value"], [
+        ["From", from || "All dates"],
+        ["To", to || "All dates"],
+        ["Courier", courier || "All"],
+        ["Client", client || "All"],
+        ["Status", status || "All"],
+        ["Search", search],
+        ["Bookings", stats.total],
+        ["Pending", stats.pending],
+        ["In Transit", stats.transit],
+        ["Delivered", stats.delivered],
+        ["Delivery Rate (%)", stats.rate],
+        ["Recorded Shipping Charges", stats.charges],
+        ["All Period Expenses", stats.expenses],
+        ["Charges Minus Expenses", scoped ? "Not applicable" : stats.charges - stats.expenses],
+        ["Declared COD", stats.cod]
+      ]);
+      return;
+    }
+
+    if (type === "expenses") {
+      exportCSV(filename,
+        ["Date", "Title", "Category", "Payment", "Amount"],
+        expenseRows.map(e => [
+          e.date, e.title, e.category, e.payment, e.amount
         ])
       );
-
       return;
     }
 
-    if (reportType === "overview") {
-      csvDownload(
-        "mumbai-express-summary-report.csv",
-        ["Metric", "Value"],
-        [
-          ["Total Bookings", stats.total],
-          ["Pending", stats.pending],
-          ["In Transit", stats.transit],
-          ["Delivered", stats.delivered],
-          ["Delivery Rate (%)", stats.deliveryRate],
-          ["Recorded Shipping Charges", stats.revenue],
-          ["Recorded Expenses", stats.expenseTotal],
-          ["Charges Minus Expenses", stats.balance]
-        ]
+    if (isGroup) {
+      exportCSV(filename,
+        ["Name", "Bookings", "Delivered", "Shipping Charges", "Declared COD"],
+        detailRows.map(r => [
+          r.name, r.total, r.delivered, r.charge, r.cod
+        ])
       );
-
       return;
     }
 
-    csvDownload(
-      reportType === "delivery"
-        ? "mumbai-express-delivery-report.csv"
-        : "mumbai-express-booking-report.csv",
+    exportCSV(filename,
       [
-        "AWB",
-        "Date",
-        "Sender",
-        "Receiver",
-        "From",
-        "To",
-        "Status",
-        "Weight",
-        "Shipping Charge"
+        "AWB", "Date", "Client", "Courier", "Sender",
+        "Receiver", "Origin", "Destination", "Status",
+        "Weight", "Shipping Charge", "Payment Mode", "Declared COD"
       ],
-      reportBookings.map((b) => [
-        b.awb || b.bookingId,
-        b.bookingDate,
-        b.senderName,
-        b.receiverName,
-        b.senderCity,
-        b.receiverCity,
-        b.status,
-        b.weight,
-        b.shippingCharge
+      reportRows.map(b => [
+        b.awb, b.date, b.client, b.courier, b.sender,
+        b.receiver, b.origin, b.destination, b.status,
+        b.weight, b.charge, b.payment, b.cod
       ])
     );
   }
 
+  const cards = [
+    ["Total Bookings", stats.total, Package],
+    ["Pending", stats.pending, CalendarDays],
+    ["In Transit", stats.transit, Truck],
+    ["Delivered", stats.delivered, CheckCircle2],
+    ["Shipping Charges", money(stats.charges), IndianRupee],
+    ["All Period Expenses", money(stats.expenses), Wallet],
+    ["Charges - Expenses", scoped ? "N/A" : money(stats.charges - stats.expenses), BarChart3],
+    ["Declared COD", money(stats.cod), Wallet],
+    ["Delivery Rate", stats.rate + "%", CheckCircle2]
+  ];
+
   return (
-    <div className="me-reports-page">
+    <div className="me-reports-page me-advanced-reports">
+
       <div className="me-reports-heading">
         <div>
+          <span className="me-rp-eyebrow">BUSINESS INTELLIGENCE</span>
           <h2>Reports & Analytics</h2>
-          <p>
-            Business performance and shipment reports
-          </p>
+          <p>Mumbai Express shipment and financial insights</p>
         </div>
 
-        <button
-          type="button"
-          className="me-reports-primary"
-          onClick={exportReport}
-          disabled={loading || Boolean(error)}
-        >
-          <Download size={17} />
-          Export Report
-        </button>
+        <div className="me-rp-actions">
+          <button className="me-reports-reset"
+            disabled={loading || !!error || invalidDates}
+            onClick={() => window.print()}>
+            <Printer size={17} /> Print / PDF
+          </button>
+
+          <button className="me-reports-primary"
+            disabled={loading || !!error || invalidDates}
+            onClick={download}>
+            <Download size={17} /> Export CSV
+          </button>
+        </div>
       </div>
 
       <div className="me-reports-filter-card">
         <div className="me-reports-filter-title">
-          <CalendarDays size={19} />
-          Report Filters
+          <CalendarDays size={19} /> Advanced Report Filters
+        </div>
+
+        <div className="me-rp-actions me-rp-periods">
+          {[
+            ["all", "All Time"], ["today", "Today"],
+            ["week", "This Week"], ["month", "This Month"],
+            ["year", "This Year"]
+          ].map(([value, label]) => (
+            <button key={value}
+              className="me-reports-reset"
+              onClick={() => setPeriod(value)}>
+              {label}
+            </button>
+          ))}
         </div>
 
         <div className="me-reports-filters">
           <label>
             Report Type
-            <select
-              value={reportType}
-              onChange={(e) =>
-                setReportType(e.target.value)
-              }
-            >
-              <option value="overview">Overview</option>
-              <option value="bookings">
-                Booking Report
-              </option>
-              <option value="delivery">
-                Delivery Report
-              </option>
-              <option value="expenses">
-                Expense Report
-              </option>
+            <select value={type} onChange={e => setType(e.target.value)}>
+              <option value="overview">Business Overview</option>
+              <option value="bookings">Booking Report</option>
+              <option value="delivery">Delivery Report</option>
+              <option value="courier">Courier Report</option>
+              <option value="client">Client Report</option>
+              <option value="expenses">Expense Report</option>
+              <option value="cod">COD Shipment Report</option>
             </select>
           </label>
 
           <label>
             From Date
-            <input
-              type="date"
-              value={startDate}
-              max={endDate || undefined}
-              onChange={(e) =>
-                setStartDate(e.target.value)
-              }
-            />
+            <input type="date" value={from}
+              max={to || undefined}
+              onChange={e => setFrom(e.target.value)} />
           </label>
 
           <label>
             To Date
-            <input
-              type="date"
-              value={endDate}
-              min={startDate || undefined}
-              onChange={(e) =>
-                setEndDate(e.target.value)
-              }
-            />
+            <input type="date" value={to}
+              min={from || undefined}
+              onChange={e => setTo(e.target.value)} />
           </label>
 
-          <button
-            type="button"
-            className="me-reports-reset"
-            onClick={() => {
-              setStartDate("");
-              setEndDate(todayLocal());
-              setReportType("overview");
-            }}
-          >
-            <RotateCcw size={16} />
-            Reset
+          <label>
+            Courier Partner
+            <select value={courier} onChange={e => setCourier(e.target.value)}>
+              <option value="">All Couriers</option>
+              {couriers.map(c => <option key={c}>{c}</option>)}
+            </select>
+          </label>
+
+          <label>
+            Client
+            <select value={client} onChange={e => setClient(e.target.value)}>
+              <option value="">All Clients</option>
+              {clients.map(c => <option key={c}>{c}</option>)}
+            </select>
+          </label>
+
+          <label>
+            Shipment Status
+            <select value={status} onChange={e => setStatus(e.target.value)}>
+              <option value="">All Statuses</option>
+              {statuses.map(s => <option key={s}>{s}</option>)}
+            </select>
+          </label>
+
+          <label>
+            Search Shipments
+            <input value={search}
+              placeholder="AWB, client, receiver..."
+              onChange={e => setSearch(e.target.value)} />
+          </label>
+
+          <button className="me-reports-reset" onClick={reset}>
+            <RotateCcw size={16} /> Reset
           </button>
 
-          <button
-            type="button"
-            className="me-reports-reset"
-            onClick={refresh}
-            disabled={loading}
-          >
-            <RefreshCcw size={16} />
-            Refresh
+          <button className="me-reports-reset" disabled={loading}
+            onClick={() => setRefreshKey(v => v + 1)}>
+            <RefreshCcw size={16} /> Refresh
           </button>
         </div>
       </div>
 
-      {loading && (
-        <p role="status">
-          Loading reports from Mumbai Express database...
-        </p>
-      )}
+      {loading && <p role="status">Loading reports...</p>}
 
       {error && (
-        <div
-          role="alert"
-          style={{
-            padding: 16,
-            marginBottom: 20,
-            background: "#fff1f0",
-            color: "#b42318",
-            borderRadius: 10
-          }}
-        >
+        <div className="me-reports-error" role="alert">
           <strong>Unable to load reports</strong>
           <p>{error}</p>
-          <button type="button" onClick={refresh}>
+          <button onClick={() => setRefreshKey(v => v + 1)}>
             Retry
           </button>
         </div>
       )}
 
-      {!loading && !error && (
-        <>
-          <div className="me-reports-stats">
-            {[
-              {
-                title: "Total Bookings",
-                value: stats.total,
-                icon: Package
-              },
-              {
-                title: "In Transit",
-                value: stats.transit,
-                icon: Truck
-              },
-              {
-                title: "Delivered",
-                value: stats.delivered,
-                icon: CheckCircle2
-              },
-              {
-                title: "Shipping Charges",
-                value: money(stats.revenue),
-                icon: IndianRupee
-              },
-              {
-                title: "Expenses",
-                value: money(stats.expenseTotal),
-                icon: Wallet
-              },
-              {
-                title: "Charges - Expenses",
-                value: money(stats.balance),
-                icon: BarChart3
-              }
-            ].map((item) => {
-              const Icon = item.icon;
+      {invalidDates && (
+        <div className="me-reports-error">
+          From Date cannot be after To Date.
+        </div>
+      )}
 
-              return (
-                <div
-                  className="me-reports-stat"
-                  key={item.title}
-                >
-                  <div className="me-reports-stat-top">
-                    <span>{item.title}</span>
-                    <Icon size={20} />
-                  </div>
-                  <strong>{item.value}</strong>
+      {!loading && !error && !invalidDates && (
+        <>
+          <p className="me-reports-disclaimer">
+            Reporting period: {from || "All dates"} to {to || "All dates"}.
+            Shipment filters apply to booking metrics.
+            Expenses use date filters only.
+          </p>
+
+          <div className="me-reports-stats">
+            {cards.map(([title, value, Icon]) => (
+              <div className="me-reports-stat" key={title}>
+                <div className="me-reports-stat-top">
+                  <span>{title}</span>
+                  <Icon size={20} />
                 </div>
-              );
-            })}
+                <strong>{value}</strong>
+              </div>
+            ))}
           </div>
+
+          <section className="me-reports-card me-rp-trend">
+            <div className="me-rp-section-heading">
+              <div>
+                <h3>Booking Performance</h3>
+                <p>Shipment volume by booking date</p>
+              </div>
+
+              <select value={groupBy}
+                onChange={e => setGroupBy(e.target.value)}>
+                <option value="day">Daily</option>
+                <option value="week">Weekly</option>
+                <option value="month">Monthly</option>
+                <option value="year">Yearly</option>
+              </select>
+            </div>
+
+            <div className="me-rp-chart-scroll">
+              {!trends.length && <p>No booking data.</p>}
+
+              {trends.map(item => (
+                <div className="me-rp-chart-column" key={item.name}>
+                  <strong>{item.value}</strong>
+                  <div className="me-rp-chart-track">
+                    <div style={{
+                      height: `${item.value / Math.max(
+                        1, ...trends.map(t => t.value)
+                      ) * 100}%`
+                    }} />
+                  </div>
+                  <small>{item.name}</small>
+                </div>
+              ))}
+            </div>
+          </section>
 
           <div className="me-reports-charts">
-            <section className="me-reports-card">
-              <h3>Shipment Status</h3>
-              <p>
-                Distribution of bookings by current status
-              </p>
+            <Bars title="Shipment Status"
+              description="Current status of selected bookings"
+              rows={statusRows} />
 
-              {statusData.map((item) => {
-                const percent = stats.total
-                  ? (item.count / stats.total) * 100
-                  : 0;
+            <Bars title="Expense Breakdown"
+              description="All recorded expenses in the selected period"
+              rows={expenseCategories} format={money} />
 
-                return (
-                  <div
-                    className="me-reports-bar-item"
-                    key={item.name}
-                  >
-                    <div className="me-reports-bar-label">
-                      <span>{item.name}</span>
-                      <strong>{item.count}</strong>
-                    </div>
+            <Bars title="Courier Performance"
+              description="Bookings by courier partner"
+              rows={courierRows.map(r => ({
+                name: r.name, value: r.total
+              }))} />
 
-                    <div className="me-reports-bar-track">
-                      <div
-                        style={{
-                          width: `${percent}%`,
-                          background: item.color
-                        }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-
-              <div className="me-reports-delivery-rate">
-                <span>Delivery Rate</span>
-                <strong>
-                  {stats.deliveryRate}%
-                </strong>
-              </div>
-            </section>
-
-            <section className="me-reports-card">
-              <h3>Expenses by Category</h3>
-              <p>Category-wise expense breakdown</p>
-
-              {categoryData.length === 0 ? (
-                <div className="me-reports-no-data">
-                  No expenses recorded in this period.
-                </div>
-              ) : (
-                categoryData.map((item) => (
-                  <div
-                    className="me-reports-bar-item"
-                    key={item.name}
-                  >
-                    <div className="me-reports-bar-label">
-                      <span>{item.name}</span>
-                      <strong>
-                        {money(item.amount)}
-                      </strong>
-                    </div>
-
-                    <div className="me-reports-bar-track">
-                      <div
-                        style={{
-                          width: `${
-                            (item.amount / maxCategory) * 100
-                          }%`,
-                          background: "#0e9f79"
-                        }}
-                      />
-                    </div>
-                  </div>
-                ))
-              )}
-            </section>
+            <Bars title="Client Performance"
+              description="Bookings by client account"
+              rows={clientRows.map(r => ({
+                name: r.name, value: r.total, color: "#60a5fa"
+              }))} />
           </div>
 
-          <div className="me-reports-card me-reports-table-card">
+          <section className="me-reports-card me-reports-table-card">
             <div className="me-reports-table-heading">
               <div>
-                <h3>
-                  {reportType === "expenses"
-                    ? "Expense Details"
-                    : reportType === "delivery"
-                      ? "Delivery Details"
-                      : "Recent Booking Details"}
-                </h3>
-                <p>
-                  Records matching the selected date range
-                </p>
+                <h3>{{
+                  overview: "Booking Details",
+                  bookings: "Booking Report",
+                  delivery: "Delivered Shipments",
+                  courier: "Courier Summary",
+                  client: "Client Summary",
+                  expenses: "Expense Records",
+                  cod: "COD Shipments"
+                }[type]}</h3>
+                <p>{detailRows.length} matching records</p>
               </div>
             </div>
 
             <div className="me-reports-table-wrap">
-              {reportType === "expenses" ? (
-                <table className="me-reports-table">
-                  <thead>
-                    <tr>
-                      <th>Date</th>
-                      <th>Expense</th>
-                      <th>Category</th>
-                      <th>Payment</th>
-                      <th>Amount</th>
+              <table className="me-reports-table">
+                <thead>
+                  <tr>
+                    {(type === "expenses"
+                      ? ["Date", "Expense", "Category", "Payment", "Amount"]
+                      : isGroup
+                      ? ["Name", "Bookings", "Delivered", "Charges", "Declared COD"]
+                      : ["AWB", "Date", "Client", "Courier", "Route", "Status", "Charge", "COD"]
+                    ).map(h => <th key={h}>{h}</th>)}
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {visible.map(r => (
+                    <tr key={r.id || r.name}>
+                      {type === "expenses" ? (
+                        <>
+                          <td>{r.date}</td>
+                          <td>{r.title}</td>
+                          <td>{r.category}</td>
+                          <td>{r.payment}</td>
+                          <td>{money(r.amount)}</td>
+                        </>
+                      ) : isGroup ? (
+                        <>
+                          <td>{r.name}</td>
+                          <td>{r.total}</td>
+                          <td>{r.delivered}</td>
+                          <td>{money(r.charge)}</td>
+                          <td>{money(r.cod)}</td>
+                        </>
+                      ) : (
+                        <>
+                          <td><strong>{r.awb}</strong></td>
+                          <td>{r.date}</td>
+                          <td>{r.client}</td>
+                          <td>{r.courier}</td>
+                          <td>{r.origin || "-"} to {r.destination || "-"}</td>
+                          <td>
+                            <span className="me-reports-status">{r.status}</span>
+                          </td>
+                          <td>{money(r.charge)}</td>
+                          <td>{money(r.cod)}</td>
+                        </>
+                      )}
                     </tr>
-                  </thead>
+                  ))}
 
-                  <tbody>
-                    {visibleExpenses.map((e) => (
-                      <tr key={e.id}>
-                        <td>{e.date}</td>
-                        <td>{e.title}</td>
-                        <td>{e.category}</td>
-                        <td>{e.paymentMode}</td>
-                        <td>{money(e.amount)}</td>
-                      </tr>
-                    ))}
-
-                    {visibleExpenses.length === 0 && (
-                      <tr>
-                        <td
-                          colSpan={5}
-                          className="me-reports-empty"
-                        >
-                          No expense records found.
-                        </td>
-                      </tr>
-                    )}
-                  </tbody>
-                </table>
-              ) : (
-                <table className="me-reports-table">
-                  <thead>
+                  {!visible.length && (
                     <tr>
-                      <th>AWB / Booking ID</th>
-                      <th>Date</th>
-                      <th>Sender</th>
-                      <th>Receiver</th>
-                      <th>Route</th>
-                      <th>Status</th>
-                      <th>Charge</th>
+                      <td colSpan={type === "expenses" || isGroup ? 5 : 8}
+                        className="me-reports-empty">
+                        No matching records found.
+                      </td>
                     </tr>
-                  </thead>
-
-                  <tbody>
-                    {visibleBookings.map((b) => (
-                      <tr key={b.id}>
-                        <td>
-                          <strong>
-                            {b.awb || b.bookingId}
-                          </strong>
-                        </td>
-                        <td>{b.bookingDate}</td>
-                        <td>{b.senderName || "—"}</td>
-                        <td>{b.receiverName || "—"}</td>
-                        <td>
-                          {b.senderCity || "—"} →{" "}
-                          {b.receiverCity || "—"}
-                        </td>
-                        <td>
-                          <span className="me-reports-status">
-                            {b.status}
-                          </span>
-                        </td>
-                        <td>
-                          {money(b.shippingCharge)}
-                        </td>
-                      </tr>
-                    ))}
-
-                    {visibleBookings.length === 0 && (
-                      <tr>
-                        <td
-                          colSpan={7}
-                          className="me-reports-empty"
-                        >
-                          No booking records found.
-                        </td>
-                      </tr>
-                    )}
-                  </tbody>
-                </table>
-              )}
+                  )}
+                </tbody>
+              </table>
             </div>
-          </div>
+
+            <div className="me-rp-pagination">
+              <button className="me-reports-reset"
+                disabled={currentPage <= 1}
+                onClick={() => setPage(currentPage - 1)}>
+                Previous
+              </button>
+
+              <span>Page {currentPage} of {pages}</span>
+
+              <button className="me-reports-reset"
+                disabled={currentPage >= pages}
+                onClick={() => setPage(currentPage + 1)}>
+                Next
+              </button>
+            </div>
+          </section>
 
           <p className="me-reports-disclaimer">
-            Shipping charges represent recorded booking
-            charges, not verified payments. Charges minus
-            expenses is not an accounting profit calculation.
+            Shipping charges are recorded booking charges, not verified
+            payments. Charges minus expenses is not accounting profit.
+            Declared COD is not collected or remitted COD.
+            Delivery reports use booking dates and current shipment status.
+            Print includes the currently displayed table page;
+            CSV includes all matching records.
           </p>
         </>
       )}

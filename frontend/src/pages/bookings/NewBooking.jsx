@@ -1,4 +1,37 @@
-﻿
+import {
+  getCouriers,
+  calculateCourierRate,
+  isPincodeServiceable,
+  COURIER_SERVICES
+} from "../../utils/courierStorage";
+
+import {
+  getAdministration
+} from "../../utils/administrationStorage";
+
+// SMART_MASTER_INTEGRATION
+function readMaster(key) {
+  try {
+    const rows = JSON.parse(localStorage.getItem(key) || "[]");
+
+    return Array.isArray(rows)
+      ? rows.filter(row => row.status !== "Inactive")
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function uniqueOptions(values) {
+  return [...new Set(values.filter(Boolean))];
+}
+
+function findMasterPin(pin) {
+  return readMaster("me_master_pincodes")
+    .find(row => String(row.pincode) === String(pin));
+}
+
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -16,7 +49,12 @@ import {
   fetchBookings
 } from "../../services/bookingApi";
 
+import { getAdvancedRate } from "../../utils/advancedCourierRates";
 import "./newBooking.css";
+
+const RUPEE = "\u20B9";
+const ARROW = "\u2192";
+const DASH = "\u2014";
 
 const steps = [
   "Sender & Receiver",
@@ -46,6 +84,7 @@ const initial = {
   receiverState: "",
   receiverPincode: "",
 
+  courierPartner: "",
   packageType: "Parcel",
   weight: "",
   length: "",
@@ -61,7 +100,13 @@ const initial = {
   remarks: ""
 };
 
-function Field({ label, name, form, update, ...props }) {
+function Field({
+  label,
+  name,
+  form,
+  update,
+  ...props
+}) {
   return (
     <label className="me-field">
       <span>{label}</span>
@@ -81,10 +126,131 @@ export default function NewBooking() {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState(initial);
   const [saving, setSaving] = useState(false);
+  const [branches, setBranches] = useState([]);
+  const [couriers, setCouriers] = useState(getCouriers);
+  const [masterVersion, setMasterVersion] = useState(0);
+  const [branchError, setBranchError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadBranches() {
+      try {
+        const data = await getAdministration();
+
+        if (active) {
+          setBranches(
+            (data.branches || []).filter(
+              row => row.status === "Active"
+            )
+          );
+          setBranchError("");
+        }
+      } catch (error) {
+        if (active) {
+          setBranchError(error.message);
+        }
+      }
+    }
+
+    function refreshMasters() {
+      setCouriers(getCouriers());
+      setMasterVersion(value => value + 1);
+    }
+
+    loadBranches();
+
+    window.addEventListener("administrationUpdated", loadBranches);
+    window.addEventListener("couriersUpdated", refreshMasters);
+    window.addEventListener("storage", refreshMasters);
+    window.addEventListener("focus", refreshMasters);
+
+    return () => {
+      active = false;
+
+      window.removeEventListener("administrationUpdated", loadBranches);
+      window.removeEventListener("couriersUpdated", refreshMasters);
+      window.removeEventListener("storage", refreshMasters);
+      window.removeEventListener("focus", refreshMasters);
+    };
+  }, []);
+
+  const activeCouriers = couriers.filter(
+    row => row.status === "Active"
+  );
+
+  const selectedCourier = activeCouriers.find(
+    row => row.name === form.courierPartner
+  );
+
+  const branchOptions = uniqueOptions([
+    form.branch,
+    ...branches.map(row => row.name)
+  ]);
+
+  const packageOptions = uniqueOptions([
+    "Parcel", "Document", "Box", "Other",
+    ...readMaster("me_master_package_types")
+      .map(row => row.name)
+  ]);
+
+  const serviceOptions = uniqueOptions([
+    "Surface", "Express", "Air",
+    ...COURIER_SERVICES
+  ]);
+
+  const paymentOptions = uniqueOptions([
+    "Prepaid", "COD",
+    ...readMaster("me_master_payment_modes")
+      .map(row => row.type === "COD" ? "COD" : row.name)
+  ]);
+
+  const advancedEstimate = selectedCourier &&
+    selectedCourier.serviceType === form.serviceType
+    ? getAdvancedRate(
+        selectedCourier,
+        form.weight,
+        form.receiverPincode
+      )
+    : null;
+
+  const estimatedRate =
+    advancedEstimate?.coverage === "Not Serviceable"
+      ? null
+      : advancedEstimate?.amount ?? null;
+
+  const destinationPin = findMasterPin(
+    form.receiverPincode
+  );
+
+  function applyCourierRate() {
+    if (
+      estimatedRate === null ||
+      !Number.isFinite(estimatedRate) ||
+      estimatedRate < 0
+    ) {
+      alert("Select a courier and enter valid weight.");
+      return;
+    }
+
+    setForm(old => ({
+      ...old,
+      shippingCharge: String(estimatedRate)
+    }));
+  }
+
+
   const [recent, setRecent] = useState([]);
   const [loadingRecent, setLoadingRecent] = useState(true);
   const [recentError, setRecentError] = useState("");
   const [recentSearch, setRecentSearch] = useState("");
+
+  const [pinStatus, setPinStatus] = useState({
+    sender: "",
+    receiver: ""
+  });
+
+  // LOAD RECENT BOOKINGS
 
   useEffect(() => {
     let active = true;
@@ -94,13 +260,16 @@ export default function NewBooking() {
         const bookings = await fetchBookings();
 
         if (active) {
-          setRecent(Array.isArray(bookings) ? bookings : []);
+          setRecent(
+            Array.isArray(bookings) ? bookings : []
+          );
           setRecentError("");
         }
       } catch (error) {
         if (active) {
           setRecentError(
-            error.message || "Could not load recent bookings."
+            error.message ||
+              "Could not load recent bookings."
           );
         }
       } finally {
@@ -117,6 +286,8 @@ export default function NewBooking() {
     };
   }, []);
 
+  // UPDATE FORM
+
   function update(e) {
     const { name, value } = e.target;
 
@@ -126,10 +297,7 @@ export default function NewBooking() {
     }));
   }
 
-  const [pinStatus, setPinStatus] = useState({
-    sender: "",
-    receiver: ""
-  });
+  // PINCODE AUTO LOOKUP
 
   useEffect(() => {
     const controllers = [];
@@ -139,7 +307,10 @@ export default function NewBooking() {
       const pin = form[`${person}Pincode`];
 
       if (!/^[1-9]\d{5}$/.test(pin)) {
-        setPinStatus(old => ({ ...old, [person]: "" }));
+        setPinStatus((old) => ({
+          ...old,
+          [person]: ""
+        }));
         continue;
       }
 
@@ -147,12 +318,39 @@ export default function NewBooking() {
       controllers.push(controller);
 
       const timer = setTimeout(async () => {
-        setPinStatus(old => ({
+        setPinStatus((old) => ({
           ...old,
           [person]: "Looking up PIN..."
         }));
 
         try {
+          const masterPin = findMasterPin(pin);
+
+          if (masterPin?.city && masterPin?.state) {
+            if (controller.signal.aborted) return;
+
+            setForm(old => {
+              if (old[`${person}Pincode`] !== pin) {
+                return old;
+              }
+
+              return {
+                ...old,
+                [`${person}City`]: masterPin.city,
+                [`${person}State`]: masterPin.state
+              };
+            });
+
+            setPinStatus(old => ({
+              ...old,
+              [person]: masterPin.zone
+                ? `Master location found - ${masterPin.zone}`
+                : "Master location found"
+            }));
+
+            return;
+          }
+
           const response = await fetch(
             `https://api.postalpincode.in/pincode/${pin}`,
             { signal: controller.signal }
@@ -173,13 +371,28 @@ export default function NewBooking() {
           }
 
           const office = result.PostOffice[0];
-          const city = office.District || office.Block || office.Name;
+
+          const city =
+            office.District ||
+            office.Block ||
+            office.Name;
+
           const state = office.State;
 
-          if (!city || !state || controller.signal.aborted) return;
+          if (
+            !city ||
+            !state ||
+            controller.signal.aborted
+          ) {
+            return;
+          }
 
-          setForm(old => {
-            if (old[`${person}Pincode`] !== pin) return old;
+          setForm((old) => {
+            if (
+              old[`${person}Pincode`] !== pin
+            ) {
+              return old;
+            }
 
             return {
               ...old,
@@ -188,16 +401,17 @@ export default function NewBooking() {
             };
           });
 
-          setPinStatus(old => ({
+          setPinStatus((old) => ({
             ...old,
             [person]: "Location found"
           }));
         } catch (error) {
           if (controller.signal.aborted) return;
 
-          setPinStatus(old => ({
+          setPinStatus((old) => ({
             ...old,
-            [person]: error.message || "Lookup failed"
+            [person]:
+              error.message || "Lookup failed"
           }));
         }
       }, 450);
@@ -207,12 +421,20 @@ export default function NewBooking() {
 
     return () => {
       timers.forEach(clearTimeout);
-      controllers.forEach(c => c.abort());
+      controllers.forEach((c) => c.abort());
     };
-  }, [form.senderPincode, form.receiverPincode]);
+  }, [
+    form.senderPincode,
+    form.receiverPincode
+  ]);
 
-  const validPhone = (value) => /^\d{10}$/.test(value);
-  const validPin = (value) => /^\d{6}$/.test(value);
+  // VALIDATION
+
+  const validPhone = (value) =>
+    /^\d{10}$/.test(value);
+
+  const validPin = (value) =>
+    /^[1-9]\d{5}$/.test(value);
 
   function validateStep() {
     if (step === 0) {
@@ -233,10 +455,13 @@ export default function NewBooking() {
 
       if (
         required.some(
-          (key) => !String(form[key] || "").trim()
+          (key) =>
+            !String(form[key] || "").trim()
         )
       ) {
-        alert("Please complete all sender and receiver details.");
+        alert(
+          "Please complete all sender and receiver details."
+        );
         return false;
       }
 
@@ -244,7 +469,9 @@ export default function NewBooking() {
         !validPhone(form.senderPhone) ||
         !validPhone(form.receiverPhone)
       ) {
-        alert("Enter valid 10-digit mobile numbers.");
+        alert(
+          "Enter valid 10-digit mobile numbers."
+        );
         return false;
       }
 
@@ -252,7 +479,9 @@ export default function NewBooking() {
         !validPin(form.senderPincode) ||
         !validPin(form.receiverPincode)
       ) {
-        alert("Enter valid 6-digit pincodes.");
+        alert(
+          "Enter valid 6-digit pincodes."
+        );
         return false;
       }
     }
@@ -264,7 +493,9 @@ export default function NewBooking() {
         !Number.isInteger(Number(form.pieces)) ||
         Number(form.pieces) < 1
       ) {
-        alert("Enter valid parcel weight and pieces.");
+        alert(
+          "Enter valid parcel weight and pieces."
+        );
         return false;
       }
 
@@ -279,11 +510,15 @@ export default function NewBooking() {
         optionalNumbers.some(
           (key) =>
             form[key] !== "" &&
-            (!Number.isFinite(Number(form[key])) ||
-              Number(form[key]) < 0)
+            (
+              !Number.isFinite(Number(form[key])) ||
+              Number(form[key]) < 0
+            )
         )
       ) {
-        alert("Enter valid shipment measurements and value.");
+        alert(
+          "Enter valid shipment measurements and value."
+        );
         return false;
       }
     }
@@ -291,20 +526,30 @@ export default function NewBooking() {
     if (step === 2) {
       if (
         form.shippingCharge === "" ||
-        !Number.isFinite(Number(form.shippingCharge)) ||
+        !Number.isFinite(
+          Number(form.shippingCharge)
+        ) ||
         Number(form.shippingCharge) < 0
       ) {
-        alert("Enter a valid shipping charge.");
+        alert(
+          "Enter a valid shipping charge."
+        );
         return false;
       }
 
       if (
         form.paymentMode === "COD" &&
-        (form.codAmount === "" ||
-          !Number.isFinite(Number(form.codAmount)) ||
-          Number(form.codAmount) < 0)
+        (
+          form.codAmount === "" ||
+          !Number.isFinite(
+            Number(form.codAmount)
+          ) ||
+          Number(form.codAmount) < 0
+        )
       ) {
-        alert("Enter a valid COD amount.");
+        alert(
+          "Enter a valid COD amount."
+        );
         return false;
       }
     }
@@ -314,9 +559,13 @@ export default function NewBooking() {
 
   function next() {
     if (validateStep()) {
-      setStep((current) => Math.min(current + 1, 3));
+      setStep((current) =>
+        Math.min(current + 1, 3)
+      );
     }
   }
+
+  // CREATE BOOKING
 
   async function save() {
     if (saving || !validateStep()) return;
@@ -331,8 +580,10 @@ export default function NewBooking() {
         length: Number(form.length) || 0,
         width: Number(form.width) || 0,
         height: Number(form.height) || 0,
-        declaredValue: Number(form.declaredValue) || 0,
-        shippingCharge: Number(form.shippingCharge),
+        declaredValue:
+          Number(form.declaredValue) || 0,
+        shippingCharge:
+          Number(form.shippingCharge),
         codAmount:
           form.paymentMode === "COD"
             ? Number(form.codAmount)
@@ -342,7 +593,9 @@ export default function NewBooking() {
       const booking = await createBookingAPI(payload);
 
       if (!booking?.awb) {
-        throw new Error("Booking saved, but AWB was not returned.");
+        throw new Error(
+          "Booking saved, but AWB was not returned."
+        );
       }
 
       alert(
@@ -351,19 +604,26 @@ export default function NewBooking() {
 
       navigate("/bookings");
     } catch (error) {
-      console.error("BOOKING SAVE ERROR:", error);
+      console.error(
+        "BOOKING SAVE ERROR:",
+        error
+      );
 
       alert(
-        error.message || "Booking could not be saved."
+        error.message ||
+          "Booking could not be saved."
       );
     } finally {
       setSaving(false);
     }
   }
 
+  // FILTER RECENT BOOKINGS
+
   const filteredRecent = recent
     .filter((booking) => {
-      const query = recentSearch.trim().toLowerCase();
+      const query =
+        recentSearch.trim().toLowerCase();
 
       return [
         booking.bookingId,
@@ -371,17 +631,24 @@ export default function NewBooking() {
         booking.senderName,
         booking.receiverName
       ].some((value) =>
-        String(value || "").toLowerCase().includes(query)
+        String(value || "")
+          .toLowerCase()
+          .includes(query)
       );
     })
     .slice(0, 6);
 
   return (
     <div className="me-booking-page">
+
+      {/* PAGE HEADING */}
+
       <div className="me-page-heading">
         <div>
           <h2>New Booking</h2>
-          <p>Create and manage courier shipments</p>
+          <p>
+            Create and manage courier shipments
+          </p>
         </div>
 
         <button
@@ -393,17 +660,26 @@ export default function NewBooking() {
         </button>
       </div>
 
+      {/* WELCOME BANNER */}
+
       <div className="me-welcome">
         <div>
-          <strong>Create a New Shipment</strong>
+          <strong>
+            Create a New Shipment
+          </strong>
+
           <p>
-            Fill the four steps below â€” sender & receiver,
-            shipment, charges, then notes.
+            Fill the four steps below
+            {" "}{DASH}{" "}
+            sender & receiver, shipment,
+            charges, then notes.
           </p>
         </div>
 
         <Package size={32} />
       </div>
+
+      {/* BOOKING STEPS */}
 
       <div className="me-steps">
         {steps.map((item, index) => (
@@ -432,8 +708,12 @@ export default function NewBooking() {
         ))}
       </div>
 
+      {/* MAIN LAYOUT */}
+
       <div className="me-booking-layout">
+
         <main className="me-form-card">
+
           <div className="me-card-heading">
             <div>
               <small>STEP {step + 1}</small>
@@ -446,6 +726,8 @@ export default function NewBooking() {
             {step === 3 && <FileText size={22} />}
           </div>
 
+          {/* STEP 1: SENDER & RECEIVER */}
+
           {step === 0 && (
             <>
               <h4 className="me-subheading">
@@ -453,6 +735,7 @@ export default function NewBooking() {
               </h4>
 
               <div className="me-grid">
+
                 <Field
                   label="AWB / Reference (Optional)"
                   name="awb"
@@ -472,17 +755,24 @@ export default function NewBooking() {
 
                 <label className="me-field">
                   <span>Branch</span>
+{branchError && (
+  <small className="me-help">{branchError}</small>
+)}
+
                   <select
                     name="branch"
                     value={form.branch}
                     onChange={update}
                   >
-                    <option>Main Branch</option>
+                    {branchOptions.map(name => (
+  <option key={name} value={name}>{name}</option>
+))}
                   </select>
                 </label>
 
                 <label className="me-field">
                   <span>Customer Type</span>
+
                   <select
                     name="customerType"
                     value={form.customerType}
@@ -495,13 +785,18 @@ export default function NewBooking() {
               </div>
 
               <div className="me-choice-row">
-                {["Domestic", "International"].map((type) => (
+                {[
+                  "Domestic",
+                  "International"
+                ].map((type) => (
                   <label key={type}>
                     <input
                       type="radio"
                       name="bookingType"
                       value={type}
-                      checked={form.bookingType === type}
+                      checked={
+                        form.bookingType === type
+                      }
                       onChange={update}
                     />
                     {type}
@@ -510,7 +805,10 @@ export default function NewBooking() {
               </div>
 
               <div className="me-grid">
-                {["sender", "receiver"].map((person) => (
+                {[
+                  "sender",
+                  "receiver"
+                ].map((person) => (
                   <section
                     key={person}
                     className="me-person"
@@ -529,21 +827,51 @@ export default function NewBooking() {
                       ["State", "State"],
                       ["Pincode", "Pincode"]
                     ].map(([key, label]) => (
-                      <Field
-                        key={key}
-                        label={label}
-                        name={`${person}${key}`}
-                        form={form}
-                        update={update}
-                        placeholder={`Enter ${label.toLowerCase()}`}
-                        required
-                      />
+                      <div key={key}>
+                        <Field
+                          label={label}
+                          name={`${person}${key}`}
+                          form={form}
+                          update={update}
+                          placeholder={`Enter ${label.toLowerCase()}`}
+                          required
+                          {...(
+                            key === "Phone"
+                              ? {
+                                  type: "tel",
+                                  maxLength: 10,
+                                  inputMode: "numeric"
+                                }
+                              : {}
+                          )}
+                          {...(
+                            key === "Pincode"
+                              ? {
+                                  maxLength: 6,
+                                  inputMode: "numeric"
+                                }
+                              : {}
+                          )}
+                        />
+
+                        {key === "Pincode" &&
+                          pinStatus[person] && (
+                            <p
+                              className="me-help"
+                              role="status"
+                            >
+                              {pinStatus[person]}
+                            </p>
+                          )}
+                      </div>
                     ))}
                   </section>
                 ))}
               </div>
             </>
           )}
+
+          {/* STEP 2: SHIPMENT */}
 
           {step === 1 && (
             <>
@@ -552,17 +880,84 @@ export default function NewBooking() {
               </h4>
 
               <div className="me-grid">
-                <label className="me-field">
+
+                                <label className="me-field">
+                  <span>Courier Partner</span>
+
+                  <select
+                    name="courierPartner"
+                    value={form.courierPartner}
+                    onChange={(event) => {
+                      const name = event.target.value;
+
+                      const courier = activeCouriers.find(
+                        row => row.name === name
+                      );
+
+                      setForm(old => ({
+                        ...old,
+                        courierPartner: name,
+                        serviceType:
+                          courier?.serviceType || old.serviceType
+                      }));
+                    }}
+                  >
+                    <option value="">Select Courier Partner</option>
+
+                    {activeCouriers.map(courier => (
+                      <option
+                        key={courier.id}
+                        value={courier.name}
+                      >
+                        {courier.name}
+                      </option>
+                    ))}
+                  </select>
+
+                  {activeCouriers.length === 0 && (
+                    <small className="me-help">
+                      Add a courier in Master Setup first.
+                    </small>
+                  )}
+                </label>
+
+                <div className="me-field">
+                  <span>Destination Serviceability</span>
+
+                  <p className="me-help">
+                    {selectedCourier
+                      ? isPincodeServiceable(
+                          selectedCourier,
+                          form.receiverPincode
+                        )
+                        ? "Pincode listed as serviceable"
+                        : "Pincode not listed - verify coverage"
+                      : "Select a courier to check coverage"}
+                  </p>
+
+                  {destinationPin?.zone && (
+                    <p className="me-help">
+                      Zone: {destinationPin.zone}
+                    </p>
+                  )}
+
+                  {destinationPin?.serviceability && (
+                    <p className="me-help">
+                      Master status: {destinationPin.serviceability}
+                    </p>
+                  )}
+                </div>
+<label className="me-field">
                   <span>Package Type</span>
+
                   <select
                     name="packageType"
                     value={form.packageType}
                     onChange={update}
                   >
-                    <option>Parcel</option>
-                    <option>Document</option>
-                    <option>Box</option>
-                    <option>Other</option>
+                    {packageOptions.map(name => (
+  <option key={name} value={name}>{name}</option>
+))}
                   </select>
                 </label>
 
@@ -588,18 +983,23 @@ export default function NewBooking() {
 
                 <label className="me-field">
                   <span>Service Type</span>
+
                   <select
                     name="serviceType"
                     value={form.serviceType}
                     onChange={update}
                   >
-                    <option>Surface</option>
-                    <option>Express</option>
-                    <option>Air</option>
+                    {serviceOptions.map(name => (
+  <option key={name} value={name}>{name}</option>
+))}
                   </select>
                 </label>
 
-                {["length", "width", "height"].map((key) => (
+                {[
+                  "length",
+                  "width",
+                  "height"
+                ].map((key) => (
                   <Field
                     key={key}
                     label={`${key.toUpperCase()} (cm)`}
@@ -613,7 +1013,7 @@ export default function NewBooking() {
                 ))}
 
                 <Field
-                  label="Declared Value (â‚¹)"
+                  label={`Declared Value (${RUPEE})`}
                   name="declaredValue"
                   type="number"
                   min="0"
@@ -624,6 +1024,8 @@ export default function NewBooking() {
             </>
           )}
 
+          {/* STEP 3: CHARGES & BILLING */}
+
           {step === 2 && (
             <>
               <h4 className="me-subheading">
@@ -631,20 +1033,23 @@ export default function NewBooking() {
               </h4>
 
               <div className="me-grid">
+
                 <label className="me-field">
                   <span>Payment Mode</span>
+
                   <select
                     name="paymentMode"
                     value={form.paymentMode}
                     onChange={update}
                   >
-                    <option>Prepaid</option>
-                    <option>COD</option>
+                    {paymentOptions.map(name => (
+  <option key={name} value={name}>{name}</option>
+))}
                   </select>
                 </label>
 
                 <Field
-                  label="Shipping Charge (â‚¹)"
+                  label={`Shipping Charge (${RUPEE})`}
                   name="shippingCharge"
                   type="number"
                   min="0"
@@ -655,7 +1060,7 @@ export default function NewBooking() {
 
                 {form.paymentMode === "COD" && (
                   <Field
-                    label="COD Collection (â‚¹)"
+                    label={`COD Collection (${RUPEE})`}
                     name="codAmount"
                     type="number"
                     min="0"
@@ -666,21 +1071,55 @@ export default function NewBooking() {
                 )}
               </div>
 
-              <div className="me-total">
-                <span>Shipping Fee Payable</span>
+                            <div className="me-review">
+                <h4>Rate Master Estimate</h4>
+
+                <p>
+                  Courier: {form.courierPartner || "Not selected"}
+                </p>
+
+                <p>
+                  Estimated shipping charge: {
+                    estimatedRate === null
+                      ? "Not available"
+                      : RUPEE + estimatedRate.toFixed(2)
+                  }
+                </p>
+
+                <button
+                  type="button"
+                  className="me-primary-btn"
+                  disabled={estimatedRate === null}
+                  onClick={applyCourierRate}
+                >
+                  Apply Estimated Rate
+                </button>
+
+                <p className="me-help">
+                  Estimate excludes additional taxes,
+                  fuel and handling charges.
+                </p>
+              </div>
+<div className="me-total">
+                <span>
+                  Shipping Fee Payable
+                </span>
+
                 <strong>
-                  â‚¹
+                  {RUPEE}
                   {(Number(form.shippingCharge) || 0)
                     .toLocaleString("en-IN")}
                 </strong>
               </div>
 
               <p className="me-help">
-                COD collection is separate from the
-                shipping fee.
+                COD collection is separate from
+                the shipping fee.
               </p>
             </>
           )}
+
+          {/* STEP 4: NOTES & HANDLING */}
 
           {step === 3 && (
             <>
@@ -689,7 +1128,10 @@ export default function NewBooking() {
               </h4>
 
               <label className="me-field">
-                <span>Special Instructions</span>
+                <span>
+                  Special Instructions
+                </span>
+
                 <textarea
                   name="remarks"
                   rows={5}
@@ -702,17 +1144,33 @@ export default function NewBooking() {
               <div className="me-review">
                 <h4>Booking Summary</h4>
 
-                <p>Sender: {form.senderName}</p>
-                <p>Receiver: {form.receiverName}</p>
                 <p>
-                  Route: {form.senderCity} â†’{" "}
+                  Sender: {form.senderName}
+                </p>
+
+                <p>
+                  Receiver: {form.receiverName}
+                </p>
+
+                <p>
+                  Route: {form.senderCity}
+                  {" "}{ARROW}{" "}
                   {form.receiverCity}
                 </p>
-                <p>Weight: {form.weight} kg</p>
-                <p>Shipping: â‚¹{form.shippingCharge}</p>
+
+                <p>
+                  Weight: {form.weight} kg
+                </p>
+
+                <p>
+                  Shipping: {RUPEE}
+                  {form.shippingCharge}
+                </p>
               </div>
             </>
           )}
+
+          {/* FORM FOOTER */}
 
           <div className="me-form-footer">
             <button
@@ -720,7 +1178,9 @@ export default function NewBooking() {
               className="me-outline-btn"
               disabled={step === 0 || saving}
               onClick={() =>
-                setStep((current) => current - 1)
+                setStep((current) =>
+                  Math.max(current - 1, 0)
+                )
               }
             >
               <ArrowLeft size={16} />
@@ -744,6 +1204,7 @@ export default function NewBooking() {
                 disabled={saving}
               >
                 <Check size={16} />
+
                 {saving
                   ? "Saving..."
                   : "Create Booking"}
@@ -751,6 +1212,8 @@ export default function NewBooking() {
             )}
           </div>
         </main>
+
+        {/* RECENT BOOKINGS */}
 
         <aside className="me-recent-card">
           <div className="me-recent-title">
@@ -768,6 +1231,7 @@ export default function NewBooking() {
           />
 
           <div className="me-recent-list">
+
             {loadingRecent && (
               <p className="me-help">
                 Loading bookings...
@@ -775,7 +1239,10 @@ export default function NewBooking() {
             )}
 
             {recentError && (
-              <p className="me-help" role="alert">
+              <p
+                className="me-help"
+                role="alert"
+              >
                 {recentError}
               </p>
             )}
@@ -784,7 +1251,11 @@ export default function NewBooking() {
               filteredRecent.map((booking) => (
                 <div
                   className="me-recent-item"
-                  key={booking.id}
+                  key={
+                    booking.id ||
+                    booking.awb ||
+                    booking.bookingId
+                  }
                 >
                   <div>
                     <strong>
@@ -798,8 +1269,9 @@ export default function NewBooking() {
                   </div>
 
                   <p>
-                    {booking.senderCity || "â€”"} â†’{" "}
-                    {booking.receiverCity || "â€”"}
+                    {booking.senderCity || DASH}
+                    {" "}{ARROW}{" "}
+                    {booking.receiverCity || DASH}
                   </p>
 
                   <small>
@@ -835,4 +1307,3 @@ export default function NewBooking() {
     </div>
   );
 }
-

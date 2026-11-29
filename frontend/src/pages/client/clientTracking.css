@@ -1,9 +1,17 @@
 
+/* ==========================================
+   MUMBAI EXPRESS - TRACK SHIPMENT
+   PREMIUM MIDNIGHT PURPLE THEME
+   ========================================== */
+
 .ct-page {
   padding: 8px 0 35px;
   max-width: 1150px;
   margin: 0 auto;
+  color: #f5efff;
 }
+
+/* HEADER */
 
 .ct-header {
   display: flex;
@@ -19,44 +27,52 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #eeebff;
-  color: #5947ef;
+  background: #382450;
+  color: #c4a5ff;
+  border: 1px solid #564071;
 }
 
 .ct-header h1 {
   margin: 0 0 7px;
   font-size: 29px;
-  color: #182441;
+  color: #f5efff;
+  font-weight: 800;
 }
 
 .ct-header p {
   margin: 0;
   font-size: 14px;
-  color: #8592aa;
+  color: #b5a8c9;
 }
+
+/* CARDS */
 
 .ct-search-card,
 .ct-result-card,
 .ct-help-card {
-  background: #fff;
-  border: 1px solid #e6eaf4;
+  background: linear-gradient(145deg, #291e3b, #21172f);
+  border: 1px solid #403052;
   border-radius: 19px;
   padding: 28px;
   margin-bottom: 22px;
-  box-shadow: 0 8px 30px rgba(30, 45, 85, 0.035);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
+
+/* SEARCH HEADING */
 
 .ct-search-heading h2 {
   font-size: 20px;
-  color: #1d2947;
+  color: #f5efff;
   margin: 0 0 8px;
 }
 
 .ct-search-heading p {
   font-size: 13px;
-  color: #8793ac;
+  color: #b5a8c9;
   margin: 0 0 23px;
 }
+
+/* TRACKING FORM */
 
 .ct-form {
   display: flex;
@@ -71,13 +87,16 @@
   align-items: center;
   gap: 12px;
   padding: 0 17px;
-  border: 1px solid #dfe5f2;
+  border: 1px solid #4b365f;
   border-radius: 12px;
-  color: #8591aa;
+  color: #b5a8c9;
+  background: #1b142a;
+  transition: 0.2s ease;
 }
 
 .ct-input-wrap:focus-within {
-  border-color: #5947ef;
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
 }
 
 .ct-input-wrap input {
@@ -88,8 +107,14 @@
   outline: none;
   font-size: 14px;
   background: transparent;
-  color: #1b2948;
+  color: #f5efff;
 }
+
+.ct-input-wrap input::placeholder {
+  color: #9385aa;
+}
+
+/* BUTTONS */
 
 .ct-form > button,
 .ct-details-link {
@@ -97,30 +122,44 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  border: none;
+  border: 1px solid #a78bfa;
   border-radius: 12px;
   padding: 15px 23px;
-  background: #5947ef;
-  color: white;
+  background: linear-gradient(135deg, #7c3aed, #9333ea);
+  color: #ffffff;
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
   text-decoration: none;
+  transition: 0.2s ease;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.2);
+}
+
+.ct-form > button:hover:not(:disabled),
+.ct-details-link:hover {
+  background: linear-gradient(135deg, #8b5cf6, #a855f7);
+  transform: translateY(-2px);
 }
 
 .ct-form > button:disabled {
   opacity: 0.65;
   cursor: not-allowed;
+  transform: none;
 }
+
+/* ERROR MESSAGE */
 
 .ct-error {
   margin-top: 17px;
   padding: 13px 15px;
   border-radius: 10px;
-  background: #fff0f0;
-  color: #bd3745;
+  background: #442333;
+  color: #ffb4c2;
+  border: 1px solid #754055;
   font-size: 13px;
 }
+
+/* TRACKING RESULT */
 
 .ct-result-top {
   display: flex;
@@ -129,22 +168,24 @@
   flex-wrap: wrap;
   gap: 16px;
   padding-bottom: 22px;
-  border-bottom: 1px solid #edf0f6;
+  border-bottom: 1px solid #493657;
 }
 
 .ct-result-top > div > span {
   font-size: 10px;
   letter-spacing: 1.3px;
-  color: #8491aa;
+  color: #b5a8c9;
   font-weight: 800;
 }
 
 .ct-result-top h2 {
   margin: 8px 0 0;
   font-size: 24px;
-  color: #182542;
+  color: #f5efff;
   overflow-wrap: anywhere;
 }
+
+/* STATUS BADGES */
 
 .ct-status {
   display: inline-flex;
@@ -157,19 +198,21 @@
 }
 
 .ct-pending {
-  background: #fff3df;
-  color: #aa7019;
+  background: #49321f;
+  color: #ffca86;
 }
 
 .ct-transit {
-  background: #e7f0ff;
-  color: #286bce;
+  background: #213453;
+  color: #96c4ff;
 }
 
 .ct-delivered {
-  background: #e4f8ed;
-  color: #168653;
+  background: #1d4035;
+  color: #86e6b6;
 }
+
+/* RESULT DETAILS */
 
 .ct-result-grid {
   display: grid;
@@ -187,11 +230,11 @@
 
 .ct-result-grid span {
   font-size: 12px;
-  color: #8a96ac;
+  color: #b5a8c9;
 }
 
 .ct-result-grid strong {
-  color: #253452;
+  color: #f1e9ff;
   font-size: 14px;
   overflow-wrap: anywhere;
 }
@@ -200,16 +243,18 @@
   width: fit-content;
 }
 
+/* HELP CARD */
+
 .ct-help-card {
   display: flex;
   align-items: center;
   gap: 17px;
-  background: #f8f9ff;
+  background: #261b38;
 }
 
 .ct-help-card > svg {
   flex-shrink: 0;
-  color: #5947ef;
+  color: #b69aff;
 }
 
 .ct-help-card > div {
@@ -219,26 +264,32 @@
 .ct-help-card h3 {
   margin: 0 0 7px;
   font-size: 15px;
-  color: #1d2947;
+  color: #f5efff;
 }
 
 .ct-help-card p {
   margin: 0;
   font-size: 13px;
   line-height: 1.6;
-  color: #8491aa;
+  color: #b5a8c9;
 }
 
 .ct-help-card a {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #5947ef;
+  color: #c4a5ff;
   text-decoration: none;
   font-size: 13px;
   font-weight: 800;
   white-space: nowrap;
 }
+
+.ct-help-card a:hover {
+  color: #e0d0ff;
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 800px) {
   .ct-result-grid {
@@ -271,5 +322,11 @@
 
   .ct-header h1 {
     font-size: 23px;
+  }
+
+  .ct-header-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
   }
 }

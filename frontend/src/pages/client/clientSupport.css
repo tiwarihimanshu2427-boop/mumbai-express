@@ -1,13 +1,14 @@
 
 /* =====================================
    MUMBAI EXPRESS - CLIENT SUPPORT
-===================================== */
+   PREMIUM MIDNIGHT PURPLE THEME
+   ===================================== */
 
 .cs-page {
   width: 100%;
   min-width: 0;
   padding: 12px 0 40px;
-  color: #172342;
+  color: #f5efff;
 }
 
 /* HEADER */
@@ -32,13 +33,13 @@
   font-size: clamp(24px, 3vw, 32px);
   font-weight: 800;
   letter-spacing: -0.7px;
-  color: #172342;
+  color: #f5efff;
 }
 
 .cs-header p,
 .cs-ticket-heading p {
   margin: 0;
-  color: #8995ac;
+  color: #b5a8c9;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -61,31 +62,27 @@
 }
 
 .cs-primary {
-  background: linear-gradient(
-    135deg,
-    #6855f5,
-    #4835dc
-  );
-  color: #fff;
-  border: 1px solid transparent;
-  box-shadow: 0 7px 20px rgba(89, 71, 239, 0.18);
+  background: linear-gradient(135deg, #7c3aed, #9333ea);
+  color: #ffffff;
+  border: 1px solid #a78bfa;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.2);
 }
 
 .cs-primary:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 11px 25px rgba(89, 71, 239, 0.24);
+  background: linear-gradient(135deg, #8b5cf6, #a855f7);
 }
 
 .cs-outline {
-  background: #fff;
-  color: #354563;
-  border: 1px solid #dfe5f2;
+  background: #30223f;
+  color: #eee5ff;
+  border: 1px solid #513b68;
 }
 
 .cs-outline:hover:not(:disabled) {
-  background: #f8f7ff;
-  color: #5947ef;
-  border-color: #c4baff;
+  background: #402d57;
+  color: #ffffff;
+  border-color: #a78bfa;
 }
 
 .cs-primary:disabled,
@@ -110,16 +107,16 @@
   min-width: 0;
   padding: 23px;
   border-radius: 18px;
-  background: #fff;
-  border: 1px solid #e6eaf4;
-  box-shadow: 0 8px 28px rgba(20, 35, 70, 0.04);
-  color: #5947ef;
+  background: linear-gradient(145deg, #291e3b, #21172f);
+  border: 1px solid #403052;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+  color: #b69aff;
   transition: all 0.2s ease;
 }
 
 .cs-stat:hover {
   transform: translateY(-3px);
-  box-shadow: 0 13px 30px rgba(20, 35, 70, 0.08);
+  border-color: #7655a4;
 }
 
 .cs-stat > svg {
@@ -127,32 +124,33 @@
   height: 46px;
   padding: 11px;
   border-radius: 14px;
-  background: #efedff;
+  background: #39245b;
+  box-sizing: border-box;
 }
 
 .cs-stat:nth-child(2) > svg {
-  background: #e8f3ff;
-  color: #2977d3;
+  background: #213453;
+  color: #96c4ff;
 }
 
 .cs-stat:nth-child(3) > svg {
-  background: #fff3df;
-  color: #d48a1a;
+  background: #49321f;
+  color: #ffca86;
 }
 
 .cs-stat:nth-child(4) > svg {
-  background: #e5f9ee;
-  color: #16965c;
+  background: #1d4035;
+  color: #86e6b6;
 }
 
 .cs-stat span {
-  color: #8995ac;
+  color: #b5a8c9;
   font-size: 13px;
   font-weight: 550;
 }
 
 .cs-stat strong {
-  color: #182441;
+  color: #f5efff;
   font-size: 28px;
   font-weight: 800;
   overflow-wrap: anywhere;
@@ -164,17 +162,17 @@
   min-width: 0;
   margin-bottom: 24px;
   padding: 25px;
-  background: #fff;
-  border: 1px solid #e6eaf4;
+  background: linear-gradient(145deg, #291e3b, #21172f);
+  border: 1px solid #403052;
   border-radius: 19px;
-  box-shadow: 0 8px 28px rgba(20, 35, 70, 0.04);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
 }
 
 .cs-panel h2 {
   margin: 0 0 21px;
   font-size: 20px;
   font-weight: 800;
-  color: #1b2846;
+  color: #f5efff;
 }
 
 /* CREATE TICKET FORM */
@@ -191,7 +189,7 @@
   flex-direction: column;
   gap: 9px;
   min-width: 0;
-  color: #354563;
+  color: #ded2ef;
   font-size: 13px;
   font-weight: 700;
 }
@@ -203,12 +201,12 @@
   width: 100%;
   min-width: 0;
   padding: 13px 15px;
-  border: 1px solid #dfe5f2;
+  border: 1px solid #4b365f;
   border-radius: 11px;
   font: inherit;
   font-size: 13px;
-  color: #253453;
-  background: #fafbff;
+  color: #f5efff;
+  background: #1b142a;
   outline: none;
   transition: all 0.2s ease;
   box-sizing: border-box;
@@ -218,15 +216,19 @@
 .cs-form-grid select:focus,
 .cs-form-grid textarea:focus,
 .cs-reply textarea:focus {
-  border-color: #5947ef;
-  box-shadow: 0 0 0 3px rgba(89, 71, 239, 0.09);
-  background: #fff;
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
 }
 
 .cs-form-grid input::placeholder,
 .cs-form-grid textarea::placeholder,
 .cs-reply textarea::placeholder {
-  color: #a2aec1;
+  color: #9385aa;
+}
+
+.cs-form-grid select option {
+  background: #241a34;
+  color: #f5efff;
 }
 
 .cs-form-grid textarea,
@@ -259,15 +261,15 @@
   gap: 10px;
   min-width: 220px;
   padding: 0 14px;
-  border: 1px solid #dfe5f2;
+  border: 1px solid #4b365f;
   border-radius: 11px;
-  color: #8995ac;
-  background: #fafbff;
+  color: #b5a8c9;
+  background: #1b142a;
 }
 
 .cs-search:focus-within {
-  border-color: #5947ef;
-  box-shadow: 0 0 0 3px rgba(89, 71, 239, 0.08);
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
 }
 
 .cs-search input {
@@ -277,16 +279,20 @@
   outline: none;
   padding: 13px 0;
   font-size: 13px;
-  color: #253453;
+  color: #f5efff;
   background: transparent;
+}
+
+.cs-search input::placeholder {
+  color: #9385aa;
 }
 
 .cs-tools select {
   padding: 13px 15px;
-  border: 1px solid #dfe5f2;
+  border: 1px solid #4b365f;
   border-radius: 11px;
-  background: #fff;
-  color: #354563;
+  background: #1b142a;
+  color: #f5efff;
   font-size: 13px;
   cursor: pointer;
   outline: none;
@@ -297,7 +303,7 @@
 .cs-table-wrap {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid #edf0f6;
+  border: 1px solid #403052;
   border-radius: 13px;
 }
 
@@ -311,14 +317,14 @@
 .cs-table th,
 .cs-table td {
   padding: 17px 14px;
-  border-bottom: 1px solid #edf0f6;
+  border-bottom: 1px solid #3b2c4d;
   font-size: 12px;
-  color: #354563;
+  color: #e9ddf7;
 }
 
 .cs-table th {
-  background: #f7f8fd;
-  color: #8592aa;
+  background: #30213f;
+  color: #c2b2d8;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.6px;
@@ -331,7 +337,7 @@
 }
 
 .cs-table tbody tr:hover {
-  background: #fafaff;
+  background: #30223f;
 }
 
 .cs-table tbody tr:last-child td {
@@ -339,7 +345,7 @@
 }
 
 .cs-table td strong {
-  color: #243451;
+  color: #f5efff;
   font-weight: 800;
 }
 
@@ -351,8 +357,8 @@
   justify-content: center;
   padding: 8px 13px;
   border-radius: 25px;
-  background: #eef0ff;
-  color: #5947ef;
+  background: #39245b;
+  color: #c4a5ff;
   font-size: 11px;
   font-weight: 800;
   white-space: nowrap;
@@ -362,13 +368,13 @@
 
 .cs-ticket-heading {
   padding: 25px 0;
-  border-bottom: 1px solid #edf0f6;
+  border-bottom: 1px solid #493657;
 }
 
 .cs-ticket-heading h2 {
   margin: 0 0 9px;
   font-size: 21px;
-  color: #1b2846;
+  color: #f5efff;
   overflow-wrap: anywhere;
 }
 
@@ -376,7 +382,7 @@
   font-size: 13px;
 }
 
-/* CHAT / MESSAGES */
+/* CHAT MESSAGES */
 
 .cs-messages {
   display: flex;
@@ -390,22 +396,22 @@
   max-width: 82%;
   padding: 18px 20px;
   border-radius: 16px;
-  background: #f3f5fb;
-  color: #354563;
-  border: 1px solid #edf0f6;
+  background: #30223f;
+  color: #e9ddf7;
+  border: 1px solid #4b365f;
   overflow-wrap: anywhere;
 }
 
 .cs-own {
   align-self: flex-end;
-  background: #eeebff;
-  border-color: #e3ddff;
+  background: #39245b;
+  border-color: #65418f;
   border-bottom-right-radius: 5px;
 }
 
 .cs-staff {
   align-self: flex-start;
-  background: #f4f7fc;
+  background: #241b35;
   border-bottom-left-radius: 5px;
 }
 
@@ -413,7 +419,7 @@
   display: block;
   font-size: 12px;
   font-weight: 800;
-  color: #253453;
+  color: #f5efff;
 }
 
 .cs-message p {
@@ -424,7 +430,7 @@
 }
 
 .cs-message small {
-  color: #8995ac;
+  color: #b5a8c9;
   font-size: 11px;
 }
 
@@ -436,7 +442,7 @@
   align-items: flex-end;
   gap: 14px;
   padding-top: 22px;
-  border-top: 1px solid #edf0f6;
+  border-top: 1px solid #493657;
 }
 
 .cs-reply textarea {
@@ -459,15 +465,15 @@
 }
 
 .cs-error {
-  background: #fff0f0;
-  color: #b73343;
-  border: 1px solid #ffd9dd;
+  background: #442333;
+  color: #ffb4c2;
+  border: 1px solid #754055;
 }
 
 .cs-success {
-  background: #e8f9ef;
-  color: #167c49;
-  border: 1px solid #c8efd9;
+  background: #1d4035;
+  color: #86e6b6;
+  border: 1px solid #356950;
 }
 
 /* EMPTY STATE */
@@ -480,15 +486,15 @@
   gap: 12px;
   text-align: center;
   padding: 65px 15px;
-  color: #8995ac;
+  color: #b5a8c9;
 }
 
 .cs-empty > svg {
-  color: #7565ed;
+  color: #b69aff;
 }
 
 .cs-empty h3 {
-  color: #253453;
+  color: #f5efff;
   font-size: 17px;
   margin: 0;
 }
@@ -504,7 +510,7 @@
 .cs-primary:focus-visible,
 .cs-outline:focus-visible,
 .cs-tools select:focus-visible {
-  outline: 3px solid rgba(89, 71, 239, 0.3);
+  outline: 3px solid rgba(167, 139, 250, 0.45);
   outline-offset: 2px;
 }
 

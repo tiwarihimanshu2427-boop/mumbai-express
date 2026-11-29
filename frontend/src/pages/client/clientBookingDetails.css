@@ -1,5 +1,17 @@
 
-/* MUMBAI EXPRESS - SHIPMENT DETAILS PREMIUM UI */
+/* ==========================================
+   MUMBAI EXPRESS - SHIPMENT DETAILS
+   PREMIUM MIDNIGHT PURPLE THEME
+   ========================================== */
+
+.cbd-page {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 0 40px;
+  color: #f5efff;
+}
+
+/* PAGE HEADER */
 
 .cbd-premium-header {
   display: flex;
@@ -10,18 +22,36 @@
   margin-bottom: 25px;
 }
 
+.cbd-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c4a5ff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 750;
+  transition: color 0.2s ease;
+}
+
+.cbd-back:hover {
+  color: #ffffff;
+}
+
 .cbd-premium-header h1 {
   margin: 16px 0 8px;
-  color: #15203e;
+  color: #f5efff;
   font-size: 30px;
   font-weight: 850;
 }
 
 .cbd-premium-header p {
   margin: 0;
-  color: #8390aa;
+  color: #b5a8c9;
   font-size: 14px;
+  line-height: 1.6;
 }
+
+/* BUTTONS */
 
 .cbd-refresh-button,
 .cbd-copy-button {
@@ -30,20 +60,39 @@
   justify-content: center;
   gap: 8px;
   padding: 11px 15px;
-  border: 1px solid #dfe5f2;
+  border: 1px solid #513b68;
   border-radius: 11px;
-  background: #fff;
-  color: #4e5c79;
+  background: #30223f;
+  color: #eee5ff;
+  font: inherit;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+  transition: 0.2s ease;
 }
 
+.cbd-refresh-button:hover,
+.cbd-copy-button:hover {
+  background: #402d57;
+  border-color: #a78bfa;
+  color: #ffffff;
+}
+
+/* AWB SUMMARY CARD */
+
 .cbd-summary-card {
-  background: linear-gradient(120deg, #17264e, #4f42a7);
-  color: #fff;
+  background: linear-gradient(
+    120deg,
+    #39206b 0%,
+    #602cb0 55%,
+    #7c3aed 100%
+  );
+  color: #ffffff;
+  border: 1px solid #8b5cf6;
   border-radius: 20px;
   padding: 28px;
   margin-bottom: 24px;
+  box-shadow: 0 15px 35px rgba(82, 33, 154, 0.25);
 }
 
 .cbd-summary-main {
@@ -57,10 +106,12 @@
   width: 62px;
   height: 62px;
   border-radius: 17px;
-  background: #ffffff1c;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .cbd-summary-main > div:nth-child(2) {
@@ -69,23 +120,28 @@
 }
 
 .cbd-summary-main span {
-  color: #cbd5ff;
+  color: #e0d4ff;
   font-size: 11px;
   letter-spacing: 1px;
   font-weight: 750;
 }
 
 .cbd-summary-main h2 {
-  color: #fff;
+  color: #ffffff;
   font-size: 27px;
   margin: 8px 0 0;
+  font-weight: 800;
   overflow-wrap: anywhere;
 }
 
 .cbd-summary-card .cbd-copy-button {
-  color: #fff;
-  background: #ffffff1a;
-  border-color: #ffffff35;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.cbd-summary-card .cbd-copy-button:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .cbd-summary-bottom {
@@ -95,7 +151,7 @@
   align-items: center;
   margin-top: 25px;
   padding-top: 22px;
-  border-top: 1px solid #ffffff25;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .cbd-summary-bottom > span {
@@ -103,8 +159,10 @@
   align-items: center;
   gap: 7px;
   font-size: 12px;
-  color: #e2e7ff;
+  color: #eee5ff;
 }
+
+/* STATUS BADGES */
 
 .cbd-status {
   display: inline-flex;
@@ -114,22 +172,25 @@
   border-radius: 30px;
   font-size: 12px;
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .cbd-status-pending {
-  background: #fff2dc;
-  color: #a66c10 !important;
+  background: #49321f;
+  color: #ffca86 !important;
 }
 
 .cbd-status-transit {
-  background: #e2efff;
-  color: #256ac8 !important;
+  background: #213453;
+  color: #96c4ff !important;
 }
 
 .cbd-status-delivered {
-  background: #e2f8eb;
-  color: #16864f !important;
+  background: #1d4035;
+  color: #86e6b6 !important;
 }
+
+/* DETAILS GRID */
 
 .cbd-premium-grid {
   display: grid;
@@ -138,20 +199,41 @@
   margin-bottom: 25px;
 }
 
+/* ALL DETAIL CARDS */
+
+.cbd-page .cbd-card {
+  min-width: 0;
+  padding: 24px;
+  background: linear-gradient(145deg, #291e3b, #21172f);
+  border: 1px solid #403052;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+  color: #f5efff;
+}
+
 .cbd-premium-card {
   margin: 0;
   min-width: 0;
 }
 
-.cbd-premium-card h2,
-.cbd-tracking-header h2 {
+.cbd-page .cbd-premium-card h2,
+.cbd-page .cbd-tracking-header h2 {
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 18px;
-  color: #172342;
+  font-weight: 800;
+  color: #f5efff;
   margin: 0 0 23px;
 }
+
+.cbd-premium-card h2 svg,
+.cbd-tracking-header h2 svg {
+  color: #b69aff;
+  flex-shrink: 0;
+}
+
+/* DETAIL ITEMS */
 
 .cbd-detail-grid {
   display: grid;
@@ -170,16 +252,18 @@
 .cbd-address-block span,
 .cbd-remarks span {
   font-size: 12px;
-  color: #8a97af;
+  color: #b5a8c9;
 }
 
 .cbd-detail-item strong,
 .cbd-address-block strong {
   font-size: 14px;
   font-weight: 750;
-  color: #263453;
+  color: #f5efff;
   overflow-wrap: anywhere;
 }
+
+/* PICKUP AND DELIVERY ADDRESS */
 
 .cbd-address-block {
   display: flex;
@@ -187,9 +271,15 @@
   gap: 12px;
   margin-top: 23px;
   padding: 17px;
-  background: #f7f8ff;
+  background: #30223f;
+  border: 1px solid #493657;
   border-radius: 12px;
-  color: #5947ef;
+  color: #b69aff;
+}
+
+.cbd-address-block > svg {
+  flex-shrink: 0;
+  color: #b69aff;
 }
 
 .cbd-address-block > div {
@@ -199,25 +289,34 @@
   min-width: 0;
 }
 
+/* REMARKS */
+
 .cbd-remarks {
   margin-top: 22px;
   padding: 15px;
-  background: #f7f8ff;
+  background: #30223f;
+  border: 1px solid #493657;
   border-radius: 12px;
 }
 
 .cbd-remarks p {
   margin: 7px 0 0;
-  color: #344363;
+  color: #e9ddf7;
   font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
+
+/* SHIPPING NOTE */
 
 .cbd-charge-note {
   margin: 22px 0 0;
-  color: #8491aa;
+  color: #b5a8c9;
   font-size: 12px;
   line-height: 1.6;
 }
+
+/* TRACKING CARD */
 
 .cbd-tracking-card {
   margin-top: 0;
@@ -231,15 +330,18 @@
   flex-wrap: wrap;
 }
 
-.cbd-tracking-header h2 {
+.cbd-page .cbd-tracking-header h2 {
   margin-bottom: 8px;
 }
 
 .cbd-tracking-header p {
   margin: 0;
-  color: #8996ae;
+  color: #b5a8c9;
   font-size: 13px;
+  line-height: 1.6;
 }
+
+/* EMPTY TRACKING */
 
 .cbd-tracking-empty {
   display: flex;
@@ -248,11 +350,15 @@
   gap: 10px;
   text-align: center;
   padding: 45px 15px;
-  color: #8391ac;
+  color: #b5a8c9;
+}
+
+.cbd-tracking-empty > svg {
+  color: #b69aff;
 }
 
 .cbd-tracking-empty h3 {
-  color: #263453;
+  color: #f5efff;
   margin: 0;
 }
 
@@ -260,6 +366,8 @@
   max-width: 450px;
   line-height: 1.7;
 }
+
+/* TRACKING TIMELINE */
 
 .cbd-timeline {
   margin-top: 30px;
@@ -269,7 +377,7 @@
 .cbd-timeline-item {
   position: relative;
   padding: 0 0 30px 30px;
-  border-left: 2px solid #e1e5f5;
+  border-left: 2px solid #594372;
 }
 
 .cbd-timeline-item:last-child {
@@ -283,13 +391,14 @@
   top: 0;
   width: 14px;
   height: 14px;
-  border: 3px solid #5947ef;
+  border: 3px solid #a78bfa;
   border-radius: 50%;
-  background: #fff;
+  background: #241a34;
+  box-sizing: border-box;
 }
 
 .cbd-timeline-item:first-child .cbd-timeline-dot {
-  background: #5947ef;
+  background: #a78bfa;
 }
 
 .cbd-timeline-top {
@@ -300,12 +409,12 @@
 }
 
 .cbd-timeline-top strong {
-  color: #253453;
+  color: #f5efff;
   font-size: 14px;
 }
 
 .cbd-timeline-top span {
-  color: #8996ae;
+  color: #b5a8c9;
   font-size: 12px;
 }
 
@@ -314,9 +423,12 @@
   align-items: center;
   gap: 6px;
   margin: 10px 0 0;
-  color: #73819e;
+  color: #c5b8d9;
   font-size: 13px;
+  line-height: 1.6;
 }
+
+/* BOTTOM ACTIONS */
 
 .cbd-bottom-actions {
   display: flex;
@@ -331,10 +443,50 @@
   align-items: center;
   gap: 8px;
   text-decoration: none;
-  color: #5947ef;
+  color: #c4a5ff;
   font-size: 13px;
   font-weight: 750;
+  transition: color 0.2s ease;
 }
+
+.cbd-bottom-actions a:hover {
+  color: #ffffff;
+}
+
+/* LOADING AND ERROR STATES */
+
+.cbd-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 280px;
+  padding: 35px 20px;
+  text-align: center;
+  color: #b5a8c9;
+  background: linear-gradient(145deg, #291e3b, #21172f);
+  border: 1px solid #403052;
+  border-radius: 18px;
+}
+
+.cbd-state > svg {
+  color: #b69aff;
+}
+
+.cbd-state h2 {
+  margin: 0;
+  color: #f5efff;
+  font-size: 21px;
+}
+
+.cbd-state p {
+  margin: 0;
+  color: #b5a8c9;
+  line-height: 1.7;
+}
+
+/* ERROR ACTIONS */
 
 .cbd-state-actions {
   display: flex;
@@ -350,14 +502,36 @@
   align-items: center;
   gap: 7px;
   padding: 11px 15px;
-  border: 1px solid #dfe5f2;
+  border: 1px solid #513b68;
   border-radius: 10px;
-  background: white;
-  color: #5947ef;
+  background: #30223f;
+  color: #c4a5ff;
   text-decoration: none;
+  font: inherit;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+  transition: 0.2s ease;
 }
+
+.cbd-state-actions button:hover,
+.cbd-state-actions a:hover {
+  background: #402d57;
+  border-color: #a78bfa;
+  color: #ffffff;
+}
+
+/* ACCESSIBILITY */
+
+.cbd-page button:focus-visible,
+.cbd-page a:focus-visible,
+.cbd-state button:focus-visible,
+.cbd-state a:focus-visible {
+  outline: 3px solid rgba(167, 139, 250, 0.45);
+  outline-offset: 3px;
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 900px) {
   .cbd-premium-grid {
@@ -366,6 +540,10 @@
 }
 
 @media (max-width: 550px) {
+  .cbd-page {
+    padding-top: 5px;
+  }
+
   .cbd-summary-card {
     padding: 20px;
   }
@@ -374,11 +552,34 @@
     font-size: 21px;
   }
 
+  .cbd-summary-icon {
+    width: 52px;
+    height: 52px;
+  }
+
   .cbd-detail-grid {
     grid-template-columns: 1fr;
+    gap: 17px;
   }
 
   .cbd-premium-header h1 {
     font-size: 25px;
+  }
+
+  .cbd-page .cbd-card {
+    padding: 19px;
+  }
+
+  .cbd-summary-main {
+    align-items: flex-start;
+  }
+
+  .cbd-summary-card .cbd-copy-button {
+    width: 100%;
+  }
+
+  .cbd-bottom-actions {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
